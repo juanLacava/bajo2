@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.webm
+!podcasts/README.md
+podcasts/*.wav
+podcasts/*.mp3
+podcasts/*.m4a
+podcasts/*.ogg
+podcasts/*.webm
+.env

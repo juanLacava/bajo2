@@ -1,0 +1,38 @@
+{
+  "users": [
+    {
+      "id": "teacher-demo",
+      "name": "Profesor Demo",
+      "role": "teacher",
+      "createdAt": "2026-04-23T15:39:29.672Z"
+    },
+    {
+      "id": "student-juan",
+      "name": "Juan",
+      "role": "student",
+      "createdAt": "2026-04-23T15:39:29.672Z"
+    },
+    {
+      "id": "student-lucia",
+      "name": "Lucia",
+      "role": "student",
+      "createdAt": "2026-04-23T15:39:29.672Z"
+    }
+  ],
+  "progress": {
+    "student-juan": {
+      "approved": [
+        0,
+        1
+      ],
+      "currentLesson": 2
+    },
+    "student-lucia": {
+      "approved": [
+        0
+      ],
+      "currentLesson": 1
+    }
+  },
+  "submissions": []
+}
