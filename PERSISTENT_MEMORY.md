@@ -64,6 +64,7 @@ La biblioteca GP funciona asi:
 - reproducir audios externos por clase si existen en `podcasts/NN-podcast.mp3`;
 - Web Speech queda como respaldo porque puede sonar automatico o elegir acentos incorrectos segun el navegador;
 - practicar ejercicio tecnico de la clase;
+- reproducir `MIDI bajo` del ejercicio tecnico desde `lesson.tab`, aunque el repertorio comercial no tenga tab generada;
 - ver repertorio sugerido por clase con canciones reales;
 - cargar archivos GP/MusicXML en AlphaTab;
 - ver pistas separadas, aislar pista con `Ver`, mutear/activar cada pista;

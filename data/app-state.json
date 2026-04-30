@@ -17,6 +17,12 @@
       "name": "Lucia",
       "role": "student",
       "createdAt": "2026-04-23T15:39:29.672Z"
+    },
+    {
+      "id": "f785d533-08bb-4d37-95e0-87e29fb1d097",
+      "name": "adrian",
+      "role": "student",
+      "createdAt": "2026-04-29T01:07:45.084Z"
     }
   ],
   "progress": {
@@ -32,6 +38,10 @@
         0
       ],
       "currentLesson": 1
+    },
+    "f785d533-08bb-4d37-95e0-87e29fb1d097": {
+      "approved": [],
+      "currentLesson": 0
     }
   },
   "submissions": []

@@ -1,0 +1,200 @@
+[
+  {
+    "lesson": 1,
+    "title": "Clase 1: Rol, afinacion y primer sonido",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-01/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-01/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-01/wrong.wav"
+    }
+  },
+  {
+    "lesson": 2,
+    "title": "Clase 2: Pulso, negras y silencios",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-02/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-02/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-02/wrong.wav"
+    }
+  },
+  {
+    "lesson": 3,
+    "title": "Clase 3: Semitonos, mastil y lectura de tab",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-03/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-03/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-03/wrong.wav"
+    }
+  },
+  {
+    "lesson": 4,
+    "title": "Clase 4: Corcheas y ostinato basico",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-04/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-04/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-04/wrong.wav"
+    }
+  },
+  {
+    "lesson": 5,
+    "title": "Clase 5: Escala mayor y patron de dos compases",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-05/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-05/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-05/wrong.wav"
+    }
+  },
+  {
+    "lesson": 6,
+    "title": "Clase 6: Raiz, quinta y triadas",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-06/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-06/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-06/wrong.wav"
+    }
+  },
+  {
+    "lesson": 7,
+    "title": "Clase 7: Primera cancion con forma",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-07/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-07/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-07/wrong.wav"
+    }
+  },
+  {
+    "lesson": 8,
+    "title": "Clase 8: Muting, duracion y limpieza",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-08/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-08/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-08/wrong.wav"
+    }
+  },
+  {
+    "lesson": 9,
+    "title": "Clase 9: Blues, pentatonicas y pregunta-respuesta",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-09/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-09/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-09/wrong.wav"
+    }
+  },
+  {
+    "lesson": 10,
+    "title": "Clase 10: Groove con bateria y bombo",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-10/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-10/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-10/wrong.wav"
+    }
+  },
+  {
+    "lesson": 11,
+    "title": "Clase 11: Oido, canto y transcripcion corta",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-11/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-11/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-11/wrong.wav"
+    }
+  },
+  {
+    "lesson": 12,
+    "title": "Clase 12: Proyecto integrador inicial",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-12/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-12/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-12/wrong.wav"
+    }
+  },
+  {
+    "lesson": 13,
+    "title": "Clase 13: Octavas, desplazamientos y registro",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-13/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-13/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-13/wrong.wav"
+    }
+  },
+  {
+    "lesson": 14,
+    "title": "Clase 14: Ghost notes y articulacion",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-14/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-14/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-14/wrong.wav"
+    }
+  },
+  {
+    "lesson": 15,
+    "title": "Clase 15: Escala menor natural",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-15/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-15/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-15/wrong.wav"
+    }
+  },
+  {
+    "lesson": 16,
+    "title": "Clase 16: Triadas diatonicas sobre progresiones",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-16/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-16/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-16/wrong.wav"
+    }
+  },
+  {
+    "lesson": 17,
+    "title": "Clase 17: Semicorcheas y subdivisiones",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-17/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-17/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-17/wrong.wav"
+    }
+  },
+  {
+    "lesson": 18,
+    "title": "Clase 18: Slap inicial",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-18/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-18/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-18/wrong.wav"
+    }
+  },
+  {
+    "lesson": 19,
+    "title": "Clase 19: Walking bass y blues de 12 compases",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-19/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-19/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-19/wrong.wav"
+    }
+  },
+  {
+    "lesson": 20,
+    "title": "Clase 20: Lectura ritmica y figuras mixtas",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-20/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-20/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-20/wrong.wav"
+    }
+  },
+  {
+    "lesson": 21,
+    "title": "Clase 21: Construccion de lineas propias",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-21/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-21/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-21/wrong.wav"
+    }
+  },
+  {
+    "lesson": 22,
+    "title": "Clase 22: Performance final avanzada",
+    "files": {
+      "reference": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-22/reference.wav",
+      "intermediate": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-22/intermediate.wav",
+      "wrong": "/home/juan/Desktop/bajo/artifacts/lesson-audio-regression/lesson-22/wrong.wav"
+    }
+  }
+]

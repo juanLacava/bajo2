@@ -1,9 +1,27 @@
-import { createServer } from "node:http";
+import { createServer as createHttpServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { basename, extname, join, normalize, relative, resolve } from "node:path";
-import { spawn } from "node:child_process";
+import { lessons as sharedLessons } from "./shared/lessons.js";
+import {
+  convertToWav as convertToWavCore,
+  detectAudioStats,
+  detectOnsets,
+  detectPitch,
+  parseAubioTimes,
+  parsePitchOutput
+} from "./lib/audio-tools.js";
+import { compareWithBestReferenceWindow, compareWithReferenceDTW } from "./lib/comparison.js";
+import { buildFeedbackContext, buildFeedbackText, localFeedback } from "./lib/feedback.js";
+import { scoreAnalysis as scoreAnalysisCore } from "./lib/scoring.js";
+import {
+  chooseSegmentation as chooseSegmentationCore,
+  groupNotes as groupNotesCore,
+  legacyGroupNotes as legacyGroupNotesCore,
+  segmentNotesByExpectedGrid as segmentNotesByExpectedGridCore,
+  segmentNotesByOnsets as segmentNotesByOnsetsCore
+} from "./lib/segmentation.js";
 
 function loadDotEnv(path = ".env") {
   if (!existsSync(path)) return;
@@ -29,7 +47,17 @@ const PODCAST_DIR = join(ROOT, "podcasts");
 const STATE_PATH = join(DATA_DIR, "app-state.json");
 const GP_LIBRARY_DIR = resolve(process.env.GP_LIBRARY_DIR || join(process.env.HOME || ROOT, "Descargas", "gp"));
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
-const PUBLIC_FILES = new Set(["/index.html", "/app.js", "/styles.css"]);
+const PUBLIC_FILES = new Set([
+  "/index.html",
+  "/app.js",
+  "/styles.css",
+  "/frontend/constants.js",
+  "/frontend/i18n.js",
+  "/frontend/lesson-data.js",
+  "/frontend/theory-data.js",
+  "/frontend/utils.js",
+  "/shared/lessons.js"
+]);
 const PODCAST_FILE_EXTENSIONS = new Set([".mp3", ".wav", ".m4a", ".ogg", ".webm"]);
 const SUBMISSION_AUDIO_EXTENSIONS = new Set([".wav", ".webm", ".mp3", ".m4a", ".ogg", ".audio"]);
 const GP_FILE_EXTENSIONS = new Set([".gp", ".gp3", ".gp4", ".gp5", ".gpx", ".xml", ".musicxml", ".tex"]);
@@ -50,32 +78,10 @@ const AUTH_ENABLED = Boolean(USE_SUPABASE && SUPABASE_ANON_KEY);
 const DEMO_MODE = String(process.env.DEMO_MODE || "").toLowerCase() === "true";
 const EFFECTIVE_SUPABASE = USE_SUPABASE && !DEMO_MODE;
 const EFFECTIVE_AUTH = AUTH_ENABLED && !DEMO_MODE;
+const AUDIO_PREPROCESS_ENABLED = String(process.env.AUDIO_PREPROCESS || "true").toLowerCase() !== "false";
+const AUDIO_ANALYSIS_FILTER = process.env.AUDIO_ANALYSIS_FILTER || "highpass=f=30,lowpass=f=1800,dynaudnorm=f=80:g=9:p=0.78";
 
-const lessons = [
-  { tempo: 60, expectedNotes: ["E2", "A2", "D3", "G3"], expectedPattern: [{ note: "E2", startBeat: 0, durationBeats: 0.9 }, { note: "A2", startBeat: 1, durationBeats: 0.9 }, { note: "D3", startBeat: 2, durationBeats: 0.9 }, { note: "G3", startBeat: 3, durationBeats: 0.9 }], focus: "volumen parejo, afinacion y ruidos entre cuerdas" },
-  { tempo: 65, expectedNotes: ["E2"], expectedCount: 8, expectedStepBeats: 1, expectedDurationBeats: 0.9, expectedPattern: [{ note: "E2", startBeat: 0, durationBeats: 0.9 }, { note: "E2", startBeat: 1, durationBeats: 0.9 }, { note: "E2", startBeat: 2, durationBeats: 0.9 }, { note: "E2", startBeat: 3, durationBeats: 0.9 }, { note: "E2", startBeat: 4, durationBeats: 0.9 }, { note: "E2", startBeat: 5, durationBeats: 0.9 }, { note: "E2", startBeat: 6, durationBeats: 0.9 }, { note: "E2", startBeat: 7, durationBeats: 0.9 }], focus: "estabilidad con el click, silencios y cortes limpios" },
-  { tempo: 60, expectedNotes: ["F2", "F#2", "G2", "G#2", "B2", "C3", "C#3", "D3"], expectedPattern: [{ note: "F2", startBeat: 0, durationBeats: 0.9 }, { note: "F#2", startBeat: 1, durationBeats: 0.9 }, { note: "G2", startBeat: 2, durationBeats: 0.9 }, { note: "G#2", startBeat: 3, durationBeats: 0.9 }, { note: "B2", startBeat: 4, durationBeats: 0.9 }, { note: "C3", startBeat: 5, durationBeats: 0.9 }, { note: "C#3", startBeat: 6, durationBeats: 0.9 }, { note: "D3", startBeat: 7, durationBeats: 0.9 }], focus: "notas correctas, lectura de tab y separacion entre notas" },
-  { tempo: 70, expectedNotes: ["E2"], expectedCount: 8, expectedStepBeats: 0.5, expectedDurationBeats: 0.45, expectedPattern: [{ note: "E2", startBeat: 0, durationBeats: 0.45 }, { note: "E2", startBeat: 0.5, durationBeats: 0.45 }, { note: "E2", startBeat: 1, durationBeats: 0.45 }, { note: "E2", startBeat: 1.5, durationBeats: 0.45 }, { note: "E2", startBeat: 2, durationBeats: 0.45 }, { note: "E2", startBeat: 2.5, durationBeats: 0.45 }, { note: "E2", startBeat: 3, durationBeats: 0.45 }, { note: "E2", startBeat: 3.5, durationBeats: 0.45 }], focus: "regularidad entre notas y subdivision interna" },
-  { tempo: 65, expectedNotes: ["G2", "A2", "B2", "C3", "D3", "E3", "F#3"], expectedPattern: [{ note: "G2", startBeat: 0, durationBeats: 0.9 }, { note: "A2", startBeat: 1, durationBeats: 0.9 }, { note: "B2", startBeat: 2, durationBeats: 0.9 }, { note: "C3", startBeat: 3, durationBeats: 0.9 }, { note: "D3", startBeat: 4, durationBeats: 0.9 }, { note: "E3", startBeat: 5, durationBeats: 0.9 }, { note: "F#3", startBeat: 6, durationBeats: 0.9 }], focus: "fluidez, raiz reconocible y notas de la escala" },
-  { tempo: 65, expectedNotes: ["G2", "B2", "D3", "E2", "G2", "B2"], expectedPattern: [{ note: "G2", startBeat: 0, durationBeats: 0.9 }, { note: "B2", startBeat: 1, durationBeats: 0.9 }, { note: "D3", startBeat: 2, durationBeats: 0.9 }, { note: "E2", startBeat: 3, durationBeats: 0.9 }, { note: "G2", startBeat: 4, durationBeats: 0.9 }, { note: "B2", startBeat: 5, durationBeats: 0.9 }], focus: "claridad armonica entre mayor y menor" },
-  { tempo: 80, expectedNotes: [], focus: "continuidad, forma y entrada correcta" },
-  { tempo: 60, expectedNotes: [], focus: "ruidos entre notas, duracion y apagado" },
-  { tempo: 80, expectedNotes: ["A2", "C3", "D3", "E3", "G3"], focus: "fraseo, escala y resolucion de frases" },
-  { tempo: 80, expectedNotes: [], focus: "estabilidad, patron y relacion con bateria" },
-  { tempo: 70, expectedNotes: [], focus: "comparacion de notas, ritmo y memoria auditiva" },
-  { tempo: 80, expectedNotes: [], focus: "sonido, tiempo, limpieza, forma y groove" },
-  { tempo: 70, expectedNotes: ["E2", "E3", "A2", "A3", "D3", "D4", "G2", "G3"], expectedPattern: [{ note: "E2", startBeat: 0, durationBeats: 0.8 }, { note: "E3", startBeat: 1, durationBeats: 0.8 }, { note: "A2", startBeat: 2, durationBeats: 0.8 }, { note: "A3", startBeat: 3, durationBeats: 0.8 }, { note: "D3", startBeat: 4, durationBeats: 0.8 }, { note: "D4", startBeat: 5, durationBeats: 0.8 }, { note: "G2", startBeat: 6, durationBeats: 0.8 }, { note: "G3", startBeat: 7, durationBeats: 0.8 }], focus: "saltos limpios, registro y ubicacion en el mastil" },
-  { tempo: 75, expectedNotes: [], focus: "dinamica y control del ataque" },
-  { tempo: 70, expectedNotes: ["A2", "B2", "C3", "D3", "E3", "F3", "G3"], focus: "color menor y fluidez" },
-  { tempo: 72, expectedNotes: ["G2", "B2", "D3", "C3", "E3", "G3", "D3", "F#3", "A3"], expectedPattern: [{ note: "G2", startBeat: 0, durationBeats: 0.8 }, { note: "B2", startBeat: 1, durationBeats: 0.8 }, { note: "D3", startBeat: 2, durationBeats: 0.8 }, { note: "C3", startBeat: 3, durationBeats: 0.8 }, { note: "E3", startBeat: 4, durationBeats: 0.8 }, { note: "G3", startBeat: 5, durationBeats: 0.8 }, { note: "D3", startBeat: 6, durationBeats: 0.8 }, { note: "F#3", startBeat: 7, durationBeats: 0.8 }, { note: "A3", startBeat: 8, durationBeats: 0.8 }], focus: "claridad armonica, notas objetivo y cambios de acorde" },
-  { tempo: 60, expectedNotes: ["E2"], expectedCount: 16, expectedStepBeats: 0.25, expectedDurationBeats: 0.22, expectedPattern: [{ note: "E2", startBeat: 0, durationBeats: 0.22 }, { note: "E2", startBeat: 0.25, durationBeats: 0.22 }, { note: "E2", startBeat: 0.5, durationBeats: 0.22 }, { note: "E2", startBeat: 0.75, durationBeats: 0.22 }, { note: "E2", startBeat: 1, durationBeats: 0.22 }, { note: "E2", startBeat: 1.25, durationBeats: 0.22 }, { note: "E2", startBeat: 1.5, durationBeats: 0.22 }, { note: "E2", startBeat: 1.75, durationBeats: 0.22 }, { note: "E2", startBeat: 2, durationBeats: 0.22 }, { note: "E2", startBeat: 2.25, durationBeats: 0.22 }, { note: "E2", startBeat: 2.5, durationBeats: 0.22 }, { note: "E2", startBeat: 2.75, durationBeats: 0.22 }, { note: "E2", startBeat: 3, durationBeats: 0.22 }, { note: "E2", startBeat: 3.25, durationBeats: 0.22 }, { note: "E2", startBeat: 3.5, durationBeats: 0.22 }, { note: "E2", startBeat: 3.75, durationBeats: 0.22 }], focus: "precision y subdivision interna" },
-  { tempo: 70, expectedNotes: ["E2", "E3", "A2", "A3"], expectedPattern: [{ note: "E2", startBeat: 0, durationBeats: 0.75 }, { note: "E3", startBeat: 1, durationBeats: 0.75 }, { note: "A2", startBeat: 2, durationBeats: 0.75 }, { note: "A3", startBeat: 3, durationBeats: 0.75 }], focus: "control de ruido y consistencia" },
-  { tempo: 85, expectedNotes: ["G2", "A2", "B2", "C3", "D3", "E3", "F3"], expectedPattern: [{ note: "G2", startBeat: 0, durationBeats: 0.8 }, { note: "A2", startBeat: 1, durationBeats: 0.8 }, { note: "B2", startBeat: 2, durationBeats: 0.8 }, { note: "C3", startBeat: 3, durationBeats: 0.8 }, { note: "D3", startBeat: 4, durationBeats: 0.8 }, { note: "E3", startBeat: 5, durationBeats: 0.8 }, { note: "F3", startBeat: 6, durationBeats: 0.8 }], focus: "conexion entre acordes, forma blues y continuidad" },
-  { tempo: 65, expectedNotes: [], focus: "lectura precisa, subdivisiones y silencios" },
-  { tempo: 80, expectedNotes: [], focus: "criterio musical, forma, espacio y soporte a la cancion" },
-  { tempo: 85, expectedNotes: [], focus: "interpretacion completa, groove, sonido y forma" }
-];
-
+const lessons = sharedLessons;
 const mimeTypes = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -338,7 +344,7 @@ async function collectGpFiles(directory = GP_LIBRARY_DIR, baseDirectory = GP_LIB
 }
 
 async function collectSupabaseGpFiles(prefix = "") {
-  if (!USE_SUPABASE || !SUPABASE_GP_BUCKET) return [];
+  if (!EFFECTIVE_SUPABASE || !SUPABASE_GP_BUCKET) return [];
   const entries = await listSupabaseStorageObjects(SUPABASE_GP_BUCKET, prefix);
   const files = [];
   for (const entry of entries) {
@@ -361,7 +367,7 @@ async function collectSupabaseGpFiles(prefix = "") {
 
 async function handleGpFileList(response) {
   try {
-    if (USE_SUPABASE && SUPABASE_GP_BUCKET) {
+    if (EFFECTIVE_SUPABASE && SUPABASE_GP_BUCKET) {
       const files = await collectSupabaseGpFiles();
       sendJson(response, 200, { source: "supabase", bucket: SUPABASE_GP_BUCKET, files });
       return;
@@ -370,7 +376,7 @@ async function handleGpFileList(response) {
     sendJson(response, 200, { source: "local", directory: GP_LIBRARY_DIR, files });
   } catch (error) {
     sendJson(response, 200, {
-      source: USE_SUPABASE && SUPABASE_GP_BUCKET ? "supabase" : "local",
+      source: EFFECTIVE_SUPABASE && SUPABASE_GP_BUCKET ? "supabase" : "local",
       bucket: SUPABASE_GP_BUCKET || undefined,
       directory: GP_LIBRARY_DIR,
       files: [],
@@ -380,10 +386,10 @@ async function handleGpFileList(response) {
 }
 
 async function handleGpFile(response, url) {
-  const source = url.searchParams.get("source") || (USE_SUPABASE && SUPABASE_GP_BUCKET ? "supabase" : "local");
+  const source = url.searchParams.get("source") || (EFFECTIVE_SUPABASE && SUPABASE_GP_BUCKET ? "supabase" : "local");
   const requestedPath = url.searchParams.get("path") || "";
   if (source === "supabase") {
-    if (!USE_SUPABASE || !SUPABASE_GP_BUCKET || !isAllowedSupabaseGpPath(requestedPath)) {
+    if (!EFFECTIVE_SUPABASE || !SUPABASE_GP_BUCKET || !isAllowedSupabaseGpPath(requestedPath)) {
       response.writeHead(403);
       response.end("Forbidden");
       return;
@@ -608,83 +614,11 @@ function formatSubmissionSummary(submission) {
   };
 }
 
-function runCommand(command, args) {
-  return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { stdio: ["ignore", "pipe", "pipe"] });
-    let stdout = "";
-    let stderr = "";
-    child.stdout.on("data", (data) => {
-      stdout += data.toString();
-    });
-    child.stderr.on("data", (data) => {
-      stderr += data.toString();
-    });
-    child.on("error", reject);
-    child.on("close", (code) => {
-      if (code === 0) resolve({ stdout, stderr });
-      else reject(new Error(`${command} fallo con codigo ${code}: ${stderr}`));
-    });
-  });
-}
-
 async function convertToWav(inputPath, outputPath) {
-  await runCommand("ffmpeg", ["-y", "-i", inputPath, "-ac", "1", "-ar", "44100", "-vn", outputPath]);
-}
-
-async function detectPitch(wavPath) {
-  const { stdout } = await runCommand("aubio", ["pitch", "-i", wavPath, "-u", "Hz", "-m", "schmitt", "-s", "-60"]);
-  return stdout
-    .trim()
-    .split("\n")
-    .map((line) => {
-      const [time, frequency] = line.trim().split(/\s+/).map(Number);
-      return { time, frequency };
-    })
-    .filter((point) => Number.isFinite(point.time) && point.frequency >= 40 && point.frequency <= 500);
-}
-
-async function detectOnsets(wavPath) {
-  try {
-    const { stdout } = await runCommand("aubio", ["onset", "-i", wavPath, "-s", "-55"]);
-    return stdout
-      .trim()
-      .split("\n")
-      .map((line) => Number(line.trim().split(/\s+/)[0]))
-      .filter((time) => Number.isFinite(time) && time >= 0);
-  } catch {
-    return [];
-  }
-}
-
-async function detectAudioStats(wavPath) {
-  try {
-    const { stderr } = await runCommand("ffmpeg", ["-hide_banner", "-i", wavPath, "-af", "volumedetect", "-f", "null", "-"]);
-    const meanMatch = stderr.match(/mean_volume:\s*(-?\d+(?:\.\d+)?) dB/);
-    const maxMatch = stderr.match(/max_volume:\s*(-?\d+(?:\.\d+)?) dB/);
-    const durationMatch = stderr.match(/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/);
-    const meanVolumeDb = meanMatch ? Number(meanMatch[1]) : null;
-    const maxVolumeDb = maxMatch ? Number(maxMatch[1]) : null;
-    const durationSeconds = durationMatch
-      ? Number(durationMatch[1]) * 3600 + Number(durationMatch[2]) * 60 + Number(durationMatch[3])
-      : null;
-    return {
-      meanVolumeDb,
-      maxVolumeDb,
-      dynamicRangeDb: Number.isFinite(meanVolumeDb) && Number.isFinite(maxVolumeDb) ? Number((maxVolumeDb - meanVolumeDb).toFixed(1)) : null,
-      durationSeconds: Number.isFinite(durationSeconds) ? Number(durationSeconds.toFixed(3)) : null,
-      clipped: Number.isFinite(maxVolumeDb) ? maxVolumeDb > -1 : false,
-      tooQuiet: Number.isFinite(meanVolumeDb) ? meanVolumeDb < -42 : false
-    };
-  } catch {
-    return {
-      meanVolumeDb: null,
-      maxVolumeDb: null,
-      dynamicRangeDb: null,
-      durationSeconds: null,
-      clipped: false,
-      tooQuiet: false
-    };
-  }
+  await convertToWavCore(inputPath, outputPath, {
+    preprocess: AUDIO_PREPROCESS_ENABLED,
+    filter: AUDIO_ANALYSIS_FILTER
+  });
 }
 
 function frequencyToPitch(frequency) {
@@ -701,10 +635,6 @@ function frequencyToPitch(frequency) {
   };
 }
 
-function frequencyToNote(frequency) {
-  return frequencyToPitch(frequency);
-}
-
 function median(values) {
   if (!values.length) return 0;
   const sorted = [...values].sort((a, b) => a - b);
@@ -712,53 +642,23 @@ function median(values) {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
-function mode(values) {
-  const counts = new Map();
-  for (const value of values) counts.set(value, (counts.get(value) || 0) + 1);
-  return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
-}
-
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
-function signalSignatureValue({ audioStats = {}, notes = [], points = [], onsets = [], actualSpanSeconds = 0 }) {
-  const parts = [
-    Math.round((audioStats.durationSeconds || 0) * 1000),
-    Math.round((audioStats.meanVolumeDb || 0) * 10),
-    Math.round((audioStats.maxVolumeDb || 0) * 10),
-    Math.round((audioStats.dynamicRangeDb || 0) * 10),
-    Math.round(actualSpanSeconds * 1000),
-    points.length,
-    notes.length * 17,
-    onsets.length * 31,
-    Math.round(average(notes.map((note) => note.frequency || 0)) * 10),
-    Math.round(average(notes.map((note) => note.stability || 0)) * 10)
-  ];
-  return parts.reduce((sum, value, index) => sum + (Number.isFinite(value) ? value * (index + 3) : 0), 0);
+function noteToMidi(noteName) {
+  if (!noteName || noteName === "X") return -1; 
+  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const match = String(noteName).trim().match(/^([A-G]#?)(\d)$/);
+  if (!match) return null;
+  const index = names.indexOf(match[1]);
+  const octave = parseInt(match[2], 10);
+  return (octave + 1) * 12 + index;
 }
 
-function scoreNudge(signature, salt, amplitude = 4) {
-  const raw = Math.sin((signature + salt) * 12.9898) * 43758.5453;
-  const normalized = raw - Math.floor(raw);
-  return Math.round((normalized * 2 - 1) * amplitude);
-}
-
-function average(values) {
-  if (!values.length) return 0;
-  return values.reduce((sum, value) => sum + value, 0) / values.length;
-}
-
-function meanAbsolute(values) {
-  if (!values.length) return 0;
-  return average(values.map((value) => Math.abs(value)));
-}
-
-function stdDeviation(values) {
-  if (values.length < 2) return 0;
-  const mean = average(values);
-  const variance = average(values.map((value) => (value - mean) ** 2));
-  return Math.sqrt(variance);
+function bassWrittenNoteToSoundingMidi(noteName) {
+  const midi = noteToMidi(noteName);
+  return midi === -1 || midi === null ? midi : midi - 12;
 }
 
 function midiForNoteName(note) {
@@ -779,132 +679,231 @@ function midiForNoteName(note) {
   return (octave + 1) * 12 + pitchClass + (sharp ? 1 : 0);
 }
 
-function groupNotes(points) {
-  if (!points.length) return [];
-  const groups = [];
-  let current = { start: points[0].time, end: points[0].time, frequencies: [points[0].frequency] };
-  for (let index = 1; index < points.length; index += 1) {
-    const point = points[index];
-    const previous = points[index - 1];
-    const previousMidi = frequencyToNote(previous.frequency).midi;
-    const currentMidi = frequencyToNote(point.frequency).midi;
-    const gap = point.time - previous.time;
-    if (Math.abs(currentMidi - previousMidi) <= 1 && gap < 0.18) {
-      current.end = point.time;
-      current.frequencies.push(point.frequency);
-    } else {
-      groups.push(current);
-      current = { start: point.time, end: point.time, frequencies: [point.frequency] };
+function parseBassTabEvents(tab, lesson = {}) {
+  const openStringMidi = { E: 40, A: 45, D: 50, G: 55 };
+  const lines = String(tab || "")
+    .split(/\r?\n/)
+    .map((line) => {
+      const match = line.match(/^\s*([EADG])\|(.+?)\|?\s*$/i);
+      return match ? { string: match[1].toUpperCase(), body: match[2] } : null;
+    })
+    .filter(Boolean);
+  if (!lines.length) return [];
+
+  const events = [];
+  for (const line of lines) {
+    for (let column = 0; column < line.body.length; column += 1) {
+      const char = line.body[column];
+      if (/\d/.test(char)) {
+        let rawFret = char;
+        let cursor = column + 1;
+        while (cursor < line.body.length && /\d/.test(line.body[cursor])) {
+          rawFret += line.body[cursor];
+          cursor += 1;
+        }
+        const fret = Number(rawFret);
+        if (Number.isFinite(fret)) {
+          const midi = openStringMidi[line.string] + fret;
+          events.push({ column, note: noteNameForMidi(midi), midi, isGhost: false });
+        }
+        column = cursor - 1;
+      } else if (char.toLowerCase() === "x") {
+        events.push({ column, note: null, midi: null, isGhost: true });
+      }
     }
   }
-  groups.push(current);
-  return groups
-    .map((group) => buildNoteFromSegment(group.start, group.end, group.frequencies))
-    .filter((group) => group.duration > 0.05 && group.samples >= 3);
+  if (!events.length) return [];
+
+  const firstColumn = Math.min(...events.map((event) => event.column));
+  const columnBeat = Number.isFinite(lesson.tabColumnBeat) ? lesson.tabColumnBeat : 0.25;
+  const sorted = events.sort((a, b) => a.column - b.column || (a.midi ?? 999) - (b.midi ?? 999));
+  const baseEvents = sorted.map((event, index) => ({
+    note: event.note,
+    midi: event.midi,
+    index,
+    isGhost: event.isGhost,
+    expectedStart: Number(((event.column - firstColumn) * columnBeat).toFixed(3)),
+    expectedDuration: 0
+  }));
+
+  for (let index = 0; index < baseEvents.length; index += 1) {
+    const current = baseEvents[index];
+    const next = baseEvents[index + 1];
+    const gap = next ? Math.max(columnBeat, next.expectedStart - current.expectedStart) : Math.max(columnBeat, lesson.expectedDurationBeats || columnBeat * 3);
+    current.expectedDuration = Number(Math.max(columnBeat * 0.75, gap * 0.82).toFixed(3));
+  }
+
+  const expectedCount = Number(lesson.expectedCount || 0);
+  if (expectedCount > baseEvents.length && baseEvents.length > 0) {
+    const patternLength = Math.max(
+      ...baseEvents.map((event) => event.expectedStart + event.expectedDuration),
+      columnBeat * 4
+    );
+    const repeats = Math.ceil(expectedCount / baseEvents.length);
+    const repeated = [];
+    for (let repeat = 0; repeat < repeats; repeat += 1) {
+      for (const event of baseEvents) {
+        if (repeated.length >= expectedCount) break;
+        repeated.push({
+          ...event,
+          index: repeated.length,
+          expectedStart: Number((event.expectedStart + repeat * patternLength).toFixed(3))
+        });
+      }
+    }
+    return repeated;
+  }
+
+  return baseEvents;
 }
 
-function buildNoteFromSegment(start, end, frequencies) {
-  const midiValues = frequencies.map((frequency) => frequencyToPitch(frequency).midiFloat);
-  const medianMidi = median(midiValues);
-  const medianFrequency = 440 * (2 ** ((medianMidi - 69) / 12));
-  const pitchInfo = frequencyToPitch(medianFrequency);
-  const noteVotes = frequencies.map((frequency) => frequencyToPitch(frequency).note);
-  const mainNote = mode(noteVotes) || pitchInfo.note;
-  const noteMidi = midiForNoteName(mainNote) ?? pitchInfo.midi;
-  const centValues = midiValues.map((midi) => (midi - noteMidi) * 100);
-  const centOffset = median(centValues);
-  const stabilityCents = stdDeviation(centValues);
-  const confidence = noteVotes.filter((note) => note === mainNote).length / Math.max(1, noteVotes.length);
+function noteNameForMidi(midi) {
+  if (!Number.isFinite(midi)) return null;
+  const rounded = Math.round(midi);
+  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  return `${names[((rounded % 12) + 12) % 12]}${Math.floor(rounded / 12) - 1}`;
+}
+
+function pitchClassDistance(a, b) {
+  const raw = Math.abs((((a - b) % 12) + 12) % 12);
+  return Math.min(raw, 12 - raw);
+}
+
+function comparisonPitch(actual, expectedMidi) {
+  if (!actual || expectedMidi === null || expectedMidi === undefined) {
+    return {
+      midiFloat: actual?.midiFloat ?? actual?.midi ?? null,
+      midi: actual?.midi ?? null,
+      note: actual?.note || null,
+      octaveCorrected: false
+    };
+  }
+  const actualMidiFloat = actual.midiFloat ?? actual.midi;
+  if (!Number.isFinite(actualMidiFloat)) {
+    return {
+      midiFloat: actual?.midi ?? null,
+      midi: actual?.midi ?? null,
+      note: actual?.note || null,
+      octaveCorrected: false
+    };
+  }
+  const candidates = [-24, -12, 0, 12, 24].map((shift) => actualMidiFloat + shift);
+  const best = candidates
+    .map((midiFloat) => ({ midiFloat, distance: Math.abs(midiFloat - expectedMidi) }))
+    .sort((a, b) => a.distance - b.distance)[0];
+  const originalPitchClassDistance = pitchClassDistance(Math.round(actualMidiFloat), expectedMidi);
+  const octaveCorrected = best.distance <= 0.55 && Math.abs(best.midiFloat - actualMidiFloat) >= 11.5 && originalPitchClassDistance <= 1;
+  const midiFloat = octaveCorrected ? best.midiFloat : actualMidiFloat;
   return {
-    note: mainNote,
-    midi: noteMidi,
-    midiFloat: Number(medianMidi.toFixed(3)),
-    cents: Number(centOffset.toFixed(1)),
-    frequency: Number(medianFrequency.toFixed(2)),
-    start: Number(start.toFixed(3)),
-    end: Number(end.toFixed(3)),
-    duration: Number(Math.max(0, end - start).toFixed(3)),
-    stability: Number(stabilityCents.toFixed(1)),
-    confidence: Number(confidence.toFixed(2)),
-    samples: frequencies.length
+    midiFloat,
+    midi: Math.round(midiFloat),
+    note: noteNameForMidi(midiFloat),
+    octaveCorrected
   };
 }
 
-function mergeAdjacentNotes(notes) {
-  if (!notes.length) return [];
-  const merged = [];
-  for (const note of notes) {
-    const previous = merged.at(-1);
-    const gap = previous ? note.start - previous.end : Infinity;
-    if (previous && previous.midi === note.midi && gap >= 0 && gap < 0.075) {
-      const totalSamples = previous.samples + note.samples;
-      previous.end = note.end;
-      previous.duration = Number(Math.max(0.05, previous.end - previous.start).toFixed(3));
-      previous.frequency = Number(((previous.frequency * previous.samples + note.frequency * note.samples) / totalSamples).toFixed(2));
-      previous.cents = Number(((previous.cents * previous.samples + note.cents * note.samples) / totalSamples).toFixed(1));
-      previous.stability = Number(Math.max(previous.stability, note.stability).toFixed(1));
-      previous.confidence = Number(((previous.confidence * previous.samples + note.confidence * note.samples) / totalSamples).toFixed(2));
-      previous.samples = totalSamples;
-    } else {
-      merged.push({ ...note });
-    }
-  }
-  return merged;
+function noteReliability(note, beatDuration = 0.75) {
+  const problems = [];
+  const minimumUsefulDuration = Math.min(0.08, Math.max(0.045, beatDuration * 0.12));
+  if (!note) problems.push("sin nota detectada");
+  if (note && note.duration < minimumUsefulDuration) problems.push("duracion demasiado corta");
+  if (note && note.samples < 4) problems.push("pocas muestras de pitch");
+  if (note && Number.isFinite(note.confidence) && note.confidence < 0.58) problems.push("pitch poco consistente");
+  if (note && Number.isFinite(note.stability) && note.stability > 80) problems.push("afinacion inestable");
+  if (note?.requiresAttack && note.attackMatched === false) problems.push("sin ataque claro");
+  return {
+    reliable: problems.length === 0,
+    problems
+  };
+}
+
+function groupNotes(points) {
+  return groupNotesCore(points, { frequencyToPitch });
 }
 
 function legacyGroupNotes(points) {
-  if (!points.length) return [];
-  const groups = [];
-  let current = { start: points[0].time, end: points[0].time, frequencies: [points[0].frequency] };
-  for (let index = 1; index < points.length; index += 1) {
-    const point = points[index];
-    const previous = points[index - 1];
-    const previousMidi = frequencyToNote(previous.frequency).midi;
-    const currentMidi = frequencyToNote(point.frequency).midi;
-    const gap = point.time - previous.time;
-    if (Math.abs(currentMidi - previousMidi) <= 1 && gap < 0.18) {
-      current.end = point.time;
-      current.frequencies.push(point.frequency);
-    } else {
-      groups.push(current);
-      current = { start: point.time, end: point.time, frequencies: [point.frequency] };
-    }
-  }
-  groups.push(current);
-  return groups
-    .map((group) => {
-      const frequency = median(group.frequencies);
-      const { note, midi } = frequencyToNote(frequency);
-      return {
-        note,
-        midi,
-        frequency: Number(frequency.toFixed(2)),
-        start: Number(group.start.toFixed(3)),
-        end: Number(group.end.toFixed(3)),
-        duration: Number(Math.max(0, group.end - group.start).toFixed(3)),
-        stability: Number(stdDeviation(group.frequencies).toFixed(2)),
-        samples: group.frequencies.length
-      };
-    })
-    .filter((group) => group.duration > 0.05);
+  return legacyGroupNotesCore(points, { frequencyToPitch });
 }
 
-function segmentNotesByOnsets(points, onsets) {
-  if (!points.length) return [];
-  const filteredOnsets = [...new Set(onsets.filter((time) => Number.isFinite(time) && time >= 0))].sort((a, b) => a - b);
-  if (!filteredOnsets.length) return groupNotes(points);
+function segmentNotesByOnsets(points, onsets, lesson = null) {
+  return segmentNotesByOnsetsCore(points, onsets, {
+    frequencyToPitch,
+    beatDuration: lesson?.tempo ? 60 / lesson.tempo : 0.5
+  });
+}
 
-  const notes = [];
-  const effectiveOnsets = filteredOnsets[0] > points[0].time + 0.08 ? [points[0].time, ...filteredOnsets] : filteredOnsets;
-  for (let index = 0; index < effectiveOnsets.length; index += 1) {
-    const start = effectiveOnsets[index];
-    const nextStart = effectiveOnsets[index + 1] ?? (points.at(-1)?.time ?? start);
-    const segment = points.filter((point) => point.time >= start - 0.015 && point.time < nextStart - 0.015);
-    if (!segment.length) continue;
-    const pitches = segment.map((point) => point.frequency);
-    notes.push(buildNoteFromSegment(start, segment.at(-1)?.time ?? nextStart, pitches));
+function segmentNotesByExpectedGrid(lesson, points, onsets) {
+  return segmentNotesByExpectedGridCore(lesson, points, onsets, {
+    buildExpectedEvents,
+    frequencyToPitch
+  });
+}
+
+function chooseSegmentation(lesson, onsetNotes, gridNotes) {
+  return chooseSegmentationCore(lesson, onsetNotes, gridNotes, { buildExpectedEvents });
+}
+
+function findBestPerformanceWindow(lesson, notes, audioStats = {}) {
+  const expectedEvents = buildExpectedEvents(lesson, []);
+  if (!notes.length || !expectedEvents.length) {
+    return { notes, window: null };
   }
-  return mergeAdjacentNotes(notes.filter((note) => note.duration >= 0.05 && note.samples >= 3));
+  const expectedSpan = Math.max(...expectedEvents.map((event) => event.expectedStart + event.expectedDuration));
+  const duration = audioStats.durationSeconds || notes.at(-1)?.end || 0;
+  const expectedCount = expectedEvents.length;
+  if (duration <= expectedSpan + 2 && notes.length <= expectedCount * 1.8) {
+    return { notes, window: null };
+  }
+
+  const beatDuration = 60 / lesson.tempo;
+  const matchWindow = Math.max(0.18, Math.min(0.42, beatDuration * 0.5));
+  let best = null;
+  for (const candidate of notes) {
+    const offset = candidate.start - expectedEvents[0].expectedStart;
+    const windowStart = Math.max(0, offset - Math.min(0.12, beatDuration * 0.15));
+    const windowEnd = offset + expectedSpan + Math.min(0.45, beatDuration * 0.5);
+    const windowNotes = notes.filter((note) => note.start >= windowStart && note.start <= windowEnd);
+    if (!windowNotes.length) continue;
+    const used = new Set();
+    let score = 0;
+    for (const expected of expectedEvents) {
+      const target = expected.expectedStart + offset;
+      let bestMatch = null;
+      for (let index = 0; index < windowNotes.length; index += 1) {
+        if (used.has(index)) continue;
+        const actual = windowNotes[index];
+        const distance = Math.abs(actual.start - target);
+        if (distance > matchWindow) continue;
+        const expectedMidi = expected.midi;
+        const pitchDistance = expectedMidi === null ? 0 : Math.abs((actual.midiFloat ?? actual.midi) - expectedMidi);
+        const matchScore = 4 - distance / matchWindow - pitchDistance * 0.9;
+        if (!bestMatch || matchScore > bestMatch.score) bestMatch = { index, actual, score: matchScore };
+      }
+      if (bestMatch) {
+        used.add(bestMatch.index);
+        score += Math.max(0.5, bestMatch.score);
+      }
+    }
+    score -= Math.max(0, windowNotes.length - expectedCount) * 0.35;
+    if (!best || score > best.score) {
+      best = { score, notes: windowNotes, start: windowStart, end: windowEnd };
+    }
+  }
+
+  const minimumUsefulScore = Math.max(1.5, expectedCount * 0.75);
+  if (!best || best.score < minimumUsefulScore || best.notes.length >= notes.length) {
+    return { notes, window: null };
+  }
+  return {
+    notes: best.notes,
+    window: {
+      start: Number(best.start.toFixed(3)),
+      end: Number(best.end.toFixed(3)),
+      originalNoteCount: notes.length,
+      selectedNoteCount: best.notes.length,
+      score: Number(best.score.toFixed(2))
+    }
+  };
 }
 
 function estimateTempo(notes) {
@@ -930,13 +929,31 @@ function timingOffsetFor(expectedEvents, notes) {
 
 function buildExpectedEvents(lesson, detectedNotes) {
   if (Array.isArray(lesson.expectedPattern) && lesson.expectedPattern.length) {
-    return lesson.expectedPattern.map((event, index) => ({
-      note: event.note || null,
-      midi: midiForNoteName(event.note || null),
+    return lesson.expectedPattern
+      .filter((event) => event?.note && event.note !== "X")
+      .map((event, index) => ({
+      note: event.note === "X" ? null : (event.note || null),
+      midi: event.note === "X" ? null : midiForNoteName(event.note || null),
       index,
+      isGhost: event.isGhost || event.note === "X",
+      expectedSource: "manual-pattern",
       expectedStart: Number(((event.startBeat || 0) * (60 / lesson.tempo)).toFixed(3)),
       expectedDuration: Number((((event.durationBeats || 0.85)) * (60 / lesson.tempo)).toFixed(3))
     }));
+  }
+  const tabEvents = parseBassTabEvents(lesson.tab, lesson);
+  if (tabEvents.length) {
+    return tabEvents
+      .filter((event) => !event.isGhost)
+      .map((event, index) => ({
+        note: event.note,
+        midi: event.midi,
+        index,
+        isGhost: false,
+        expectedSource: "lesson-tab-fallback",
+        expectedStart: Number((event.expectedStart * (60 / lesson.tempo)).toFixed(3)),
+        expectedDuration: Number((Math.max(0.12, event.expectedDuration) * (60 / lesson.tempo)).toFixed(3))
+      }));
   }
   const stepBeats = lesson.expectedStepBeats || 1;
   const durationBeats = lesson.expectedDurationBeats || Math.max(0.2, stepBeats * 0.85);
@@ -947,6 +964,7 @@ function buildExpectedEvents(lesson, detectedNotes) {
       note: repeatedPattern ? lesson.expectedNotes[0] : lesson.expectedNotes[index],
       midi: midiForNoteName(repeatedPattern ? lesson.expectedNotes[0] : lesson.expectedNotes[index]),
       index,
+      expectedSource: "expected-notes",
       expectedStart: Number((index * stepBeats * (60 / lesson.tempo)).toFixed(3)),
       expectedDuration: Number((durationBeats * (60 / lesson.tempo)).toFixed(3))
     }));
@@ -955,51 +973,156 @@ function buildExpectedEvents(lesson, detectedNotes) {
     note: null,
     midi: null,
     index,
+    expectedSource: "detected-notes",
     expectedStart: Number((index * stepBeats * (60 / lesson.tempo)).toFixed(3)),
     expectedDuration: Number((durationBeats * (60 / lesson.tempo)).toFixed(3))
   }));
 }
 
-function compareToLesson(lesson, notes) {
+function alignmentPitchCost(expected, actual) {
+  if (!actual || expected.midi === null || expected.midi === undefined) return 0;
+  const comparablePitch = comparisonPitch(actual, expected.midi);
+  if (!Number.isFinite(comparablePitch.midiFloat)) return 4;
+  const semitoneDistance = Math.abs(comparablePitch.midiFloat - expected.midi);
+  const octavePenalty = comparablePitch.octaveCorrected ? 0.35 : 0;
+  return Math.min(4, semitoneDistance) + octavePenalty;
+}
+
+function notePairStatus({ actual, expected, reliability, comparablePitch, centsError }) {
+  if (!actual) return "missing";
+  if (expected.isGhost) return reliability.reliable ? "ghost" : "unclear";
+  if (!expected.note) return reliability.reliable ? "detected" : "unclear";
+  if (!Number.isFinite(centsError)) return "wrong";
+  if (Math.abs(centsError) > 50) return "wrong";
+  if (comparablePitch.octaveCorrected) return "octave";
+  if (!reliability.reliable) return "unclear";
+  if (Math.abs(centsError) <= 50) return comparablePitch.octaveCorrected ? "octave" : "correct";
+  return "wrong";
+}
+
+function compareWithReference(lesson, notes) {
   const expectedEvents = buildExpectedEvents(lesson, notes);
   const beatDuration = 60 / lesson.tempo;
   const timingOffset = timingOffsetFor(expectedEvents, notes);
-  const usedActualIndexes = new Set();
-  const pairs = expectedEvents.map((expected, index) => {
+  const referenceCount = expectedEvents.length;
+  const actualCount = notes.length;
+
+  if (!referenceCount) {
+    return {
+      expectedEvents,
+      pairs: [],
+      timingOffsetMs: Math.round(timingOffset * 1000),
+      missingNotes: 0,
+      extraNotes: actualCount,
+      unmatchedActualIndexes: notes.map((_, index) => index),
+      extraEvents: notes.map((note, index) => ({ index, note })),
+      alignmentCost: 0,
+      alignmentMethod: "reference-dtw"
+    };
+  }
+
+  const missingCost = 2.8;
+  const extraCost = 1.35;
+  const maxWarpSeconds = Math.max(0.7, beatDuration * 1.35);
+  const dp = Array.from({ length: referenceCount + 1 }, () => new Array(actualCount + 1).fill(Infinity));
+  const back = Array.from({ length: referenceCount + 1 }, () => new Array(actualCount + 1).fill(null));
+  dp[0][0] = 0;
+
+  for (let refIndex = 1; refIndex <= referenceCount; refIndex += 1) {
+    dp[refIndex][0] = dp[refIndex - 1][0] + missingCost;
+    back[refIndex][0] = "missing";
+  }
+  for (let actualIndex = 1; actualIndex <= actualCount; actualIndex += 1) {
+    dp[0][actualIndex] = dp[0][actualIndex - 1] + extraCost;
+    back[0][actualIndex] = "extra";
+  }
+
+  function localMatchCost(refIndex, actualIndex) {
+    const expected = expectedEvents[refIndex];
+    const actual = notes[actualIndex];
     const adjustedStart = expected.expectedStart + timingOffset;
-    const searchWindow = Math.max(0.16, Math.min(0.42, beatDuration * 0.52));
-    let best = null;
-    for (let actualIndex = 0; actualIndex < notes.length; actualIndex += 1) {
-      if (usedActualIndexes.has(actualIndex)) continue;
-      const actual = notes[actualIndex];
-      const onsetDistance = Math.abs(actual.start - adjustedStart);
-      const noteDistance = expected.midi === null ? 0 : Math.abs(actual.midi - expected.midi);
-      if (onsetDistance > searchWindow && actualIndex !== index) continue;
-      const score = (onsetDistance * 1000) + (noteDistance * 120) + Math.abs(actualIndex - index) * 40;
-      if (!best || score < best.score) best = { actual, actualIndex, score };
+    const onsetDistance = Math.abs(actual.start - adjustedStart);
+    const timeCost = Math.min(4.5, onsetDistance / Math.max(0.16, beatDuration * 0.55));
+    const warpPenalty = onsetDistance > maxWarpSeconds ? (onsetDistance - maxWarpSeconds) / beatDuration * 3 : 0;
+    const pitchCost = alignmentPitchCost(expected, actual) * 0.85;
+    const indexCost = Math.abs(refIndex - actualIndex) * 0.05;
+    const reliability = noteReliability(actual, beatDuration);
+    const reliabilityCost = reliability.reliable ? 0 : 0.45;
+    return timeCost + warpPenalty + pitchCost + indexCost + reliabilityCost;
+  }
+
+  for (let refIndex = 1; refIndex <= referenceCount; refIndex += 1) {
+    for (let actualIndex = 1; actualIndex <= actualCount; actualIndex += 1) {
+      const matchCost = dp[refIndex - 1][actualIndex - 1] + localMatchCost(refIndex - 1, actualIndex - 1);
+      const omitCost = dp[refIndex - 1][actualIndex] + missingCost;
+      const insertCost = dp[refIndex][actualIndex - 1] + extraCost;
+      const bestCost = Math.min(matchCost, omitCost, insertCost);
+      dp[refIndex][actualIndex] = bestCost;
+      if (bestCost === matchCost) back[refIndex][actualIndex] = "match";
+      else if (bestCost === omitCost) back[refIndex][actualIndex] = "missing";
+      else back[refIndex][actualIndex] = "extra";
     }
-    if (!best && notes[index] && !usedActualIndexes.has(index)) {
-      best = { actual: notes[index], actualIndex: index, score: 9999 };
+  }
+
+  const matchedActualByExpected = new Map();
+  const omittedExpectedIndexes = new Set();
+  const extraActualIndexes = new Set();
+  let refCursor = referenceCount;
+  let actualCursor = actualCount;
+  while (refCursor > 0 || actualCursor > 0) {
+    const operation = back[refCursor][actualCursor];
+    if (operation === "match") {
+      matchedActualByExpected.set(refCursor - 1, actualCursor - 1);
+      refCursor -= 1;
+      actualCursor -= 1;
+    } else if (operation === "missing") {
+      omittedExpectedIndexes.add(refCursor - 1);
+      refCursor -= 1;
+    } else if (operation === "extra") {
+      extraActualIndexes.add(actualCursor - 1);
+      actualCursor -= 1;
+    } else {
+      break;
     }
-    const actual = best?.actual || null;
-    if (best) usedActualIndexes.add(best.actualIndex);
+  }
+
+  const matchedActualIndexes = new Set([...matchedActualByExpected.values()]);
+  for (let actualIndex = 0; actualIndex < actualCount; actualIndex += 1) {
+    if (!matchedActualIndexes.has(actualIndex)) extraActualIndexes.add(actualIndex);
+  }
+
+  const pairs = expectedEvents.map((expected, index) => {
+    const actualIndex = matchedActualByExpected.has(index) ? matchedActualByExpected.get(index) : null;
+    const actual = actualIndex !== null ? notes[actualIndex] : null;
+    const adjustedStart = expected.expectedStart + timingOffset;
+    const reliability = actual ? noteReliability(actual, beatDuration) : { reliable: false, problems: ["sin nota detectada"] };
+    const comparablePitch = comparisonPitch(actual, expected.midi);
     const centsError = actual && expected.midi !== null
-      ? Number((((actual.midiFloat ?? actual.midi) - expected.midi) * 100).toFixed(1))
+      ? Number(((comparablePitch.midiFloat - expected.midi) * 100).toFixed(1))
       : null;
     const onsetErrorMs = actual ? Math.round(((actual.start - adjustedStart) * 1000)) : null;
     const durationErrorMs = actual ? Math.round((actual.duration - expected.expectedDuration) * 1000) : null;
+    const status = notePairStatus({ actual, expected, reliability, comparablePitch, centsError });
+    const pitchWithinTolerance = expected.note && Number.isFinite(centsError) && Math.abs(centsError) <= 50;
     const noteCorrect = actual
-      ? (expected.note ? Math.abs(centsError ?? 999) <= 50 : true)
+      ? (expected.note ? pitchWithinTolerance : reliability.reliable)
       : false;
     return {
       index,
-      actualIndex: best?.actualIndex ?? null,
+      actualIndex,
       expectedNote: expected.note,
+      expectedIsGhost: Boolean(expected.isGhost),
+      expectedSource: expected.expectedSource || "unknown",
       detectedNote: actual?.note || null,
+      comparedNote: comparablePitch.note,
+      octaveCorrected: comparablePitch.octaveCorrected,
+      status,
       centsError,
       intonationCents: actual ? actual.cents ?? null : null,
       pitchStabilityCents: actual ? actual.stability ?? null : null,
       pitchConfidence: actual ? actual.confidence ?? null : null,
+      reliable: reliability.reliable,
+      reliabilityProblems: reliability.problems,
       onsetErrorMs,
       durationErrorMs,
       expectedStartMs: Math.round(adjustedStart * 1000),
@@ -1008,270 +1131,35 @@ function compareToLesson(lesson, notes) {
       noteCorrect
     };
   });
-  const matchedActualIndexes = new Set(pairs.map((pair) => pair.actualIndex).filter((value) => value !== null));
+
+  const unmatchedActualIndexes = notes.map((_, index) => index).filter((index) => !matchedActualIndexes.has(index));
   return {
     expectedEvents,
     pairs,
     timingOffsetMs: Math.round(timingOffset * 1000),
     missingNotes: pairs.filter((pair) => !pair.detectedNote).length,
-    extraNotes: Math.max(0, notes.length - matchedActualIndexes.size),
-    unmatchedActualIndexes: notes.map((_, index) => index).filter((index) => !matchedActualIndexes.has(index))
+    extraNotes: unmatchedActualIndexes.length,
+    unmatchedActualIndexes,
+    omittedEvents: [...omittedExpectedIndexes].sort((a, b) => a - b).map((index) => expectedEvents[index]),
+    extraEvents: unmatchedActualIndexes.map((index) => ({ index, note: notes[index] })),
+    alignmentCost: Number((dp[referenceCount][actualCount] || 0).toFixed(3)),
+    alignmentMethod: "reference-dtw"
   };
 }
 
-function scoreAnalysis(lesson, notes, points, onsets = [], audioStats = {}) {
-  const detectedNotes = notes.map((note) => note.note);
-  const uniqueDetected = [...new Set(detectedNotes)];
-  const tempoDetected = estimateTempo(notes);
-  const comparison = compareToLesson(lesson, notes);
-  const expectedSpanSeconds = comparison.expectedEvents.length
-    ? Math.max(...comparison.expectedEvents.map((event) => event.expectedStart + event.expectedDuration))
-    : Math.max(1, audioStats.durationSeconds || 0);
-  const actualSpanSeconds = notes.length
-    ? Math.max(...notes.map((note) => note.end)) - Math.min(...notes.map((note) => note.start))
-    : audioStats.durationSeconds || 0;
-  const performanceDurationErrorMs = Math.round(Math.abs(actualSpanSeconds - expectedSpanSeconds) * 1000);
-  const signature = signalSignatureValue({ audioStats, notes, points, onsets, actualSpanSeconds });
-  const noteComparisons = comparison.pairs.filter((pair) => pair.expectedNote);
-  const matchedPairs = comparison.pairs.filter((pair) => pair.detectedNote);
-  const noteAccuracy = !notes.length
-    ? 0
-    : noteComparisons.length
-    ? noteComparisons.filter((pair) => pair.noteCorrect).length / noteComparisons.length
-    : clamp(uniqueDetected.length / Math.max(1, Math.min(notes.length || 1, 4)), 0.45, 0.95);
-  const meanPitchError = meanAbsolute(noteComparisons.map((pair) => pair.centsError).filter((value) => Number.isFinite(value)));
-  const intonationPenalty = noteComparisons.length ? clamp(meanPitchError / 2.4, 0, 28) : 0;
-  const completionRatio = comparison.pairs.length ? matchedPairs.length / comparison.pairs.length : 1;
-  const attackCoverage = comparison.expectedEvents.length
-    ? clamp(notes.length / comparison.expectedEvents.length, 0, 1.2)
-    : 1;
-  const noteScore = Math.round(clamp((notes.length ? 20 : 8) + noteAccuracy * 52 + completionRatio * 18 + attackCoverage * 10 - intonationPenalty - comparison.extraNotes * 4 + scoreNudge(signature, 11, 3), 8, 98));
-
-  const onsetErrors = comparison.pairs.map((pair) => pair.onsetErrorMs).filter((value) => Number.isFinite(value));
-  const meanOnsetError = meanAbsolute(onsetErrors);
-  const tempoError = tempoDetected ? Math.abs(tempoDetected - lesson.tempo) : 20;
-  const entranceSpread = stdDeviation(onsetErrors);
-  const attackCountPenalty = Math.abs(notes.length - comparison.expectedEvents.length) * 6;
-  const totalDurationPenalty = performanceDurationErrorMs / 95;
-  const timingPenalty = (meanOnsetError / 5.5) + (tempoError * 0.85) + comparison.missingNotes * 5 + (entranceSpread / 28) + attackCountPenalty + totalDurationPenalty;
-  const timeScore = notes.length ? Math.round(clamp(100 - timingPenalty + scoreNudge(signature, 23, 4), 8, 98)) : 8;
-
-  const beatDuration = 60 / lesson.tempo;
-  const durationErrors = comparison.pairs
-    .map((pair) => pair.durationErrorMs)
-    .filter((value) => Number.isFinite(value));
-  const meanDurationError = meanAbsolute(durationErrors);
-  const durationBalance = stdDeviation(durationErrors);
-  const durationScore = notes.length ? Math.round(clamp(98 - (meanDurationError / 22) - (durationBalance / 35) - comparison.missingNotes * 4 - comparison.extraNotes * 2 + scoreNudge(signature, 37, 4), 10, 98)) : 10;
-
-  const span = points.length > 1 ? Math.max(points.at(-1).time - points[0].time, beatDuration) : beatDuration;
-  const sustainedRatio = notes.reduce((sum, note) => sum + note.duration, 0) / span;
-  const pitchInstability = average(notes.map((note) => note.stability || 0));
-  const pitchConfidence = average(notes.map((note) => note.confidence || 0));
-  const volumePenalty = (audioStats.tooQuiet ? 12 : 0)
-    + (audioStats.clipped ? 16 : 0)
-    + (Number.isFinite(audioStats.dynamicRangeDb) && audioStats.dynamicRangeDb < 2.5 ? 5 : 0);
-  const cleanlinessScore = notes.length ? Math.round(clamp(63 + sustainedRatio * 20 + pitchConfidence * 12 - pitchInstability * 0.55 - comparison.extraNotes * 4 - volumePenalty + scoreNudge(signature, 41, 3), 20, 96)) : 20;
-
-  const durationStd = stdDeviation(notes.map((note) => note.duration));
-  const onsetStd = stdDeviation(onsetErrors);
-  const intervalStd = stdDeviation(notes.slice(1).map((note, index) => note.start - notes[index].start));
-  const consistencyScore = notes.length ? Math.round(clamp(94 - durationStd * 95 - intervalStd * 70 - (onsetStd / 9) - (meanDurationError / 45) - (durationBalance / 35) - comparison.extraNotes * 3 + scoreNudge(signature, 53, 4), 12, 96)) : 12;
-  const grooveScore = Math.round(clamp((timeScore * 0.5) + (consistencyScore * 0.25) + (durationScore * 0.15) + (cleanlinessScore * 0.1) - Math.max(0, 1 - attackCoverage) * 14 + scoreNudge(signature, 67, 3), 8, 97));
-
-  const issues = [];
-  if (!notes.length) issues.push("No se detectaron notas claras. Puede haber poco volumen, ruido o una toma demasiado corta.");
-  if (comparison.missingNotes > 0) issues.push(`Faltan ${comparison.missingNotes} notas esperadas.`);
-  if (comparison.extraNotes > 0) issues.push(`Aparecen ${comparison.extraNotes} notas extra o ataques duplicados.`);
-  if (performanceDurationErrorMs > 450) issues.push(`La toma dura ${performanceDurationErrorMs} ms fuera de la duracion esperada del ejercicio.`);
-  if (noteComparisons.some((pair) => pair.expectedNote && !pair.noteCorrect)) {
-    const wrong = noteComparisons.filter((pair) => !pair.noteCorrect).slice(0, 3).map((pair) => {
-      const cents = Number.isFinite(pair.centsError) ? ` (${pair.centsError > 0 ? "+" : ""}${pair.centsError} cents)` : "";
-      return `#${pair.index + 1}: esperaba ${pair.expectedNote} y salio ${pair.detectedNote || "sin nota"}${cents}`;
-    });
-    issues.push(`Hay notas incorrectas: ${wrong.join("; ")}.`);
-  }
-  if (meanPitchError > 35) issues.push(`La afinacion se desvia ${Math.round(meanPitchError)} cents en promedio sobre las notas esperadas.`);
-  if (meanOnsetError > 110) issues.push(`Las entradas se desalinean del pulso por ${Math.round(meanOnsetError)} ms en promedio.`);
-  if (meanDurationError > 140) issues.push(`La duracion de las notas no esta pareja respecto al pulso.`);
-  if (pitchInstability > 45 || cleanlinessScore < 65) issues.push("Hay ruido, cuerda vecina o pitch inestable entre notas.");
-  if (audioStats.tooQuiet) issues.push("La toma esta muy baja de volumen; conviene acercar el bajo o subir ganancia sin saturar.");
-  if (audioStats.clipped) issues.push("La toma satura; baja la ganancia de entrada para que la IA pueda leer mejor el ataque.");
-  if (!issues.length) issues.push("La toma esta bastante alineada con la leccion y no aparece un problema dominante.");
-
-  return {
-    scores: {
-      Tiempo: timeScore,
-      Notas: noteScore,
-      Duracion: durationScore,
-      Limpieza: cleanlinessScore,
-      Consistencia: consistencyScore,
-      Groove: grooveScore
-    },
-    tempoDetected,
-    detectedNotes,
-    mainNote: mode(detectedNotes),
-    uniqueDetected,
-    onsetsDetected: onsets.map((time) => Number(time.toFixed(3))),
-    comparison,
-    metrics: {
-      noteAccuracy: Number((noteAccuracy * 100).toFixed(1)),
-      completion: Number((completionRatio * 100).toFixed(1)),
-      meanPitchErrorCents: Math.round(meanPitchError),
-      meanOnsetErrorMs: Math.round(meanOnsetError),
-      meanDurationErrorMs: Math.round(meanDurationError),
-      performanceDurationErrorMs,
-      expectedSpanSeconds: Number(expectedSpanSeconds.toFixed(3)),
-      actualSpanSeconds: Number(actualSpanSeconds.toFixed(3)),
-      attackCoverage: Number((attackCoverage * 100).toFixed(1)),
-      takeFingerprint: String(Math.abs(Math.round(signature))).slice(-6).padStart(6, "0"),
-      onsetSpreadMs: Math.round(entranceSpread),
-      durationSpreadMs: Math.round(durationBalance),
-      tempoError,
-      sustainedRatio: Number(sustainedRatio.toFixed(2)),
-      pitchInstability: Number(pitchInstability.toFixed(1)),
-      pitchConfidence: Number(pitchConfidence.toFixed(2)),
-      timingOffsetMs: comparison.timingOffsetMs,
-      audio: audioStats
-    },
-    issues
-  };
+function compareToLesson(lesson, notes) {
+  return compareWithReference(lesson, notes);
 }
 
-function scoreAverage(scores) {
-  return Math.round(
-    (scores.Tiempo * 0.24)
-    + (scores.Notas * 0.24)
-    + (scores.Duracion * 0.16)
-    + (scores.Limpieza * 0.14)
-    + (scores.Consistencia * 0.12)
-    + (scores.Groove * 0.1)
-  );
+function scoreAnalysis(lesson, notes, points, onsets = [], audioStats = {}, robustComparison = null) {
+  return scoreAnalysisCore(lesson, notes, points, onsets, audioStats, robustComparison, {
+    compareToLesson,
+    estimateTempo
+  });
 }
 
-function feedbackLevel(average) {
-  if (average >= 85) return "listo para avanzar";
-  if (average >= 72) return "aprobable con refuerzo";
-  if (average >= 55) return "repetir con foco";
-  return "regrabar desde mas lento";
-}
-
-function strongestScore(scores) {
-  return Object.entries(scores).sort((a, b) => b[1] - a[1])[0]?.[0] || "tiempo";
-}
-
-function weakestScore(scores) {
-  return Object.entries(scores).sort((a, b) => a[1] - b[1])[0]?.[0] || "tiempo";
-}
-
-function firstWrongNotePair(analysis) {
-  return analysis.comparison?.pairs?.find((pair) => pair.expectedNote && !pair.noteCorrect) || null;
-}
-
-function evidenceForWeakness(weakestName, analysis) {
-  const metrics = analysis.metrics || {};
-  if (!analysis.notes?.length && !analysis.detectedNotes?.length) {
-    return "La deteccion no encontro notas estables; antes de corregir musicalmente conviene mejorar la toma.";
-  }
-  if (weakestName === "Notas") {
-    const wrong = firstWrongNotePair(analysis);
-    if (wrong) return `La primera diferencia aparece en la nota ${wrong.index + 1}: esperaba ${wrong.expectedNote} y salio ${wrong.detectedNote || "sin nota clara"}.`;
-    if (analysis.comparison?.missingNotes) return `Faltan ${analysis.comparison.missingNotes} ataques respecto del ejercicio.`;
-    if (analysis.comparison?.extraNotes) return `Hay ${analysis.comparison.extraNotes} ataques extra que ensucian la lectura.`;
-  }
-  if (weakestName === "Tiempo" || weakestName === "Groove" || weakestName === "Consistencia") {
-    const onset = Number.isFinite(metrics.meanOnsetErrorMs) ? metrics.meanOnsetErrorMs : null;
-    const tempo = analysis.tempoDetected ? ` El tempo detectado ronda ${analysis.tempoDetected} BPM contra ${analysis.lessonTempo || "el tempo esperado"}.` : "";
-    return onset !== null ? `Las entradas se corren en promedio ${onset} ms del pulso.${tempo}` : "El pulso no aparece suficientemente estable para estimar el tempo.";
-  }
-  if (weakestName === "Duracion") {
-    return Number.isFinite(metrics.meanDurationErrorMs)
-      ? `Las notas duran en promedio ${metrics.meanDurationErrorMs} ms fuera del valor esperado.`
-      : "Las duraciones no quedan parejas entre ataques.";
-  }
-  if (weakestName === "Limpieza") {
-    return Number.isFinite(metrics.pitchInstability)
-      ? `La estabilidad de pitch promedio fue ${metrics.pitchInstability}; puede haber ruido, cuerda vecina o ataque poco definido.`
-      : "La toma muestra ruido o ataques poco definidos entre notas.";
-  }
-  return analysis.issues?.[0] || "La toma necesita una repeticion mas controlada.";
-}
-
-function correctionForWeakness(weakestName, lesson, analysis) {
-  const targetTempo = Math.max(40, lesson.tempo - 10);
-  if (!analysis.notes?.length && !analysis.detectedNotes?.length) {
-    return "Regraba 15 segundos cerca del microfono, una nota por vez, con el metronomo audible solo si no tapa al bajo.";
-  }
-  if (weakestName === "Notas") {
-    const wrong = firstWrongNotePair(analysis);
-    const noteText = wrong?.expectedNote ? ` Arranca aislando ${wrong.expectedNote} antes de tocar la frase completa.` : "";
-    return `Toca la secuencia sin metronomo una vez diciendo el nombre de cada nota, despues repetila a ${targetTempo} BPM.${noteText}`;
-  }
-  if (weakestName === "Tiempo" || weakestName === "Groove" || weakestName === "Consistencia") {
-    return `Practica cuatro vueltas a ${targetTempo} BPM marcando el pie en negras. Si una entrada cae tarde, no pares: volve al siguiente pulso.`;
-  }
-  if (weakestName === "Duracion") {
-    return "Toca cada nota y apagala exactamente antes del siguiente pulso. Busca finales cortos y parejos antes de subir velocidad.";
-  }
-  if (weakestName === "Limpieza") {
-    return "Toca mas lento usando muting: apoya la mano derecha en la cuerda grave vecina y libera presion de la izquierda apenas termina cada nota.";
-  }
-  return `Repite el ejercicio a ${targetTempo} BPM y graba una toma sin detenerte.`;
-}
-
-function nextStepForFeedback(average, weakestName, lesson, analysis) {
-  if (!analysis.notes?.length && !analysis.detectedNotes?.length) {
-    return "Regraba una toma corta y clara antes de enviarla al profesor.";
-  }
-  if (average >= 85) return "Podes avanzar de clase; guarda una toma lenta como referencia de sonido limpio.";
-  if (average >= 72) return `Antes de avanzar, hace una pasada extra enfocada solo en ${weakestName.toLowerCase()}.`;
-  return `Repeti la entrega a ${Math.max(40, lesson.tempo - 10)} BPM y compara la tabla nota por nota.`;
-}
-
-function buildFeedbackText({ mainProblem, evidence, correction, nextStep, positive, level }) {
-  return `
-    <strong>Estado:</strong> ${level}.<br>
-    <strong>Lo mejor:</strong> ${positive}.<br>
-    <strong>Principal punto a corregir:</strong> ${mainProblem}.<br>
-    <strong>Evidencia:</strong> ${evidence}<br>
-    <strong>Correccion recomendada:</strong> ${correction}<br>
-    <strong>Siguiente paso:</strong> ${nextStep}
-  `;
-}
-
-function buildFeedbackContext(lesson, analysis) {
-  const scores = analysis.scores;
-  const weakestName = weakestScore(scores);
-  const average = scoreAverage(scores);
-  const level = feedbackLevel(average);
-  const positive = `${strongestScore(scores).toLowerCase()} fue lo mas solido de la toma`;
-  const evidence = evidenceForWeakness(weakestName, analysis);
-  const correction = correctionForWeakness(weakestName, lesson, analysis);
-  const nextStep = nextStepForFeedback(average, weakestName, lesson, analysis);
-  return {
-    average,
-    level,
-    mainProblem: weakestName.toLowerCase(),
-    positive,
-    evidence,
-    correction,
-    nextStep,
-    teacherEscalation: average < 55 || analysis.issues?.some((issue) => issue.includes("No se detectaron notas claras"))
-  };
-}
-
-function localFeedback(lesson, analysis) {
-  const context = buildFeedbackContext(lesson, analysis);
-  return {
-    average: context.average,
-    text: buildFeedbackText(context),
-    source: "local",
-    teacherEscalation: context.teacherEscalation
-  };
-}
-
-async function generateGroqFeedback(lesson, analysis) {
-  const context = buildFeedbackContext(lesson, analysis);
+async function generateGroqFeedback(lesson, analysis, history = []) {
+  const context = buildFeedbackContext(lesson, analysis, history);
   try {
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
@@ -1280,8 +1168,34 @@ async function generateGroqFeedback(lesson, analysis) {
         model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
         temperature: 0.2,
         messages: [
-          { role: "system", content: "Sos un profesor de bajo electrico. Devolve feedback breve, concreto y accionable para un alumno principiante. Usa solo las metricas y el contexto recomendado. No incluyas HTML, markdown ni metricas inventadas." },
-          { role: "user", content: JSON.stringify({ lesson, analysis, recommendedContext: context }) }
+          { 
+            role: "system", 
+            content: "Sos un profesor experto de bajo eléctrico (tono docente, cálido, socrático). Seguí el método 'Sándwich': empezá con un logro real, seguí con 1-2 errores técnicos específicos (citando notas/compases si podés) y terminá con una acción correctiva concreta basada en el desarrollo de la clase. Usá solo las métricas y el contexto recomendado. No incluyas HTML, markdown ni métricas inventadas." 
+          },
+          { 
+            role: "user", 
+            content: JSON.stringify({ 
+              pedagogicalContext: {
+                goal: lesson.goal,
+                focus: lesson.focus,
+                targetMistakes: lesson.development?.mistakes || [],
+                targetCriteria: lesson.development?.criteria || []
+              },
+              analysis: { 
+                scores: analysis.scores, 
+                metrics: analysis.metrics, 
+                issues: analysis.issues,
+                details: analysis.robustComparison.pairs.slice(0, 24).map((p, i) => ({
+                  n: i + 1,
+                  expected: p.expectedNote,
+                  detected: p.detectedNote,
+                  status: p.correct ? "OK" : (p.detectedNote ? "Incorrecta" : "Omitida")
+                })),
+                extraNotes: analysis.robustComparison.metrics.extraNotes
+              }, 
+              recommendedContext: context 
+            }) 
+          }
         ],
         response_format: {
           type: "json_schema",
@@ -1327,14 +1241,14 @@ async function generateGroqFeedback(lesson, analysis) {
       teacherEscalation: feedbackContext.teacherEscalation
     };
   } catch (error) {
-    const fallback = process.env.OPENAI_API_KEY ? await generateOpenAIFeedback(lesson, analysis) : localFeedback(lesson, analysis);
+    const fallback = process.env.OPENAI_API_KEY ? await generateOpenAIFeedback(lesson, analysis, history) : localFeedback(lesson, analysis, history);
     fallback.text += `<br><strong>Nota:</strong> Groq no respondio, se uso ${fallback.source === "openai" ? "OpenAI" : "feedback local"}.`;
     return fallback;
   }
 }
 
-async function generateOpenAIFeedback(lesson, analysis) {
-  const context = buildFeedbackContext(lesson, analysis);
+async function generateOpenAIFeedback(lesson, analysis, history = []) {
+  const context = buildFeedbackContext(lesson, analysis, history);
   try {
     const response = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
@@ -1342,8 +1256,23 @@ async function generateOpenAIFeedback(lesson, analysis) {
       body: JSON.stringify({
         model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
         input: [
-          { role: "system", content: "Sos un profesor de bajo electrico. Devolve feedback breve, concreto y accionable para un alumno principiante. Usa solo las metricas y el contexto recomendado. No incluyas HTML, markdown ni metricas inventadas." },
-          { role: "user", content: JSON.stringify({ lesson, analysis, recommendedContext: context }) }
+          { 
+            role: "system", 
+            content: "Sos un profesor experto de bajo eléctrico (tono docente, cálido, socrático). Seguí el método 'Sándwich': empezá con un logro real, seguí con 1-2 errores técnicos específicos y terminá con una acción correctiva concreta. Usá solo las métricas y el contexto recomendado." 
+          },
+          { 
+            role: "user", 
+            content: JSON.stringify({ 
+              lesson: {
+                title: lesson.title,
+                goal: lesson.goal,
+                mistakes: lesson.development?.mistakes,
+                criteria: lesson.development?.criteria
+              }, 
+              analysis, 
+              recommendedContext: context 
+            }) 
+          }
         ],
         text: {
           format: {
@@ -1389,16 +1318,16 @@ async function generateOpenAIFeedback(lesson, analysis) {
       teacherEscalation: feedbackContext.teacherEscalation
     };
   } catch {
-    const fallback = localFeedback(lesson, analysis);
+    const fallback = localFeedback(lesson, analysis, history);
     fallback.text += `<br><strong>Nota:</strong> OpenAI no respondio, se uso feedback local.`;
     return fallback;
   }
 }
 
-async function generateFeedback(lesson, analysis) {
-  if (process.env.GROQ_API_KEY) return generateGroqFeedback(lesson, analysis);
-  if (process.env.OPENAI_API_KEY) return generateOpenAIFeedback(lesson, analysis);
-  return localFeedback(lesson, analysis);
+async function generateFeedback(lesson, analysis, history = []) {
+  if (process.env.GROQ_API_KEY) return generateGroqFeedback(lesson, analysis, history);
+  if (process.env.OPENAI_API_KEY) return generateOpenAIFeedback(lesson, analysis, history);
+  return localFeedback(lesson, analysis, history);
 }
 
 async function handleAnalyze(request, response, url) {
@@ -1422,31 +1351,141 @@ async function handleAnalyze(request, response, url) {
   const uploadId = randomUUID();
   const extension = normalizeSubmissionAudioExtension(contentType);
   const inputPath = join(UPLOAD_DIR, `${uploadId}${extension}`);
-  const wavPath = join(UPLOAD_DIR, `${uploadId}.wav`);
+  const wavPath = join(UPLOAD_DIR, `${uploadId}.analysis.wav`);
   const body = await readRequestBody(request);
   await writeFile(inputPath, body);
   const audioPath = await persistAnalyzedAudio({ actor, uploadId, extension, body, contentType });
-  if (extension === ".wav") await writeFile(wavPath, body);
-  else await convertToWav(inputPath, wavPath);
+  await convertToWav(inputPath, wavPath);
+  const audioStats = await detectAudioStats(inputPath);
   const points = await detectPitch(wavPath);
+  if (!points.length) {
+    const noSignalMessage = audioStats.meanVolumeDb !== null && audioStats.meanVolumeDb < -40
+      ? "No se detectó actividad. El volumen del micrófono es demasiado bajo."
+      : "No se detectaron notas en la grabación. Revisá la conexión del bajo y el volumen.";
+    const noSignalAnalysis = {
+      error: "no_signal",
+      audioStats,
+      metrics: { audio: audioStats, completion: 0, coverage: 0 },
+      issues: [noSignalMessage]
+    };
+    const noSignalFeedback = {
+      average: 0,
+      source: "local",
+      teacherEscalation: false,
+      text: noSignalMessage
+    };
+    if (EFFECTIVE_SUPABASE) {
+      await Promise.all([
+        unlink(inputPath).catch(() => {}),
+        unlink(wavPath).catch(() => {})
+      ]);
+    } else {
+      await unlink(wavPath).catch(() => {});
+    }
+    sendJson(response, 200, {
+      lessonIndex,
+      scores: { Tiempo: 0, Notas: 0, Duracion: 0, Limpieza: 0, Consistencia: 0, Groove: 0 },
+      feedback: noSignalFeedback,
+      analysis: noSignalAnalysis,
+      audioPath
+    });
+    return;
+  }
   const onsets = await detectOnsets(wavPath);
-  const audioStats = await detectAudioStats(wavPath);
-  const notes = segmentNotesByOnsets(points, onsets);
+  const onsetNotes = segmentNotesByOnsets(points, onsets, lesson);
+  const gridNotes = segmentNotesByExpectedGrid(lesson, points, onsets);
+  const { notes: segmentedNotes, method: segmentationMethod } = chooseSegmentation(lesson, onsetNotes, gridNotes);
+
+  // --- NUEVA LÓGICA DE COMPARACIÓN ROBUSTA (SOBRE TOMA COMPLETA) ---
+  const referenceEvents = buildExpectedEvents(lesson).map((event) => ({
+    pitch: event.isGhost ? -1 : bassWrittenNoteToSoundingMidi(event.note),
+    acceptedPitches: event.isGhost
+      ? [-1]
+      : [
+          bassWrittenNoteToSoundingMidi(event.note),
+          noteToMidi(event.note),
+          event.midi
+        ].filter(Number.isFinite),
+    noteName: event.note,
+    onset: event.expectedStart * 1000,
+    duration: event.expectedDuration * 1000
+  }));
+
+  // USAMOS segmentedNotes (toda la toma) para el DTW
+  const studentEvents = segmentedNotes.map(n => ({
+    pitch: n.midi,
+    noteName: n.note,
+    onset: n.start * 1000,
+    duration: n.duration * 1000,
+    confidence: n.confidence,
+    samples: n.samples,
+    stability: n.stability
+  }));
+
+  const robustComparison = compareWithBestReferenceWindow(referenceEvents, studentEvents);
+  const robustWindowStart = robustComparison.metrics?.selectedWindowStartMs;
+  const robustWindowEnd = robustComparison.metrics?.selectedWindowEndMs;
+  const scoringNotes = Number.isFinite(robustWindowStart) && Number.isFinite(robustWindowEnd)
+    ? segmentedNotes.filter((note) => note.start * 1000 >= robustWindowStart - 80 && note.start * 1000 <= robustWindowEnd + 80)
+    : segmentedNotes;
+
   const analysis = {
-    ...scoreAnalysis(lesson, notes, points, onsets, audioStats),
+    ...scoreAnalysis(lesson, scoringNotes, points, onsets, audioStats, robustComparison),
     lessonTempo: lesson.tempo,
     clientTakeId,
-    notes: notes.slice(0, 80),
-    sampleCount: points.length
+    notes: scoringNotes.slice(0, 80),
+    sampleCount: points.length,
+    comparison: robustComparison,
+    robustComparison
   };
+
+  analysis.scores.Notas = Math.round(robustComparison.metrics.accuracy * 100);
+  analysis.metrics.coverage = Number((robustComparison.metrics.coverage || 0).toFixed(3));
+  analysis.metrics.completion = Math.round((robustComparison.metrics.coverage || 0) * 100);
+  analysis.metrics.extraNotes = robustComparison.metrics.extraNotes;
+  analysis.metrics.windowApplied = Boolean(robustComparison.metrics.windowApplied);
+  analysis.metrics.evaluatedDurationSec = Number.isFinite(robustWindowStart) && Number.isFinite(robustWindowEnd)
+    ? Number(((robustWindowEnd - robustWindowStart) / 1000).toFixed(3))
+    : Number((audioStats.durationSeconds || 0).toFixed(3));
+
   analysis.metrics.clientTakeId = clientTakeId;
-  const feedback = await generateFeedback(lesson, analysis);
+  analysis.metrics.segmentation = segmentationMethod;
+  analysis.metrics.onsetNoteCount = onsetNotes.length;
+  analysis.metrics.gridNoteCount = gridNotes.length;
+
+  // --- RECUPERAR HISTORIAL PARA TENDENCIAS ---
+  let history = [];
+  if (actor) {
+    if (EFFECTIVE_SUPABASE) {
+      try {
+        const rows = await supabaseRequest("GET", "/rest/v1/submissions", {
+          query: {
+            student_id: `eq.${actor.id}`,
+            lesson_index: `eq.${lessonIndex}`,
+            select: "scores,created_at",
+            order: "created_at.desc",
+            limit: "5"
+          }
+        });
+        history = Array.isArray(rows) ? rows : [];
+      } catch (err) {
+        console.error("Error recuperando historial Supabase:", err);
+      }
+    } else if (DEMO_MODE) {
+      history = (appState.submissions || [])
+        .filter(s => s.studentId === actor.id && s.lessonIndex === lessonIndex)
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+        .slice(0, 5);
+    }
+  }
+
+  const feedback = await generateFeedback(lesson, analysis, history);
   if (EFFECTIVE_SUPABASE) {
     await Promise.all([
       unlink(inputPath).catch(() => {}),
-      extension === ".wav" ? Promise.resolve() : unlink(wavPath).catch(() => {})
+      unlink(wavPath).catch(() => {})
     ]);
-  } else if (extension !== ".wav") {
+  } else {
     await unlink(wavPath).catch(() => {});
   }
   sendJson(response, 200, { lessonIndex, scores: analysis.scores, feedback, analysis, audioPath });
@@ -1559,31 +1598,7 @@ async function handleBootstrap(request, response, url) {
 
 async function handleCreateUser(request, response) {
   if (EFFECTIVE_SUPABASE) {
-    const body = await readJsonBody(request);
-    const name = String(body.name || "").trim();
-    const role = body.role === "teacher" ? "teacher" : "student";
-    if (!name) {
-      sendJson(response, 400, { error: "Falta el nombre del usuario" });
-      return;
-    }
-    const user = {
-      id: randomUUID(),
-      name,
-      role,
-      created_at: new Date().toISOString()
-    };
-    await supabaseRequest("POST", "/rest/v1/profiles", {
-      headers: { "content-type": "application/json", Prefer: "return=representation" },
-      body: JSON.stringify(user)
-    });
-    if (role === "student") {
-      await supabaseRequest("POST", "/rest/v1/student_progress", {
-        headers: { "content-type": "application/json", Prefer: "return=representation,resolution=merge-duplicates" },
-        query: { on_conflict: "student_id" },
-        body: JSON.stringify({ student_id: user.id, approved: [], current_lesson: 0, updated_at: new Date().toISOString() })
-      });
-    }
-    sendJson(response, 201, { user: { id: user.id, name: user.name, role: user.role }, bootstrap: await loadSupabaseBootstrap(user.id) });
+    sendJson(response, 403, { error: "La creacion directa de usuarios esta deshabilitada en modo Supabase. Usa /api/teacher/create-student con un profesor autenticado." });
     return;
   }
   const state = await loadState();
@@ -2044,76 +2059,115 @@ async function serveStatic(request, response) {
   }
 }
 
-createServer(async (request, response) => {
-  const url = new URL(request.url, `http://127.0.0.1:${PORT}`);
-  try {
-    if (request.method === "GET" && url.pathname === "/api/config") {
-      await handleConfig(response);
-      return;
+function createAppServer() {
+  return createHttpServer(async (request, response) => {
+    const url = new URL(request.url, `http://127.0.0.1:${PORT}`);
+    try {
+      if (request.method === "GET" && url.pathname === "/api/config") {
+        await handleConfig(response);
+        return;
+      }
+      if (request.method === "POST" && url.pathname === "/api/auth/profile") {
+        await handleEnsureProfile(request, response);
+        return;
+      }
+      if (request.method === "GET" && url.pathname === "/api/bootstrap") {
+        await handleBootstrap(request, response, url);
+        return;
+      }
+      if (request.method === "GET" && url.pathname === "/api/gp-files") {
+        await handleGpFileList(response);
+        return;
+      }
+      if (request.method === "GET" && url.pathname === "/api/gp-file") {
+        await handleGpFile(response, url);
+        return;
+      }
+      if (request.method === "GET" && url.pathname === "/api/podcast-audio") {
+        await handlePodcastAudio(response, url);
+        return;
+      }
+      if (request.method === "POST" && url.pathname === "/api/users") {
+        await handleCreateUser(request, response);
+        return;
+      }
+      if (request.method === "POST" && url.pathname === "/api/progress") {
+        await handleUpdateProgress(request, response);
+        return;
+      }
+      if (request.method === "POST" && url.pathname === "/api/submissions") {
+        await handleCreateSubmission(request, response);
+        return;
+      }
+      if (request.method === "GET" && url.pathname.startsWith("/api/submissions/") && url.pathname.endsWith("/audio")) {
+        const [, , , submissionId] = url.pathname.split("/");
+        await handleSubmissionAudio(request, response, url, submissionId);
+        return;
+      }
+      if (request.method === "POST" && url.pathname === "/api/teacher/students") {
+        await handleAssignStudent(request, response);
+        return;
+      }
+      if (request.method === "POST" && url.pathname === "/api/teacher/create-student") {
+        await handleCreateStudentByTeacher(request, response);
+        return;
+      }
+      if (request.method === "POST" && url.pathname.startsWith("/api/submissions/") && url.pathname.endsWith("/review")) {
+        const [, , , submissionId] = url.pathname.split("/");
+        await handleReviewSubmission(request, response, submissionId);
+        return;
+      }
+      if (request.method === "POST" && url.pathname === "/api/analyze") {
+        await handleAnalyze(request, response, url);
+        return;
+      }
+      if (request.method === "GET") {
+        await serveStatic(request, response);
+        return;
+      }
+      response.writeHead(405);
+      response.end("Method not allowed");
+    } catch (error) {
+      sendJson(response, 500, { error: error.message });
     }
-    if (request.method === "POST" && url.pathname === "/api/auth/profile") {
-      await handleEnsureProfile(request, response);
-      return;
-    }
-    if (request.method === "GET" && url.pathname === "/api/bootstrap") {
-      await handleBootstrap(request, response, url);
-      return;
-    }
-    if (request.method === "GET" && url.pathname === "/api/gp-files") {
-      await handleGpFileList(response);
-      return;
-    }
-    if (request.method === "GET" && url.pathname === "/api/gp-file") {
-      await handleGpFile(response, url);
-      return;
-    }
-    if (request.method === "GET" && url.pathname === "/api/podcast-audio") {
-      await handlePodcastAudio(response, url);
-      return;
-    }
-    if (request.method === "POST" && url.pathname === "/api/users") {
-      await handleCreateUser(request, response);
-      return;
-    }
-    if (request.method === "POST" && url.pathname === "/api/progress") {
-      await handleUpdateProgress(request, response);
-      return;
-    }
-    if (request.method === "POST" && url.pathname === "/api/submissions") {
-      await handleCreateSubmission(request, response);
-      return;
-    }
-    if (request.method === "GET" && url.pathname.startsWith("/api/submissions/") && url.pathname.endsWith("/audio")) {
-      const [, , , submissionId] = url.pathname.split("/");
-      await handleSubmissionAudio(request, response, url, submissionId);
-      return;
-    }
-    if (request.method === "POST" && url.pathname === "/api/teacher/students") {
-      await handleAssignStudent(request, response);
-      return;
-    }
-    if (request.method === "POST" && url.pathname === "/api/teacher/create-student") {
-      await handleCreateStudentByTeacher(request, response);
-      return;
-    }
-    if (request.method === "POST" && url.pathname.startsWith("/api/submissions/") && url.pathname.endsWith("/review")) {
-      const [, , , submissionId] = url.pathname.split("/");
-      await handleReviewSubmission(request, response, submissionId);
-      return;
-    }
-    if (request.method === "POST" && url.pathname === "/api/analyze") {
-      await handleAnalyze(request, response, url);
-      return;
-    }
-    if (request.method === "GET") {
-      await serveStatic(request, response);
-      return;
-    }
-    response.writeHead(405);
-    response.end("Method not allowed");
-  } catch (error) {
-    sendJson(response, 500, { error: error.message });
-  }
-}).listen(PORT, () => {
-  console.log(`Bajo Coach IA disponible en http://127.0.0.1:${PORT}`);
-});
+  });
+}
+
+function startServer(port = PORT) {
+  const server = createAppServer();
+  server.listen(port, () => {
+    console.log(`Bajo Coach IA disponible en http://127.0.0.1:${port}`);
+  });
+  return server;
+}
+
+export {
+  createAppServer,
+  startServer
+};
+
+export const __testing = {
+  buildBootstrap,
+  buildExpectedEvents,
+  compareWithReference,
+  compareWithBestReferenceWindow,
+  compareWithReferenceDTW,
+  formatSubmissionSummary,
+  detectPitch,
+  frequencyToPitch,
+  getProgressForUser,
+  getStudentIds,
+  localFeedback,
+  bassWrittenNoteToSoundingMidi,
+  midiForNoteName,
+  noteNameForMidi,
+  noteToMidi,
+  parseAubioTimes,
+  parseBassTabEvents,
+  parsePitchOutput,
+  scoreAnalysis
+};
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  startServer();
+}

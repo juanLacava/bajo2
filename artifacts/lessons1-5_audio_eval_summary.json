@@ -1,0 +1,302 @@
+[
+  {
+    "lesson": 1,
+    "kind": "reference",
+    "file": "lesson1_exact_reference.wav",
+    "result": "artifacts/lesson1_exact_reference_result.json",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 96,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 93
+    },
+    "avg": 97,
+    "coverage": 1,
+    "completion": 100,
+    "noteAccuracy": 100,
+    "onsetMs": 0,
+    "durationMs": 32,
+    "pitchCents": 0,
+    "pitchInstability": 29,
+    "extra": 0,
+    "seg": "expected-grid",
+    "onsetNotes": 29,
+    "gridNotes": 16,
+    "window": false,
+    "statuses": {
+      "correcta": 16
+    }
+  },
+  {
+    "lesson": 1,
+    "kind": "wrong",
+    "file": "lesson1_totally_wrong.wav",
+    "result": "artifacts/lesson1_totally_wrong_result.json",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 0,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 8
+    },
+    "avg": 18,
+    "coverage": 1,
+    "completion": 100,
+    "noteAccuracy": 0,
+    "onsetMs": 0,
+    "durationMs": 4,
+    "pitchCents": 863,
+    "pitchInstability": 642,
+    "extra": 0,
+    "seg": "expected-grid",
+    "onsetNotes": 19,
+    "gridNotes": 16,
+    "window": false,
+    "statuses": {
+      "dudosa": 16
+    }
+  },
+  {
+    "lesson": 2,
+    "kind": "reference",
+    "file": "lesson2_exact_reference.wav",
+    "result": "artifacts/lesson2_exact_reference_result.json",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 93
+    },
+    "avg": 97,
+    "coverage": 1,
+    "completion": 100,
+    "noteAccuracy": 100,
+    "onsetMs": 0,
+    "durationMs": 37,
+    "pitchCents": 0,
+    "pitchInstability": 27,
+    "extra": 0,
+    "seg": "expected-grid",
+    "onsetNotes": 12,
+    "gridNotes": 13,
+    "window": false,
+    "statuses": {
+      "correcta": 13
+    }
+  },
+  {
+    "lesson": 2,
+    "kind": "wrong",
+    "file": "lesson2_totally_wrong.wav",
+    "result": "artifacts/lesson2_totally_wrong_result.json",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 0,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 8
+    },
+    "avg": 18,
+    "coverage": 1,
+    "completion": 100,
+    "noteAccuracy": 0,
+    "onsetMs": 0,
+    "durationMs": 2,
+    "pitchCents": 1377,
+    "pitchInstability": 559,
+    "extra": 0,
+    "seg": "expected-grid",
+    "onsetNotes": 17,
+    "gridNotes": 13,
+    "window": false,
+    "statuses": {
+      "dudosa": 13
+    }
+  },
+  {
+    "lesson": 3,
+    "kind": "reference",
+    "file": "lesson3_exact_reference.wav",
+    "result": "artifacts/lesson3_exact_reference_result.json",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 81,
+      "Consistencia": 97,
+      "Groove": 89
+    },
+    "avg": 95,
+    "coverage": 1,
+    "completion": 100,
+    "noteAccuracy": 100,
+    "onsetMs": 0,
+    "durationMs": 35,
+    "pitchCents": 0,
+    "pitchInstability": 49,
+    "extra": 0,
+    "seg": "expected-grid",
+    "onsetNotes": 29,
+    "gridNotes": 24,
+    "window": false,
+    "statuses": {
+      "correcta": 24
+    }
+  },
+  {
+    "lesson": 3,
+    "kind": "wrong",
+    "file": "lesson3_totally_wrong.wav",
+    "result": "artifacts/lesson3_totally_wrong_result.json",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 0,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 8
+    },
+    "avg": 18,
+    "coverage": 1,
+    "completion": 100,
+    "noteAccuracy": 0,
+    "onsetMs": 0,
+    "durationMs": 3,
+    "pitchCents": 1071,
+    "pitchInstability": 595,
+    "extra": 0,
+    "seg": "expected-grid",
+    "onsetNotes": 23,
+    "gridNotes": 24,
+    "window": false,
+    "statuses": {
+      "dudosa": 24
+    }
+  },
+  {
+    "lesson": 4,
+    "kind": "reference",
+    "file": "lesson4_exact_reference.wav",
+    "result": "artifacts/lesson4_exact_reference_result.json",
+    "scores": {
+      "Tiempo": 94,
+      "Notas": 100,
+      "Duracion": 91,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 92
+    },
+    "avg": 95,
+    "coverage": 1,
+    "completion": 100,
+    "noteAccuracy": 100,
+    "onsetMs": 18,
+    "durationMs": 67,
+    "pitchCents": 0,
+    "pitchInstability": 18,
+    "extra": 0,
+    "seg": "onset",
+    "onsetNotes": 23,
+    "gridNotes": 23,
+    "window": false,
+    "statuses": {
+      "correcta": 23
+    }
+  },
+  {
+    "lesson": 4,
+    "kind": "wrong",
+    "file": "lesson4_totally_wrong.wav",
+    "result": "artifacts/lesson4_totally_wrong_result.json",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 0,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 8
+    },
+    "avg": 18,
+    "coverage": 1,
+    "completion": 100,
+    "noteAccuracy": 0,
+    "onsetMs": 0,
+    "durationMs": 4,
+    "pitchCents": 1278,
+    "pitchInstability": 609,
+    "extra": 0,
+    "seg": "expected-grid",
+    "onsetNotes": 22,
+    "gridNotes": 23,
+    "window": false,
+    "statuses": {
+      "dudosa": 23
+    }
+  },
+  {
+    "lesson": 5,
+    "kind": "reference",
+    "file": "lesson5_exact_reference.wav",
+    "result": "artifacts/lesson5_exact_reference_result.json",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 97,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 93
+    },
+    "avg": 97,
+    "coverage": 1,
+    "completion": 100,
+    "noteAccuracy": 100,
+    "onsetMs": 0,
+    "durationMs": 26,
+    "pitchCents": 0,
+    "pitchInstability": 27,
+    "extra": 0,
+    "seg": "expected-grid",
+    "onsetNotes": 40,
+    "gridNotes": 32,
+    "window": false,
+    "statuses": {
+      "correcta": 32
+    }
+  },
+  {
+    "lesson": 5,
+    "kind": "wrong",
+    "file": "lesson5_totally_wrong.wav",
+    "result": "artifacts/lesson5_totally_wrong_result.json",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 0,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 8
+    },
+    "avg": 18,
+    "coverage": 1,
+    "completion": 100,
+    "noteAccuracy": 0,
+    "onsetMs": 0,
+    "durationMs": 9,
+    "pitchCents": 694,
+    "pitchInstability": 581,
+    "extra": 0,
+    "seg": "expected-grid",
+    "onsetNotes": 26,
+    "gridNotes": 32,
+    "window": false,
+    "statuses": {
+      "dudosa": 32
+    }
+  }
+]

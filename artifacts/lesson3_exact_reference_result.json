@@ -1,0 +1,1573 @@
+{
+  "lessonIndex": 2,
+  "scores": {
+    "Tiempo": 98,
+    "Notas": 100,
+    "Duracion": 95,
+    "Limpieza": 81,
+    "Consistencia": 97,
+    "Groove": 89
+  },
+  "feedback": {
+    "average": 95,
+    "text": "\n    <strong>Estado:</strong> listo para avanzar.<br>\n    <strong>Lo mejor:</strong> notas fue lo mas solido de la toma.<br>\n    <strong>Principal punto a corregir:</strong> limpieza.<br>\n    <strong>Evidencia:</strong> La estabilidad de pitch promedio fue 49; puede haber ruido, cuerda vecina o ataque poco definido.<br>\n    <strong>Correccion recomendada:</strong> Toca mas lento usando muting: apoya la mano derecha en la cuerda grave vecina y libera presion de la izquierda apenas termina cada nota.<br>\n    <strong>Siguiente paso:</strong> Podes avanzar de clase; guarda una toma lenta como referencia de sonido limpio.\n  ",
+    "source": "local",
+    "teacherEscalation": false
+  },
+  "analysis": {
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 81,
+      "Consistencia": 97,
+      "Groove": 89
+    },
+    "metrics": {
+      "noteAccuracy": 100,
+      "completion": 100,
+      "meanPitchErrorCents": 0,
+      "meanOnsetErrorMs": 0,
+      "meanDurationErrorMs": 35,
+      "pitchInstability": 49,
+      "performanceDurationErrorMs": 43,
+      "extraNotes": 0,
+      "audio": {
+        "meanVolumeDb": -16.6,
+        "maxVolumeDb": -9.4,
+        "dynamicRangeDb": 7.2,
+        "durationSeconds": 17.07,
+        "clipped": false,
+        "tooQuiet": false
+      },
+      "takeFingerprint": 235739,
+      "coverage": 1,
+      "windowApplied": false,
+      "evaluatedDurationSec": 17.07,
+      "clientTakeId": "batch-l3-reference-monophonic",
+      "segmentation": "expected-grid",
+      "onsetNoteCount": 29,
+      "gridNoteCount": 24
+    },
+    "tempoDetected": 120,
+    "comparison": {
+      "pairs": [
+        {
+          "index": 0,
+          "expectedNote": "F2",
+          "detectedNote": "F2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -33
+        },
+        {
+          "index": 1,
+          "expectedNote": "F#2",
+          "detectedNote": "F#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -39
+        },
+        {
+          "index": 2,
+          "expectedNote": "G2",
+          "detectedNote": "G2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -28
+        },
+        {
+          "index": 3,
+          "expectedNote": "G#2",
+          "detectedNote": "G#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -41
+        },
+        {
+          "index": 4,
+          "expectedNote": "C#3",
+          "detectedNote": "C#3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -30
+        },
+        {
+          "index": 5,
+          "expectedNote": "C#3",
+          "detectedNote": "C#3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -33
+        },
+        {
+          "index": 6,
+          "expectedNote": "C3",
+          "detectedNote": "C3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -34
+        },
+        {
+          "index": 7,
+          "expectedNote": "B2",
+          "detectedNote": "B2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -35
+        },
+        {
+          "index": 8,
+          "expectedNote": "G#2",
+          "detectedNote": "G#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -41
+        },
+        {
+          "index": 9,
+          "expectedNote": "G2",
+          "detectedNote": "G2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -30
+        },
+        {
+          "index": 10,
+          "expectedNote": "F#2",
+          "detectedNote": "F#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -31
+        },
+        {
+          "index": 11,
+          "expectedNote": "F2",
+          "detectedNote": "F2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -32
+        },
+        {
+          "index": 12,
+          "expectedNote": "F2",
+          "detectedNote": "F2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -46
+        },
+        {
+          "index": 13,
+          "expectedNote": "F#2",
+          "detectedNote": "F#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -41
+        },
+        {
+          "index": 14,
+          "expectedNote": "G2",
+          "detectedNote": "G2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -30
+        },
+        {
+          "index": 15,
+          "expectedNote": "G#2",
+          "detectedNote": "G#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -31
+        },
+        {
+          "index": 16,
+          "expectedNote": "C#3",
+          "detectedNote": "C#3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -32
+        },
+        {
+          "index": 17,
+          "expectedNote": "C#3",
+          "detectedNote": "C#3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -29
+        },
+        {
+          "index": 18,
+          "expectedNote": "C3",
+          "detectedNote": "C3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -30
+        },
+        {
+          "index": 19,
+          "expectedNote": "B2",
+          "detectedNote": "B2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -36
+        },
+        {
+          "index": 20,
+          "expectedNote": "G#2",
+          "detectedNote": "G#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -31
+        },
+        {
+          "index": 21,
+          "expectedNote": "G2",
+          "detectedNote": "G2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -32
+        },
+        {
+          "index": 22,
+          "expectedNote": "F#2",
+          "detectedNote": "F#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -44
+        },
+        {
+          "index": 23,
+          "expectedNote": "F2",
+          "detectedNote": "F2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -43
+        }
+      ],
+      "metrics": {
+        "accuracy": 1,
+        "coverage": 1,
+        "extraNotes": 0,
+        "windowApplied": false
+      },
+      "expectedEvents": [
+        {
+          "pitch": 29,
+          "acceptedPitches": [
+            29,
+            41,
+            41
+          ],
+          "noteName": "F2",
+          "onset": 0,
+          "duration": 410
+        },
+        {
+          "pitch": 30,
+          "acceptedPitches": [
+            30,
+            42,
+            42
+          ],
+          "noteName": "F#2",
+          "onset": 500,
+          "duration": 410
+        },
+        {
+          "pitch": 31,
+          "acceptedPitches": [
+            31,
+            43,
+            43
+          ],
+          "noteName": "G2",
+          "onset": 1000,
+          "duration": 410
+        },
+        {
+          "pitch": 32,
+          "acceptedPitches": [
+            32,
+            44,
+            44
+          ],
+          "noteName": "G#2",
+          "onset": 1500,
+          "duration": 410
+        },
+        {
+          "pitch": 37,
+          "acceptedPitches": [
+            37,
+            49,
+            49
+          ],
+          "noteName": "C#3",
+          "onset": 2000,
+          "duration": 950
+        },
+        {
+          "pitch": 37,
+          "acceptedPitches": [
+            37,
+            49,
+            49
+          ],
+          "noteName": "C#3",
+          "onset": 4000,
+          "duration": 410
+        },
+        {
+          "pitch": 36,
+          "acceptedPitches": [
+            36,
+            48,
+            48
+          ],
+          "noteName": "C3",
+          "onset": 4500,
+          "duration": 410
+        },
+        {
+          "pitch": 35,
+          "acceptedPitches": [
+            35,
+            47,
+            47
+          ],
+          "noteName": "B2",
+          "onset": 5000,
+          "duration": 410
+        },
+        {
+          "pitch": 32,
+          "acceptedPitches": [
+            32,
+            44,
+            44
+          ],
+          "noteName": "G#2",
+          "onset": 5500,
+          "duration": 410
+        },
+        {
+          "pitch": 31,
+          "acceptedPitches": [
+            31,
+            43,
+            43
+          ],
+          "noteName": "G2",
+          "onset": 6000,
+          "duration": 410
+        },
+        {
+          "pitch": 30,
+          "acceptedPitches": [
+            30,
+            42,
+            42
+          ],
+          "noteName": "F#2",
+          "onset": 6500,
+          "duration": 410
+        },
+        {
+          "pitch": 29,
+          "acceptedPitches": [
+            29,
+            41,
+            41
+          ],
+          "noteName": "F2",
+          "onset": 7000,
+          "duration": 950
+        },
+        {
+          "pitch": 29,
+          "acceptedPitches": [
+            29,
+            41,
+            41
+          ],
+          "noteName": "F2",
+          "onset": 8500,
+          "duration": 410
+        },
+        {
+          "pitch": 30,
+          "acceptedPitches": [
+            30,
+            42,
+            42
+          ],
+          "noteName": "F#2",
+          "onset": 9000,
+          "duration": 410
+        },
+        {
+          "pitch": 31,
+          "acceptedPitches": [
+            31,
+            43,
+            43
+          ],
+          "noteName": "G2",
+          "onset": 9500,
+          "duration": 410
+        },
+        {
+          "pitch": 32,
+          "acceptedPitches": [
+            32,
+            44,
+            44
+          ],
+          "noteName": "G#2",
+          "onset": 10000,
+          "duration": 410
+        },
+        {
+          "pitch": 37,
+          "acceptedPitches": [
+            37,
+            49,
+            49
+          ],
+          "noteName": "C#3",
+          "onset": 10500,
+          "duration": 950
+        },
+        {
+          "pitch": 37,
+          "acceptedPitches": [
+            37,
+            49,
+            49
+          ],
+          "noteName": "C#3",
+          "onset": 12500,
+          "duration": 410
+        },
+        {
+          "pitch": 36,
+          "acceptedPitches": [
+            36,
+            48,
+            48
+          ],
+          "noteName": "C3",
+          "onset": 13000,
+          "duration": 410
+        },
+        {
+          "pitch": 35,
+          "acceptedPitches": [
+            35,
+            47,
+            47
+          ],
+          "noteName": "B2",
+          "onset": 13500,
+          "duration": 410
+        },
+        {
+          "pitch": 32,
+          "acceptedPitches": [
+            32,
+            44,
+            44
+          ],
+          "noteName": "G#2",
+          "onset": 14000,
+          "duration": 410
+        },
+        {
+          "pitch": 31,
+          "acceptedPitches": [
+            31,
+            43,
+            43
+          ],
+          "noteName": "G2",
+          "onset": 14500,
+          "duration": 410
+        },
+        {
+          "pitch": 30,
+          "acceptedPitches": [
+            30,
+            42,
+            42
+          ],
+          "noteName": "F#2",
+          "onset": 15000,
+          "duration": 410
+        },
+        {
+          "pitch": 29,
+          "acceptedPitches": [
+            29,
+            41,
+            41
+          ],
+          "noteName": "F2",
+          "onset": 15500,
+          "duration": 820
+        }
+      ]
+    },
+    "issues": [],
+    "lessonTempo": 60,
+    "clientTakeId": "batch-l3-reference-monophonic",
+    "notes": [
+      {
+        "note": "F2",
+        "midi": 41,
+        "midiFloat": 41.021,
+        "cents": 2.1,
+        "frequency": 87.41,
+        "start": 0.029,
+        "end": 0.406,
+        "duration": 0.377,
+        "stability": 67.8,
+        "confidence": 0.89,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "F#2",
+        "midi": 42,
+        "midiFloat": 41.979,
+        "cents": -2.1,
+        "frequency": 92.39,
+        "start": 0.529,
+        "end": 0.9,
+        "duration": 0.371,
+        "stability": 62.4,
+        "confidence": 0.89,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "G2",
+        "midi": 43,
+        "midiFloat": 42.975,
+        "cents": -2.5,
+        "frequency": 97.86,
+        "start": 1.029,
+        "end": 1.411,
+        "duration": 0.382,
+        "stability": 66.5,
+        "confidence": 0.88,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "G#2",
+        "midi": 44,
+        "midiFloat": 43.976,
+        "cents": -2.4,
+        "frequency": 103.68,
+        "start": 1.529,
+        "end": 1.898,
+        "duration": 0.369,
+        "stability": 49,
+        "confidence": 0.89,
+        "samples": 56,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "C#3",
+        "midi": 49,
+        "midiFloat": 49,
+        "cents": 0,
+        "frequency": 138.59,
+        "start": 2.029,
+        "end": 2.949,
+        "duration": 0.92,
+        "stability": 21.1,
+        "confidence": 0.95,
+        "samples": 151,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "C#3",
+        "midi": 49,
+        "midiFloat": 48.962,
+        "cents": -3.8,
+        "frequency": 138.29,
+        "start": 4.029,
+        "end": 4.406,
+        "duration": 0.377,
+        "stability": 28.5,
+        "confidence": 0.88,
+        "samples": 58,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "C3",
+        "midi": 48,
+        "midiFloat": 47.965,
+        "cents": -3.5,
+        "frequency": 130.55,
+        "start": 4.529,
+        "end": 4.905,
+        "duration": 0.376,
+        "stability": 34.2,
+        "confidence": 0.88,
+        "samples": 58,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "B2",
+        "midi": 47,
+        "midiFloat": 46.96,
+        "cents": -4,
+        "frequency": 123.18,
+        "start": 5.029,
+        "end": 5.404,
+        "duration": 0.375,
+        "stability": 39.7,
+        "confidence": 0.88,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "G#2",
+        "midi": 44,
+        "midiFloat": 43.976,
+        "cents": -2.4,
+        "frequency": 103.68,
+        "start": 5.529,
+        "end": 5.898,
+        "duration": 0.369,
+        "stability": 49.2,
+        "confidence": 0.89,
+        "samples": 56,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "G2",
+        "midi": 43,
+        "midiFloat": 42.975,
+        "cents": -2.5,
+        "frequency": 97.86,
+        "start": 6.029,
+        "end": 6.409,
+        "duration": 0.38,
+        "stability": 63.6,
+        "confidence": 0.89,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "F#2",
+        "midi": 42,
+        "midiFloat": 41.979,
+        "cents": -2.1,
+        "frequency": 92.39,
+        "start": 6.529,
+        "end": 6.908,
+        "duration": 0.379,
+        "stability": 72.1,
+        "confidence": 0.89,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "F2",
+        "midi": 41,
+        "midiFloat": 41.004,
+        "cents": 0.4,
+        "frequency": 87.33,
+        "start": 7.029,
+        "end": 7.947,
+        "duration": 0.918,
+        "stability": 42.9,
+        "confidence": 0.96,
+        "samples": 150,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "F2",
+        "midi": 41,
+        "midiFloat": 40.981,
+        "cents": -1.9,
+        "frequency": 87.21,
+        "start": 8.529,
+        "end": 8.893,
+        "duration": 0.364,
+        "stability": 71.6,
+        "confidence": 0.91,
+        "samples": 55,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "F#2",
+        "midi": 42,
+        "midiFloat": 41.979,
+        "cents": -2.1,
+        "frequency": 92.39,
+        "start": 9.029,
+        "end": 9.398,
+        "duration": 0.369,
+        "stability": 61.1,
+        "confidence": 0.91,
+        "samples": 56,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "G2",
+        "midi": 43,
+        "midiFloat": 42.975,
+        "cents": -2.5,
+        "frequency": 97.86,
+        "start": 9.529,
+        "end": 9.909,
+        "duration": 0.38,
+        "stability": 65.5,
+        "confidence": 0.89,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "G#2",
+        "midi": 44,
+        "midiFloat": 43.976,
+        "cents": -2.4,
+        "frequency": 103.68,
+        "start": 10.029,
+        "end": 10.408,
+        "duration": 0.379,
+        "stability": 56.4,
+        "confidence": 0.88,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "C#3",
+        "midi": 49,
+        "midiFloat": 49,
+        "cents": 0,
+        "frequency": 138.59,
+        "start": 10.529,
+        "end": 11.447,
+        "duration": 0.918,
+        "stability": 20,
+        "confidence": 0.95,
+        "samples": 151,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "C#3",
+        "midi": 49,
+        "midiFloat": 48.967,
+        "cents": -3.3,
+        "frequency": 138.32,
+        "start": 12.529,
+        "end": 12.91,
+        "duration": 0.381,
+        "stability": 33.5,
+        "confidence": 0.86,
+        "samples": 58,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "C3",
+        "midi": 48,
+        "midiFloat": 47.96,
+        "cents": -4,
+        "frequency": 130.51,
+        "start": 13.029,
+        "end": 13.41,
+        "duration": 0.38,
+        "stability": 37.7,
+        "confidence": 0.86,
+        "samples": 58,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "B2",
+        "midi": 47,
+        "midiFloat": 46.96,
+        "cents": -4,
+        "frequency": 123.18,
+        "start": 13.529,
+        "end": 13.903,
+        "duration": 0.374,
+        "stability": 34.6,
+        "confidence": 0.88,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "G#2",
+        "midi": 44,
+        "midiFloat": 43.969,
+        "cents": -3.1,
+        "frequency": 103.64,
+        "start": 14.029,
+        "end": 14.408,
+        "duration": 0.379,
+        "stability": 56.1,
+        "confidence": 0.89,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "G2",
+        "midi": 43,
+        "midiFloat": 42.975,
+        "cents": -2.5,
+        "frequency": 97.86,
+        "start": 14.529,
+        "end": 14.907,
+        "duration": 0.378,
+        "stability": 61.7,
+        "confidence": 0.89,
+        "samples": 57,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "F#2",
+        "midi": 42,
+        "midiFloat": 41.979,
+        "cents": -2.1,
+        "frequency": 92.39,
+        "start": 15.029,
+        "end": 15.395,
+        "duration": 0.366,
+        "stability": 57.3,
+        "confidence": 0.91,
+        "samples": 56,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      },
+      {
+        "note": "F2",
+        "midi": 41,
+        "midiFloat": 41.004,
+        "cents": 0.4,
+        "frequency": 87.33,
+        "start": 15.529,
+        "end": 16.306,
+        "duration": 0.777,
+        "stability": 32.8,
+        "confidence": 0.98,
+        "samples": 126,
+        "attackMatched": true,
+        "requiresAttack": true,
+        "segmentation": "expected-grid"
+      }
+    ],
+    "sampleCount": 1928,
+    "robustComparison": {
+      "pairs": [
+        {
+          "index": 0,
+          "expectedNote": "F2",
+          "detectedNote": "F2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -33
+        },
+        {
+          "index": 1,
+          "expectedNote": "F#2",
+          "detectedNote": "F#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -39
+        },
+        {
+          "index": 2,
+          "expectedNote": "G2",
+          "detectedNote": "G2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -28
+        },
+        {
+          "index": 3,
+          "expectedNote": "G#2",
+          "detectedNote": "G#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -41
+        },
+        {
+          "index": 4,
+          "expectedNote": "C#3",
+          "detectedNote": "C#3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -30
+        },
+        {
+          "index": 5,
+          "expectedNote": "C#3",
+          "detectedNote": "C#3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -33
+        },
+        {
+          "index": 6,
+          "expectedNote": "C3",
+          "detectedNote": "C3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -34
+        },
+        {
+          "index": 7,
+          "expectedNote": "B2",
+          "detectedNote": "B2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -35
+        },
+        {
+          "index": 8,
+          "expectedNote": "G#2",
+          "detectedNote": "G#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -41
+        },
+        {
+          "index": 9,
+          "expectedNote": "G2",
+          "detectedNote": "G2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -30
+        },
+        {
+          "index": 10,
+          "expectedNote": "F#2",
+          "detectedNote": "F#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -31
+        },
+        {
+          "index": 11,
+          "expectedNote": "F2",
+          "detectedNote": "F2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -32
+        },
+        {
+          "index": 12,
+          "expectedNote": "F2",
+          "detectedNote": "F2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -46
+        },
+        {
+          "index": 13,
+          "expectedNote": "F#2",
+          "detectedNote": "F#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -41
+        },
+        {
+          "index": 14,
+          "expectedNote": "G2",
+          "detectedNote": "G2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -30
+        },
+        {
+          "index": 15,
+          "expectedNote": "G#2",
+          "detectedNote": "G#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -31
+        },
+        {
+          "index": 16,
+          "expectedNote": "C#3",
+          "detectedNote": "C#3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -32
+        },
+        {
+          "index": 17,
+          "expectedNote": "C#3",
+          "detectedNote": "C#3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -29
+        },
+        {
+          "index": 18,
+          "expectedNote": "C3",
+          "detectedNote": "C3",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -30
+        },
+        {
+          "index": 19,
+          "expectedNote": "B2",
+          "detectedNote": "B2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -36
+        },
+        {
+          "index": 20,
+          "expectedNote": "G#2",
+          "detectedNote": "G#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -31
+        },
+        {
+          "index": 21,
+          "expectedNote": "G2",
+          "detectedNote": "G2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -32
+        },
+        {
+          "index": 22,
+          "expectedNote": "F#2",
+          "detectedNote": "F#2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -44
+        },
+        {
+          "index": 23,
+          "expectedNote": "F2",
+          "detectedNote": "F2",
+          "correct": true,
+          "status": "correcta",
+          "reliable": true,
+          "pitchDiffCents": 0,
+          "centsError": 0,
+          "onsetDiffMs": 0,
+          "durationDiffMs": -43
+        }
+      ],
+      "metrics": {
+        "accuracy": 1,
+        "coverage": 1,
+        "extraNotes": 0,
+        "windowApplied": false
+      },
+      "expectedEvents": [
+        {
+          "pitch": 29,
+          "acceptedPitches": [
+            29,
+            41,
+            41
+          ],
+          "noteName": "F2",
+          "onset": 0,
+          "duration": 410
+        },
+        {
+          "pitch": 30,
+          "acceptedPitches": [
+            30,
+            42,
+            42
+          ],
+          "noteName": "F#2",
+          "onset": 500,
+          "duration": 410
+        },
+        {
+          "pitch": 31,
+          "acceptedPitches": [
+            31,
+            43,
+            43
+          ],
+          "noteName": "G2",
+          "onset": 1000,
+          "duration": 410
+        },
+        {
+          "pitch": 32,
+          "acceptedPitches": [
+            32,
+            44,
+            44
+          ],
+          "noteName": "G#2",
+          "onset": 1500,
+          "duration": 410
+        },
+        {
+          "pitch": 37,
+          "acceptedPitches": [
+            37,
+            49,
+            49
+          ],
+          "noteName": "C#3",
+          "onset": 2000,
+          "duration": 950
+        },
+        {
+          "pitch": 37,
+          "acceptedPitches": [
+            37,
+            49,
+            49
+          ],
+          "noteName": "C#3",
+          "onset": 4000,
+          "duration": 410
+        },
+        {
+          "pitch": 36,
+          "acceptedPitches": [
+            36,
+            48,
+            48
+          ],
+          "noteName": "C3",
+          "onset": 4500,
+          "duration": 410
+        },
+        {
+          "pitch": 35,
+          "acceptedPitches": [
+            35,
+            47,
+            47
+          ],
+          "noteName": "B2",
+          "onset": 5000,
+          "duration": 410
+        },
+        {
+          "pitch": 32,
+          "acceptedPitches": [
+            32,
+            44,
+            44
+          ],
+          "noteName": "G#2",
+          "onset": 5500,
+          "duration": 410
+        },
+        {
+          "pitch": 31,
+          "acceptedPitches": [
+            31,
+            43,
+            43
+          ],
+          "noteName": "G2",
+          "onset": 6000,
+          "duration": 410
+        },
+        {
+          "pitch": 30,
+          "acceptedPitches": [
+            30,
+            42,
+            42
+          ],
+          "noteName": "F#2",
+          "onset": 6500,
+          "duration": 410
+        },
+        {
+          "pitch": 29,
+          "acceptedPitches": [
+            29,
+            41,
+            41
+          ],
+          "noteName": "F2",
+          "onset": 7000,
+          "duration": 950
+        },
+        {
+          "pitch": 29,
+          "acceptedPitches": [
+            29,
+            41,
+            41
+          ],
+          "noteName": "F2",
+          "onset": 8500,
+          "duration": 410
+        },
+        {
+          "pitch": 30,
+          "acceptedPitches": [
+            30,
+            42,
+            42
+          ],
+          "noteName": "F#2",
+          "onset": 9000,
+          "duration": 410
+        },
+        {
+          "pitch": 31,
+          "acceptedPitches": [
+            31,
+            43,
+            43
+          ],
+          "noteName": "G2",
+          "onset": 9500,
+          "duration": 410
+        },
+        {
+          "pitch": 32,
+          "acceptedPitches": [
+            32,
+            44,
+            44
+          ],
+          "noteName": "G#2",
+          "onset": 10000,
+          "duration": 410
+        },
+        {
+          "pitch": 37,
+          "acceptedPitches": [
+            37,
+            49,
+            49
+          ],
+          "noteName": "C#3",
+          "onset": 10500,
+          "duration": 950
+        },
+        {
+          "pitch": 37,
+          "acceptedPitches": [
+            37,
+            49,
+            49
+          ],
+          "noteName": "C#3",
+          "onset": 12500,
+          "duration": 410
+        },
+        {
+          "pitch": 36,
+          "acceptedPitches": [
+            36,
+            48,
+            48
+          ],
+          "noteName": "C3",
+          "onset": 13000,
+          "duration": 410
+        },
+        {
+          "pitch": 35,
+          "acceptedPitches": [
+            35,
+            47,
+            47
+          ],
+          "noteName": "B2",
+          "onset": 13500,
+          "duration": 410
+        },
+        {
+          "pitch": 32,
+          "acceptedPitches": [
+            32,
+            44,
+            44
+          ],
+          "noteName": "G#2",
+          "onset": 14000,
+          "duration": 410
+        },
+        {
+          "pitch": 31,
+          "acceptedPitches": [
+            31,
+            43,
+            43
+          ],
+          "noteName": "G2",
+          "onset": 14500,
+          "duration": 410
+        },
+        {
+          "pitch": 30,
+          "acceptedPitches": [
+            30,
+            42,
+            42
+          ],
+          "noteName": "F#2",
+          "onset": 15000,
+          "duration": 410
+        },
+        {
+          "pitch": 29,
+          "acceptedPitches": [
+            29,
+            41,
+            41
+          ],
+          "noteName": "F2",
+          "onset": 15500,
+          "duration": 820
+        }
+      ]
+    }
+  },
+  "audioPath": "local/26351b3a-d054-4161-b78d-301fc0e94c91.wav"
+}

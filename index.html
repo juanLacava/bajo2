@@ -13,6 +13,13 @@
         <h1>Bajo Coach IA</h1>
       </div>
       <div class="topbar-tools">
+        <label class="language-picker" for="language-select">
+          <span>Idioma</span>
+          <select id="language-select">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </label>
         <div class="auth-shell" aria-label="Autenticacion">
           <span id="auth-badge">Sin autenticar</span>
           <button id="sign-out-button" class="mini-button" type="button" hidden>Cerrar sesion</button>
@@ -48,6 +55,8 @@
               <div class="auth-form" id="demo-session-box" hidden>
                 <select id="demo-user-select"></select>
                 <button id="demo-enter-button" class="mini-button" type="button">Entrar en modo demo</button>
+                <input id="demo-student-name" type="text" placeholder="Nombre de alumno demo" />
+                <button id="demo-create-student-button" class="mini-button secondary" type="button">Crear alumno demo</button>
               </div>
               <div class="auth-form">
                 <input id="auth-name" type="text" placeholder="Nombre completo" />
@@ -74,6 +83,11 @@
             <div id="progress-bar"></div>
           </div>
           <div id="lesson-buttons" class="lesson-buttons"></div>
+          <div class="section-title theory-section-title">
+            <p id="theory-program-label">Teoría musical</p>
+            <strong id="theory-program-count">22 clases paralelas</strong>
+          </div>
+          <div id="theory-buttons" class="lesson-buttons theory-buttons"></div>
         </aside>
 
         <section class="lesson-panel" aria-live="polite">
@@ -99,6 +113,32 @@
                 Contenido
               </h3>
               <ul id="lesson-content"></ul>
+            </article>
+            <article class="info-block theory-block">
+              <h3>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg>
+                <span id="theory-heading">Teoría musical paralela</span>
+              </h3>
+              <p id="theory-title" class="theory-title"></p>
+              <p id="theory-goal"></p>
+              <div class="theory-grid">
+                <div>
+                  <strong id="theory-concepts-label">Conceptos</strong>
+                  <ul id="theory-concepts"></ul>
+                </div>
+                <div>
+                  <strong id="theory-apply-label">Aplicación al bajo</strong>
+                  <p id="theory-apply"></p>
+                </div>
+                <div>
+                  <strong id="theory-ear-label">Oído y ritmo</strong>
+                  <p id="theory-ear"></p>
+                </div>
+                <div>
+                  <strong id="theory-assignment-label">Mini tarea</strong>
+                  <p id="theory-assignment"></p>
+                </div>
+              </div>
             </article>
             <article class="info-block">
               <h3>
@@ -170,9 +210,21 @@
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                   Tablatura
                 </h3>
-                <button id="copy-tab-button" class="mini-button secondary" type="button">Copiar tab</button>
+                <div class="tab-actions">
+                  <button id="variant-exercise-button" class="mini-button secondary" type="button">Generar variante</button>
+                  <button id="reset-variant-button" class="mini-button secondary" type="button" hidden>Original</button>
+                  <button id="copy-tab-button" class="mini-button secondary" type="button">Copiar tab</button>
+                </div>
               </div>
+              <p id="exercise-variant-label" class="variant-label" hidden></p>
               <pre id="lesson-tab"></pre>
+              <div class="staff-panel" aria-label="Pentagrama en clave de fa">
+                <div class="staff-header">
+                  <strong>Pentagrama</strong>
+                  <span>Clave de fa</span>
+                </div>
+                <div id="lesson-staff" class="lesson-staff"></div>
+              </div>
               <div class="lesson-song">
                 <div class="lesson-song-header">
                   <div>
@@ -180,6 +232,10 @@
                     <span id="lesson-song-style"></span>
                   </div>
                   <div class="lesson-song-actions">
+                    <label class="tempo-control" for="practice-tempo">
+                      <span>BPM</span>
+                      <input id="practice-tempo" type="number" min="35" max="220" step="1" inputmode="numeric" />
+                    </label>
                     <button id="play-bass-midi" class="mini-button secondary" type="button">MIDI bajo</button>
                     <button id="play-song-midi" class="mini-button secondary" type="button">MIDI cancion completa</button>
                     <button id="metronome-button" class="mini-button secondary" type="button">Metronomo</button>
@@ -337,6 +393,6 @@
     </main>
 
     <script defer src="https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/alphaTab.min.js"></script>
-    <script src="app.js"></script>
+    <script type="module" src="app.js?v=theory-20260430"></script>
   </body>
 </html>

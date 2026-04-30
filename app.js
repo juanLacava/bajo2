@@ -1,435 +1,37 @@
-const lessonTabs = [
-  `G|----------------|
-D|------------0---|
-A|--------0-------|
-E|----0-----------|`,
-  `G|----------------|
-D|----------------|
-A|----------------|
-E|0---0---0---0---|`,
-  `G|----------------|
-D|----------------|
-A|-----2-3-4-------|
-E|-1-2-3-4---------|`,
-  `G|----------------|
-D|----------------|
-A|----------------|
-E|0-0-0-0-0-0-0-0-|`,
-  `G|----------------2-4-|
-D|------------2-4-----|
-A|----2-3-5-----------|
-E|-3------------------|`,
-  `G|----------------|
-D|----0-------0---|
-A|--------2-------|
-E|-3------0-------|`,
-  `G|----------------|
-D|----------2-2---|
-A|--2-2-2-2-------|
-E|----------------|`,
-  `G|----------------|
-D|----------------|
-A|------0---------|
-E|0---x---0---x---|`,
-  `G|----------------|
-D|--------5-7-----|
-A|----5-7---------|
-E|-5-8------------|`,
-  `G|----------------|
-D|------2-----2---|
-A|--2-------2-----|
-E|0-----0---------|`,
-  `G|----------------|
-D|----2-4---------|
-A|2-4-------------|
-E|----------------|`,
-  `G|----------------|
-D|------2-4-2-----|
-A|--2-4-------4-2-|
-E|0---------------|`,
-  `G|----------------|
-D|--------7-------|
-A|----7-----------|
-E|0-------0-------|`,
-  `G|----------------|
-D|------x-----x---|
-A|--5-------5-----|
-E|----x-----x-----|`,
-  `G|----------------|
-D|--------2-3-5---|
-A|----3-5---------|
-E|-5--------------|`,
-  `G|----------------|
-D|----5-------4---|
-A|--------3-------|
-E|-3------3-------|`,
-  `G|----------------|
-D|----------------|
-A|----------------|
-E|0-0-0-0-0-0-0-0-|`,
-  `G|----------------|
-D|--------7-------|
-A|----7-----------|
-E|0-------0-------|`,
-  `G|----------------|
-D|----------2-3-5-|
-A|------2-3-------|
-E|-3-5------------|`,
-  `G|----------------|
-D|------2---2-----|
-A|--0-0---0---0---|
-E|----------------|`,
-  `G|----------------|
-D|------2-----4---|
-A|--2-2---2-2-----|
-E|----------------|`,
-  `G|----------------|
-D|------2-4-2-----|
-A|--2-4-------4-2-|
-E|0---------------|`
-];
-
-const lessonFingerings = [
-  "Mano izquierda libre. Toca cuerdas al aire con indice y medio de la mano derecha.",
-  "Mano izquierda libre. Mano derecha alternada: i-m-i-m.",
-  "Usa 1-2-3-4 por traste: indice, medio, anular y menique.",
-  "Mano derecha alternada constante: i-m-i-m en corcheas.",
-  "Digitacion sugerida: 2 en G, 4 en A/B, 1 en C, 3 en D, 1 en E, 3 en F#.",
-  "G mayor: 2-4-1. E menor: 1-3-0 o 1-3-4 segun posicion.",
-  "Usa la digitacion mas estable posible y prioriza continuidad sobre velocidad.",
-  "Apoya y levanta con izquierda; derecha descansa sobre cuerda vecina para mutear.",
-  "A menor pentatonica: 1-4 en E, 1-3 en A, 1-3 en D.",
-  "Mantene la raiz con dedo 1 y resoluciones con 3 o 4.",
-  "Canta primero y busca la posicion mas corta antes de tocar.",
-  "Elegi digitacion que minimice saltos y mantenga el pulso.",
-  "Raiz con 1, octava con 3 o 4 segun apertura.",
-  "Raiz con 1 o 2, ghost notes con mano relajada y apagado rapido.",
-  "A menor: 1-3-4 en E y A, luego 1-3-4 en D.",
-  "Triadas con 1-2-4 o 1-3-4 segun comodidad.",
-  "Usa alternancia fija de mano derecha; izquierda relajada sobre una sola nota.",
-  "Slap con pulgar relajado, pop con indice y muting con palma.",
-  "Planea posiciones por acorde para no correr atras de la linea.",
-  "Cuenta en voz alta y prepara dedos antes de cada ataque.",
-  "Repite un motivo con una digitacion constante entre secciones.",
-  "Conserva la digitacion que te deje sonar mas limpio de principio a fin."
-];
-
-const lessonRhythms = [
-  "Pulso: negras. Conteo: 1 2 3 4.",
-  "Pulso: negras. Conteo: 1 2 3 4 | 1 2 3 4.",
-  "Pulso: negras lentas. Una nota por pulso.",
-  "Pulso: corcheas. Conteo: 1 y 2 y 3 y 4 y.",
-  "Pulso: negras parejas. Sube y baja sin cortar el tempo.",
-  "Pulso: negras. Cada arpegio ocupa un compas.",
-  "Pulso libre segun la cancion. Prioriza entrar en el 1.",
-  "Pulso: negras con silencios controlados. Conta el corte.",
-  "Pulso: corcheas y negras mezcladas sobre 2 compases.",
-  "Pulso: groove de 2 compases. Repeticion estable.",
-  "Pulso: el de la referencia. Frases cortas de 1 compas.",
-  "Pulso segun la obra elegida. Mantene forma completa.",
-  "Pulso: negras y corcheas. Deja sonar la octava completa.",
-  "Pulso: corcheas con ghost notes entre ataques fuertes.",
-  "Pulso: negras. Busca continuidad en ascenso y descenso.",
-  "Pulso: negras. Un cambio armonico por compas.",
-  "Pulso: semicorcheas. Conteo: 1 e y a 2 e y a.",
-  "Pulso: corcheas y negras. Ataque corto y controlado.",
-  "Pulso: walking en negras. Una nota por tiempo.",
-  "Pulso: figuras mixtas. Conta subdivisiones antes de tocar.",
-  "Pulso: verso y estribillo con motivo repetible.",
-  "Pulso: el de tu performance final. Sin cortar la forma."
-];
-
-const lessonDevelopments = [
-  {
-    summary: "Entender el rol del bajo como puente entre batería y armonía, y encontrar una nota limpia sin tensión.",
-    steps: ["Afina cuerda por cuerda.", "Toca una nota por pulso con alternancia i-m.", "Escucha el ataque y deja respirar entre notas."],
-    mistakes: ["Apretar de mas la mano izquierda.", "Golpear la cuerda sin controlar el volumen.", "Cortar el sonido demasiado pronto."],
-    criteria: ["Reconoce las cuerdas al aire.", "Sostiene 4 pulsos sin acelerar.", "Mantiene volumen parejo y afinacion estable."]
-  },
-  {
-    summary: "Construir pulso interno y aprender a entrar y salir del sonido con control.",
-    steps: ["Cuenta en voz alta antes de entrar.", "Toca negras en E con un corte claro al final.", "Alterna compases con sonido y silencio."],
-    mistakes: ["Empezar sin contar.", "Dejar notas demasiado largas.", "Perder el pulso al callar."],
-    criteria: ["Entra en el 1 sin dudar.", "Corta limpio cuando toca silencio.", "No cambia el tempo entre compases."]
-  },
-  {
-    summary: "Ubicar semitonos en el mastil y leer una tab simple sin perder la digitacion.",
-    steps: ["Recorre 1-2-3-4 en E y A.", "Nombra cada nota antes de tocarla.", "Usa 1-2-3-4 para no saltar de posicion."],
-    mistakes: ["Mirar solo la tab y no escuchar.", "Confundir un traste con otro.", "Mover la mano de forma innecesaria."],
-    criteria: ["Lee la tab sin detenerse.", "Identifica notas y trastes básicos.", "Mantiene la digitacion 1-2-3-4."]
-  },
-  {
-    summary: "Sostener corcheas estables y sentir el flujo del ostinato sin acelerar.",
-    steps: ["Cuenta 1 y 2 y 3 y 4 y.", "Alterna indice y medio en cada corchea.", "Mantene la misma fuerza durante todo el compas."],
-    mistakes: ["Acentuar todo por igual.", "Apretar la mano derecha.", "Apurarse en el segundo compas."],
-    criteria: ["Las corcheas suenan parejas.", "No hay cambios bruscos de velocidad.", "La alternancia de dedos es constante."]
-  },
-  {
-    summary: "Usar la escala mayor como mapa y no como ejercicio mecánico.",
-    steps: ["Toca la escala completa y vuelve a la raiz.", "Arma una linea de 2 compases con llegada a tiempo fuerte.", "Escucha qué nota define mejor la frase."],
-    mistakes: ["Subir y bajar sin intención.", "Terminar lejos de la raiz.", "Dejar la frase sin cierre."],
-    criteria: ["Reconoce la sonoridad mayor.", "Cierra en una nota clara.", "La raiz aparece al inicio o al final."]
-  },
-  {
-    summary: "Relacionar raiz, quinta y triada para construir armonia audible en el bajo.",
-    steps: ["Toca raiz y quinta primero.", "Después agrega tercera para definir mayor o menor.", "Conecta ambos acordes sin saltos bruscos."],
-    mistakes: ["Tocar notas fuera del acorde.", "Olvidar resolver en la raiz.", "Hacer los cambios demasiado tarde."],
-    criteria: ["Se escucha el acorde correcto.", "La linea acompaña el cambio armonico.", "La digitacion se mantiene limpia."]
-  },
-  {
-    summary: "Aplicar lo aprendido a una forma simple con introduccion, verso y cierre.",
-    steps: ["Divide la cancion por secciones.", "Marca dónde cambia la energia.", "Ensaya cada parte por separado y luego seguida."],
-    mistakes: ["Practicar toda la cancion como un bloque.", "Ignorar la entrada de cada seccion.", "Perderse en los cambios."],
-    criteria: ["Puede nombrar las secciones.", "Entra en cada parte en el lugar correcto.", "No se cae cuando cambia la forma."]
-  },
-  {
-    summary: "Controlar duración y apagado para limpiar el sonido entre notas.",
-    steps: ["Toca una nota y apagala con intencion.", "Prueba con ambas manos.", "Escucha el silencio como parte del ritmo."],
-    mistakes: ["Dejar cuerdas resonando.", "Cortar con violencia.", "Apagar demasiado pronto y perder la nota."],
-    criteria: ["Las notas duran lo que deben.", "No quedan ruidos extra.", "El silencio también queda controlado."]
-  },
-  {
-    summary: "Improvisar con vocabulario de blues y rock usando pregunta-respuesta.",
-    steps: ["Usa la pentatonica menor como base.", "Haz una frase de 2 compases.", "Responde con otra frase que cierre la idea."],
-    mistakes: ["Tocar escalas sin fraseo.", "Repetir siempre lo mismo.", "No dejar espacio entre ideas."],
-    criteria: ["La frase tiene comienzo y cierre.", "La respuesta contesta a la pregunta.", "La escala suena musical, no mecánica."]
-  },
-  {
-    summary: "Alinear el bajo con el bombo y dejar espacio para que la bateria respire.",
-    steps: ["Escucha el bombo antes de tocar.", "Repite el mismo groove dos vueltas seguidas.", "Haz pequeñas variaciones sin perder la base."],
-    mistakes: ["Cambiar el patrón en cada compás.", "Tocar demasiado encima de la bateria.", "Adelantarse al pulso."],
-    criteria: ["El groove se sostiene igual en ambas vueltas.", "Los acentos encajan con el bombo.", "Hay espacio entre notas."]
-  },
-  {
-    summary: "Sacar una frase corta de oído, cantarla primero y luego tocarla.",
-    steps: ["Canta la primera nota.", "Repite por bloques de 1 o 2 compases.", "Compara lo tocado con la referencia."],
-    mistakes: ["Empezar a tocar sin escuchar.", "Adivinar notas al azar.", "No corregir los errores de ritmo."],
-    criteria: ["Puede cantar la idea antes de tocarla.", "Reconoce el contorno melódico.", "La frase queda completa y reconocible."]
-  },
-  {
-    summary: "Integrar técnica, tiempo y forma en una ejecución larga sin perder el hilo.",
-    steps: ["Separa la cancion en partes.", "Ensaya transiciones.", "Toca toda la forma de principio a fin."],
-    mistakes: ["Quedarse trabado en una parte.", "No planear los cambios.", "Desarmar la continuidad por tocar demasiado fuerte."],
-    criteria: ["La forma completa sale sin detenerse.", "Los cambios de seccion son claros.", "El sonido se mantiene estable."]
-  },
-  {
-    summary: "Moverte por el mastil usando octavas para ampliar el registro sin cambiar la idea.",
-    steps: ["Toca una raiz y su octava.", "Prueba distintas posiciones.", "Vuelve al centro tonal sin saltos innecesarios."],
-    mistakes: ["Moverse sin plan.", "Dejar huecos entre raiz y octava.", "Perder la referencia de la nota original."],
-    criteria: ["Identifica la octava con seguridad.", "Mantiene el pulso durante los saltos.", "El registro suena intencional."]
-  },
-  {
-    summary: "Agregar ghost notes y articulacion para hacer mas groovy la linea.",
-    steps: ["Toca una nota real y una fantasma.", "Mantene la mano relajada.", "Deja que el silencio forme parte del patrón."],
-    mistakes: ["Golpear los fantasma demasiado fuerte.", "No apagar a tiempo.", "Tensionar la muñeca."],
-    criteria: ["Se distingue nota real de ghost note.", "El patrón sigue siendo estable.", "No aparecen ruidos innecesarios."]
-  },
-  {
-    summary: "Construir una sonoridad menor natural y usarla como recurso funcional.",
-    steps: ["Recorre la escala en una sola posición.", "Vuelve a la raiz en un tiempo fuerte.", "Arma una línea de 4 compases con sentido."],
-    mistakes: ["Subir y bajar sin frase.", "Terminar en una nota inestable.", "Perder la sensación de centro tonal."],
-    criteria: ["La menor suena clara.", "La línea tiene dirección.", "La raiz vuelve con autoridad."]
-  },
-  {
-    summary: "Usar triadas diatónicas y notas objetivo para seguir la armonía con precisión.",
-    steps: ["Identifica I-IV-V.", "Toca raiz-tercera-quinta de cada acorde.", "Elige una nota de paso que conecte los cambios."],
-    mistakes: ["Ignorar el acorde que suena.", "Saltarse la tercera.", "Resolver siempre por inercia en la misma nota."],
-    criteria: ["Cada acorde queda definido.", "Los cambios se oyen con claridad.", "Hay dirección armónica."]
-  },
-  {
-    summary: "Mejorar la subdivisión interna para que la mano derecha no se desarme.",
-    steps: ["Cuenta semicorcheas en voz alta.", "Mantén el dedo relajado y repetitivo.", "Acentúa solo una de cada cuatro notas."],
-    mistakes: ["Apretar por querer ir rápido.", "Perder la cuenta interna.", "Acentuar todo por igual."],
-    criteria: ["La subdivisión es constante.", "Los acentos caen donde corresponde.", "No se acelera en los extremos."]
-  },
-  {
-    summary: "Introducir slap y pop con control del ruido, no como golpe aislado.",
-    steps: ["Practica el slap en cuerda grave.", "Añade pop en la octava.", "Apaga las cuerdas que no deben sonar."],
-    mistakes: ["Hacer demasiado ataque.", "Olvidar el muting.", "Forzar el pulgar."],
-    criteria: ["El ataque es claro y controlado.", "El pop suena limpio.", "No quedan ruidos de cuerdas sueltas."]
-  },
-  {
-    summary: "Construir walking bass conectando acordes con notas de paso y dirección.",
-    steps: ["Mira la raiz de cada compás.", "Conecta con tercera o quinta.", "Usa notas de paso para llegar al siguiente acorde."],
-    mistakes: ["Caminar sin plan armónico.", "Repetir siempre la misma figura.", "No aterrizar en el nuevo acorde."],
-    criteria: ["Cada compás apunta al siguiente.", "La progresión se reconoce.", "La línea avanza con naturalidad."]
-  },
-  {
-    summary: "Leer figuras mixtas sin perder el conteo ni la subdivisión interna.",
-    steps: ["Lee antes de tocar.", "Marca silencios y ligaduras.", "Canta la grilla rítmica antes de ejecutar."],
-    mistakes: ["Saltar silencios.", "Ignorar ligaduras.", "Tocar todo como negras."],
-    criteria: ["La lectura coincide con la grilla.", "Los silencios están en su lugar.", "El tempo se mantiene estable."]
-  },
-  {
-    summary: "Diseñar una línea propia con motivo, repetición y variación controlada.",
-    steps: ["Crea un motivo corto.", "Repítelo con una sola variación.", "Haz que el verso y el estribillo se distingan."],
-    mistakes: ["Inventar demasiado y perder la forma.", "Repetir sin cambios.", "No dejar espacio al resto de la banda."],
-    criteria: ["La línea tiene identidad.", "La variación no rompe el groove.", "La forma completa se entiende."]
-  },
-  {
-    summary: "Cerrar el curso con una interpretación completa, musical y segura.",
-    steps: ["Prepara el mapa de la canción.", "Ensaya el sonido y la entrada.", "Toca toda la pieza de principio a fin."],
-    mistakes: ["Correr para terminar.", "Descuidar el sonido por la emoción.", "Olvidar la forma global."],
-    criteria: ["La performance completa sale estable.", "Hay control de tiempo y timbre.", "Se percibe intención musical."]
-  }
-];
-
-const FULL_SONG_REPEATS = 4;
-const COUNT_IN_BEATS = 4;
-const DEFAULT_SONG_TIMING = {
-  beatsPerBar: 4,
-  subdivisionsPerBeat: 4
-};
-const ALPHATAB_SCRIPT_URL = "https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/alphaTab.min.js";
-const ALPHATAB_FONT_URL = "https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/font/";
-const ALPHATAB_SOUNDFONT_URL = "https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/soundfont/sonivox.sf2";
-
-const lessonSongTimings = [
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming(),
-  createSongTiming()
-];
-
-const lessonSongsBase = [
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Seven Nation Army — White Stripes", "Smoke on the Water — Deep Purple", "For Whom the Bell Tolls — Metallica"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Another One Bites the Dust — Queen", "Blitzkrieg Bop — Ramones", "Should I Stay or Should I Go — The Clash"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Smoke on the Water — Deep Purple", "Iron Man — Black Sabbath", "In the Air Tonight — Phil Collins"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Come As You Are — Nirvana", "Lithium — Nirvana", "Money for Nothing — Dire Straits"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Stand By Me — Ben E. King", "No Woman No Cry — Bob Marley", "With or Without You — U2"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Wish You Were Here — Pink Floyd", "Losing My Religion — R.E.M.", "Zombie — The Cranberries"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Blitzkrieg Bop — Ramones", "Wild Thing — The Troggs", "Louie Louie — The Kingsmen"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Sunshine of Your Love — Cream", "Money — Pink Floyd", "Paranoid — Black Sabbath"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Boom Boom — John Lee Hooker", "The Thrill Is Gone — B.B. King", "Red House — Jimi Hendrix"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Billie Jean — Michael Jackson", "Superstition — Stevie Wonder", "Good Times — Chic"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Iron Man — Black Sabbath", "Satisfaction — Rolling Stones", "La Grange — ZZ Top"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Should I Stay or Should I Go — The Clash", "Breed — Nirvana", "Highway to Hell — AC/DC"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Higher Ground — Red Hot Chili Peppers", "Sir Duke — Stevie Wonder", "Portrait of Tracy — Jaco Pastorius"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Give It Away — Red Hot Chili Peppers", "Chameleon — Herbie Hancock", "Peg — Steely Dan"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Money — Pink Floyd", "Roundabout — Yes", "Orion — Metallica"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["La Bamba — Ritchie Valens", "Brown Eyed Girl — Van Morrison", "Twist and Shout — The Beatles"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Under Pressure — Queen / David Bowie", "Schism — Tool", "YYZ — Rush"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Thank You — Sly & The Family Stone", "Aeroplane — Red Hot Chili Peppers", "Dani California — Red Hot Chili Peppers"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Autumn Leaves — estándar jazz", "All of Me — estándar jazz", "Fly Me to the Moon — estándar jazz"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["25 or 6 to 4 — Chicago", "Tom Sawyer — Rush", "Everlong — Foo Fighters"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Superstition — Stevie Wonder", "What Is Hip — Tower of Power", "Cissy Strut — The Meters"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Hysteria — Muse", "Teen Town — Weather Report", "Classical Thump — Victor Wooten"], tab: "" }
-];
-
-const lessonSongs = lessonSongsBase.map((song) => ({
-  ...song,
-  timing: createSongTiming()
-}));
-
-const lessonTempos = [60, 65, 60, 70, 65, 65, 80, 60, 80, 80, 70, 80, 70, 75, 70, 72, 60, 70, 85, 65, 80, 85];
-
-const lessons = [
-  { title: "Clase 1: Rol, afinacion y primer sonido", goal: "Entender la funcion del bajo, afinar y producir una nota clara sin tension.", content: ["Rol ritmo-melodia del bajo", "Partes del instrumento", "Afinacion E, A, D y G", "Postura y correa", "Pulsacion alternada indice-medio"], exercise: "Afinar, nombrar cada cuerda y tocarla al aire durante 4 tiempos con metronomo a 60 BPM.", delivery: "Grabar 30 segundos de cuerdas al aire en negras con volumen parejo.", focus: "volumen parejo, afinacion y ruidos entre cuerdas" },
-  { title: "Clase 2: Pulso, negras y silencios", goal: "Sostener el pulso y cortar el sonido de forma intencional.", content: ["Pulso interno", "Negras y silencios de negra", "Entrada en el 1", "Cierre de frase", "Primer muting basico"], exercise: "Tocar la cuerda E en negras durante 8 compases, alternando compases con sonido y silencio.", delivery: "Grabar 8 compases a 65 BPM contando antes de entrar.", focus: "estabilidad con el click, silencios y cortes limpios" },
-  { title: "Clase 3: Semitonos, mastil y lectura de tab", goal: "Ubicar notas basicas, leer tablatura simple y usar digitacion 1-2-3-4.", content: ["Semitonos y trastes", "Notas en cuerdas E y A", "Lectura de tab", "Digitacion 1 a 4", "Ejercicio cromatico"], exercise: "Tocar trastes 1, 2, 3 y 4 en cuerdas E y A leyendo la tab.", delivery: "Grabar el ejercicio cromatico a 60 BPM con una nota por pulso.", focus: "notas correctas, lectura de tab y separacion entre notas" },
-  { title: "Clase 4: Corcheas y ostinato basico", goal: "Tocar dos notas por pulso sin perder estabilidad ni alternancia.", content: ["Corcheas", "Conteo 1 y 2 y 3 y 4 y", "Ostinato", "Alternancia de dedos", "Acentos suaves"], exercise: "Tocar E en corcheas durante 4 compases alternando indice y medio.", delivery: "Grabar 30 segundos de corcheas a 70 BPM sin acelerar.", focus: "regularidad entre notas y subdivision interna" },
-  { title: "Clase 5: Escala mayor y patron de dos compases", goal: "Usar la escala mayor para crear una linea simple con raiz clara.", content: ["Escala mayor", "Tonos y semitonos", "G mayor", "Raiz y grados", "Linea de 2 compases"], exercise: "Tocar G mayor ascendente y descendente, luego crear una linea con raiz al inicio.", delivery: "Grabar escala y linea propia a 65 BPM.", focus: "fluidez, raiz reconocible y notas de la escala" },
-  { title: "Clase 6: Raiz, quinta y triadas", goal: "Construir lineas que definan acordes mayores y menores.", content: ["Raiz y quinta", "Triada mayor", "Triada menor", "Diferencia sonora", "Aplicacion sobre dos acordes"], exercise: "Tocar G mayor y E menor en negras, alternando raiz-quinta y arpegio completo.", delivery: "Grabar los dos arpegios y dos lineas breves sobre G y Em.", focus: "claridad armonica entre mayor y menor" },
-  { title: "Clase 7: Primera cancion con forma", goal: "Aplicar tecnica y ritmo en una cancion o seccion real.", content: ["Intro", "Verso", "Estribillo", "Forma", "Practica con backing track"], exercise: "Aprender una cancion completa simple o una seccion larga y marcar cada cambio de seccion.", delivery: "Grabar 60 segundos tocando con cancion original o backing track.", focus: "continuidad, forma y entrada correcta" },
-  { title: "Clase 8: Muting, duracion y limpieza", goal: "Controlar cuanto dura cada nota y evitar cuerdas abiertas no deseadas.", content: ["Muting con mano izquierda", "Muting con mano derecha", "Notas cortas", "Control del silencio", "Ruido de cuerdas vecinas"], exercise: "Tocar una nota y apagarla exactamente en el tiempo 2 en distintas cuerdas.", delivery: "Grabar 8 compases con notas y silencios controlados.", focus: "ruidos entre notas, duracion y apagado" },
-  { title: "Clase 9: Blues, pentatonicas y pregunta-respuesta", goal: "Crear frases simples con vocabulario de blues y rock.", content: ["Pentatonica menor", "Pentatonica mayor", "Escala blues", "A menor", "Pregunta y respuesta"], exercise: "Tocar pentatonica menor en A e improvisar frases de 2 compases con una respuesta.", delivery: "Grabar 2 minutos sobre backing track en A menor o blues lento.", focus: "fraseo, escala y resolucion de frases" },
-  { title: "Clase 10: Groove con bateria y bombo", goal: "Encajar el bajo con bombo, caja y repeticion estable.", content: ["Funcion del bajo en la banda", "Relacion con el bombo", "Caja y espacio", "Ostinato de 2 compases", "Variaciones pequenas"], exercise: "Crear un groove de 2 compases y tocarlo con drum loop sin cambiarlo cada vuelta.", delivery: "Grabar 60 segundos con bateria manteniendo el mismo patron.", focus: "estabilidad, patron y relacion con bateria" },
-  { title: "Clase 11: Oido, canto y transcripcion corta", goal: "Depender menos de tablaturas y reconocer frases simples.", content: ["Escuchar", "Cantar", "Buscar primera nota", "Sacar frase por frase", "Comparar con la referencia"], exercise: "Sacar 4 compases de una linea simple cantando antes de tocar.", delivery: "Grabar la referencia cantada y la version tocada por el alumno.", focus: "comparacion de notas, ritmo y memoria auditiva" },
-  { title: "Clase 12: Proyecto integrador inicial", goal: "Integrar sonido, tiempo, limpieza y forma en una interpretacion completa.", content: ["Eleccion de cancion", "Practica por secciones", "Mapa de forma", "Grabacion final", "Revision general"], exercise: "Tocar una cancion completa simple o una version reducida de 2 a 3 minutos.", delivery: "Grabar video o audio completo con backing track o referencia.", focus: "sonido, tiempo, limpieza, forma y groove" },
-  { title: "Clase 13: Octavas, desplazamientos y registro", goal: "Moverte por el mastil usando la misma nota en distintas posiciones.", content: ["Octavas", "Raiz en E y A", "Registro grave y agudo", "Saltos limpios", "Cambio de posicion"], exercise: "Tocar raices y octavas en negras y corcheas sin ruidos.", delivery: "Grabar 45 segundos con un patron de octavas a 70 BPM.", focus: "saltos limpios, registro y ubicacion en el mastil" },
-  { title: "Clase 14: Ghost notes y articulacion", goal: "Dar mas groove usando ataques mudos y acentos.", content: ["Ghost notes", "Acentos", "Dinamica", "Notas cortas"], exercise: "Alternar raiz con ghost notes en un patron de 2 compases.", delivery: "Grabar 45 segundos con articulacion controlada a 75 BPM.", focus: "dinamica y control del ataque" },
-  { title: "Clase 15: Escala menor natural", goal: "Aplicar la sonoridad menor en lineas funcionales.", content: ["Escala menor natural", "Formula", "A menor", "Aplicacion armonica"], exercise: "Tocar la escala de A menor y crear una linea de 4 compases.", delivery: "Grabar escala y linea propia a 70 BPM.", focus: "color menor y fluidez" },
-  { title: "Clase 16: Triadas diatonicas sobre progresiones", goal: "Seguir cambios armonicos con claridad y elegir notas con intencion.", content: ["Triadas diatonicas", "I-IV-V", "Raiz-tercera-quinta", "Cambios de acorde", "Notas objetivo"], exercise: "Construir una linea sobre una progresion simple usando triadas y una nota de paso.", delivery: "Grabar 8 compases sobre una progresion I-IV-V.", focus: "claridad armonica, notas objetivo y cambios de acorde" },
-  { title: "Clase 17: Semicorcheas y subdivisiones", goal: "Mejorar precision ritmica en subdivisiones mas densas.", content: ["Semicorcheas", "Conteo", "Acentos internos", "Control del tempo"], exercise: "Tocar una nota en semicorcheas con acento en distintos pulsos.", delivery: "Grabar 30 segundos de semicorcheas a 60 BPM.", focus: "precision y subdivision interna" },
-  { title: "Clase 18: Slap inicial", goal: "Introducir slap y pop con control basico.", content: ["Thumb slap", "Pop", "Muting", "Patron simple"], exercise: "Alternar slap en raiz y pop en octava con metronomo.", delivery: "Grabar 30 segundos de patron simple de slap a 70 BPM.", focus: "control de ruido y consistencia" },
-  { title: "Clase 19: Walking bass y blues de 12 compases", goal: "Construir lineas que conecten acordes paso a paso.", content: ["Forma blues de 12 compases", "Walking bass", "Notas de paso", "Arpegios", "Direccion melodica"], exercise: "Armar una linea caminante sobre blues simple usando raiz, tercera, quinta y notas de paso.", delivery: "Grabar 12 compases de walking bass lento.", focus: "conexion entre acordes, forma blues y continuidad" },
-  { title: "Clase 20: Lectura ritmica y figuras mixtas", goal: "Leer y ejecutar combinaciones de figuras con seguridad.", content: ["Negras", "Corcheas", "Silencios", "Ligaduras", "Lectura en tab y grilla ritmica"], exercise: "Ejecutar un patron ritmico mixto leido desde una grilla y cantarlo antes de tocar.", delivery: "Grabar 8 compases de lectura ritmica a 65 BPM.", focus: "lectura precisa, subdivisiones y silencios" },
-  { title: "Clase 21: Construccion de lineas propias", goal: "Diseñar lineas de bajo que acompañen una cancion completa con buen gusto.", content: ["Motivos", "Repeticion y variacion", "Espacio", "Relacion con bateria", "Tension y resolucion"], exercise: "Crear una linea original para verso y estribillo con motivo repetible y una variacion.", delivery: "Grabar una estructura de 16 compases con dos secciones.", focus: "criterio musical, forma, espacio y soporte a la cancion" },
-  { title: "Clase 22: Performance final avanzada", goal: "Cerrar el curso con una interpretacion completa, musical y grabable.", content: ["Preparacion final", "Sonido y timbre", "Expresion", "Estabilidad", "Revision integral"], exercise: "Elegir una cancion o estudio completo y tocarlo de principio a fin con mapa de forma.", delivery: "Grabar video o audio final de 3 a 5 minutos.", focus: "interpretacion completa, groove, sonido y forma" }
-].map((lesson, index) => ({
-  ...lesson,
-  development: lessonDevelopments[index] || {
-    summary: "Desarrollo no disponible.",
-    steps: [],
-    mistakes: [],
-    criteria: []
-  },
-  timing: lessonSongTimings[index] || createSongTiming(),
-  tempo: lessonTempos[index] || 80,
-  tab: lessonTabs[index] || "G|----------------|\nD|----------------|\nA|----------------|\nE|----------------|",
-  song: lessonSongs[index] || { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: [], tab: "" },
-  fingering: lessonFingerings[index] || "Usa la digitacion mas economica y limpia para esta leccion.",
-  rhythmGuide: lessonRhythms[index] || "Sostene el pulso estable con el metronomo."
-}));
-
-const alphaTabRepertoireData = [
-  {
-    title: "Bloque 1: Fundamentos",
-    items: [
-      { className: "Clase 1 — Cuerdas al aire, notas largas", songs: ["Seven Nation Army — White Stripes", "Smoke on the Water — Deep Purple", "For Whom the Bell Tolls — Metallica"] },
-      { className: "Clase 2 — Pulso y negras", songs: ["Another One Bites the Dust — Queen", "Blitzkrieg Bop — Ramones", "Should I Stay or Should I Go — The Clash"] },
-      { className: "Clase 3 — Primeras notas en el mástil", songs: ["Smoke on the Water — Deep Purple", "Iron Man — Black Sabbath", "In the Air Tonight — Phil Collins"] },
-      { className: "Clase 4 — Corcheas y groove básico", songs: ["Come As You Are — Nirvana", "Lithium — Nirvana", "Money for Nothing — Dire Straits"] },
-      { className: "Clase 5 — Escala mayor", songs: ["Stand By Me — Ben E. King", "No Woman No Cry — Bob Marley", "With or Without You — U2"] },
-      { className: "Clase 6 — Arpegios mayores y menores", songs: ["Wish You Were Here — Pink Floyd", "Losing My Religion — R.E.M.", "Zombie — The Cranberries"] }
-    ]
-  },
-  {
-    title: "Bloque 2: Aplicación musical",
-    items: [
-      { className: "Clase 7 — Primera canción completa", songs: ["Blitzkrieg Bop — Ramones", "Wild Thing — The Troggs", "Louie Louie — The Kingsmen"] },
-      { className: "Clase 8 — Muting y limpieza", songs: ["Sunshine of Your Love — Cream", "Money — Pink Floyd", "Paranoid — Black Sabbath"] },
-      { className: "Clase 9 — Pentatónica y blues", songs: ["Boom Boom — John Lee Hooker", "The Thrill Is Gone — B.B. King", "Red House — Jimi Hendrix"] },
-      { className: "Clase 10 — Groove con batería", songs: ["Billie Jean — Michael Jackson", "Superstition — Stevie Wonder", "Good Times — Chic"] },
-      { className: "Clase 11 — Sacar líneas de oído", songs: ["Iron Man — Black Sabbath", "Satisfaction — Rolling Stones", "La Grange — ZZ Top"] },
-      { className: "Clase 12 — Proyecto final inicial", songs: ["Should I Stay or Should I Go — The Clash", "Breed — Nirvana", "Highway to Hell — AC/DC"] }
-    ]
-  },
-  {
-    title: "Bloque 3: Expansión técnica",
-    items: [
-      { className: "Clase 13 — Octavas y desplazamientos", songs: ["Higher Ground — Red Hot Chili Peppers", "Sir Duke — Stevie Wonder", "Portrait of Tracy — Jaco Pastorius"] },
-      { className: "Clase 14 — Ghost notes y articulación", songs: ["Give It Away — Red Hot Chili Peppers", "Chameleon — Herbie Hancock", "Peg — Steely Dan"] },
-      { className: "Clase 15 — Escala menor natural", songs: ["Money — Pink Floyd", "Roundabout — Yes", "Orion — Metallica"] },
-      { className: "Clase 16 — Tríadas sobre progresiones", songs: ["La Bamba — Ritchie Valens", "Brown Eyed Girl — Van Morrison", "Twist and Shout — The Beatles"] },
-      { className: "Clase 17 — Semicorcheas y subdivisiones", songs: ["Under Pressure — Queen / David Bowie", "Schism — Tool", "YYZ — Rush"] },
-      { className: "Clase 18 — Slap inicial", songs: ["Thank You — Sly & The Family Stone", "Aeroplane — Red Hot Chili Peppers", "Dani California — Red Hot Chili Peppers"] }
-    ]
-  },
-  {
-    title: "Bloque 4: Desarrollo musical",
-    items: [
-      { className: "Clase 19 — Walking bass básico", songs: ["Autumn Leaves — estándar jazz", "All of Me — estándar jazz", "Fly Me to the Moon — estándar jazz"] },
-      { className: "Clase 20 — Lectura rítmica y figuras mixtas", songs: ["25 or 6 to 4 — Chicago", "Tom Sawyer — Rush", "Everlong — Foo Fighters"] },
-      { className: "Clase 21 — Construcción de líneas propias", songs: ["Superstition — Stevie Wonder", "What Is Hip — Tower of Power", "Cissy Strut — The Meters"] },
-      { className: "Clase 22 — Performance final avanzada", songs: ["Hysteria — Muse", "Teen Town — Weather Report", "Classical Thump — Victor Wooten"] }
-    ]
-  }
-];
+import {
+  ALPHATAB_FONT_URL,
+  ALPHATAB_SCRIPT_URL,
+  ALPHATAB_SOUNDFONT_URL,
+  COUNT_IN_BEATS,
+  DEFAULT_SONG_TIMING,
+  FULL_SONG_REPEATS
+} from "./frontend/constants.js";
+import {
+  createSongTiming,
+  escapeHtml,
+  midiToFrequency,
+  midiToSoundFontNote,
+  noteNameForMidi,
+  sanitizeFeedbackHtml
+} from "./frontend/utils.js";
+import { alphaTabRepertoireData, lessons } from "./frontend/lesson-data.js";
+import { getTheoryLesson, theoryLessons } from "./frontend/theory-data.js";
+import {
+  getInitialLanguage,
+  localizeLesson,
+  localizeRepertoireData,
+  localizeSong,
+  saveLanguage,
+  t,
+  translateStaticDom
+} from "./frontend/i18n.js";
 
 const SESSION_KEY = "bajo_supabase_session";
 const PODCAST_VOICE_KEY = "bajo_podcast_voice";
 
 const state = {
   config: null,
+  language: getInitialLanguage(),
   session: null,
   currentLesson: 0,
   currentSubmission: 0,
@@ -457,6 +59,9 @@ const state = {
   metronomeTimeouts: [],
   metronomeInterval: null,
   isMetronomePlaying: false,
+  practiceTempo: null,
+  exerciseVariants: new Map(),
+  exerciseVariantCounts: new Map(),
   mediaRecorder: null,
   chunks: [],
   audioBlob: null,
@@ -481,23 +86,8 @@ const state = {
 
 const $ = (selector) => document.querySelector(selector);
 
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
-function sanitizeFeedbackHtml(value) {
-  return escapeHtml(value)
-    .replaceAll("&lt;br&gt;", "<br>")
-    .replaceAll("&lt;br/&gt;", "<br>")
-    .replaceAll("&lt;br /&gt;", "<br>")
-    .replaceAll("&lt;strong&gt;", "<strong>")
-    .replaceAll("&lt;/strong&gt;", "</strong>");
-}
+const uiText = (key, values) => t(state.language, key, values);
+const lessonText = (lesson, index = state.currentLesson) => localizeLesson(lesson, index, state.language);
 
 const stringMidi = {
   E: 40,
@@ -511,30 +101,203 @@ const SOUNDFONT_INSTRUMENTS = {
   chord: "acoustic_grand_piano"
 };
 
-function midiToFrequency(midi) {
-  return 440 * (2 ** ((midi - 69) / 12));
-}
-
-function midiToSoundFontNote(midi) {
-  const names = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
-  return `${names[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
-}
-
-function createSongTiming(overrides = {}) {
-  return {
-    beatsPerBar: DEFAULT_SONG_TIMING.beatsPerBar,
-    subdivisionsPerBeat: DEFAULT_SONG_TIMING.subdivisionsPerBeat,
-    countInBeats: COUNT_IN_BEATS,
-    ...overrides
-  };
-}
-
 function getSongTiming(song) {
   return {
     beatsPerBar: song?.timing?.beatsPerBar || DEFAULT_SONG_TIMING.beatsPerBar,
     subdivisionsPerBeat: song?.timing?.subdivisionsPerBeat || DEFAULT_SONG_TIMING.subdivisionsPerBeat,
     countInBeats: song?.timing?.countInBeats || COUNT_IN_BEATS
   };
+}
+
+function getPracticeTempo() {
+  const lessonTempo = lessons[state.currentLesson]?.tempo || 80;
+  const tempo = Number(state.practiceTempo || lessonTempo);
+  return Math.max(35, Math.min(220, Number.isFinite(tempo) ? Math.round(tempo) : lessonTempo));
+}
+
+function getActiveLessonTab(lesson = lessons[state.currentLesson], lessonIndex = state.currentLesson) {
+  return state.exerciseVariants.get(lessonIndex)?.tab || lesson?.tab || "";
+}
+
+function getActiveVariantLabel(lessonIndex = state.currentLesson) {
+  return state.exerciseVariants.get(lessonIndex)?.label || "";
+}
+
+function transposeTab(tab, semitones) {
+  return String(tab || "").split("\n").map((line) => {
+    const match = line.match(/^([EADG])\|(.*)$/);
+    if (!match) return line;
+    return `${match[1]}|${match[2].replace(/\d+/g, (fretText) => {
+      const fret = Number(fretText);
+      if (!Number.isFinite(fret)) return fretText;
+      return String(Math.max(0, Math.min(24, fret + semitones)));
+    })}`;
+  }).join("\n");
+}
+
+function parseTabLayout(tab) {
+  const lines = String(tab || "").split("\n").map((line) => {
+    const match = line.match(/^([EADG])\|(.*)$/);
+    return match ? { stringName: match[1], body: match[2] } : null;
+  }).filter(Boolean);
+  const events = [];
+  for (const line of lines) {
+    for (let column = 0; column < line.body.length; column += 1) {
+      const char = line.body[column];
+      if (/\d/.test(char)) {
+        let fretText = char;
+        let cursor = column + 1;
+        while (/\d/.test(line.body[cursor] || "")) {
+          fretText += line.body[cursor];
+          cursor += 1;
+        }
+        const fret = Number(fretText);
+        if (Number.isFinite(fret)) {
+          events.push({
+            stringName: line.stringName,
+            column,
+            width: fretText.length,
+            fret,
+            midi: stringMidi[line.stringName] + fret
+          });
+        }
+        column = cursor - 1;
+      } else if (char.toLowerCase() === "x") {
+        events.push({
+          stringName: line.stringName,
+          column,
+          width: 1,
+          fret: null,
+          ghost: true,
+          midi: null
+        });
+      }
+    }
+  }
+  events.sort((a, b) => a.column - b.column || stringMidi[a.stringName] - stringMidi[b.stringName]);
+  return { lines, events };
+}
+
+function clearTabNotes(body) {
+  let output = "";
+  for (let index = 0; index < body.length; index += 1) {
+    const char = body[index];
+    output += /\d/.test(char) || char.toLowerCase() === "x" ? "-" : char;
+  }
+  return output;
+}
+
+function playablePositionForMidi(midi, preferredStringName = "E") {
+  const stringNames = ["E", "A", "D", "G"];
+  const preferredIndex = stringNames.indexOf(preferredStringName);
+  const candidates = stringNames.map((stringName, index) => ({
+    stringName,
+    fret: midi - stringMidi[stringName],
+    distance: Math.abs(index - preferredIndex)
+  })).filter((candidate) => candidate.fret >= 0 && candidate.fret <= 24);
+  candidates.sort((a, b) => a.distance - b.distance || a.fret - b.fret);
+  return candidates[0] || null;
+}
+
+function renderTabFromEvents(tab, events) {
+  const { lines } = parseTabLayout(tab);
+  const grids = new Map(lines.map((line) => [line.stringName, clearTabNotes(line.body).split("")]));
+  for (const event of events) {
+    const grid = grids.get(event.stringName);
+    if (!grid || event.column >= grid.length || grid[event.column] === "|") continue;
+    const text = event.ghost ? "x" : String(event.fret);
+    for (let offset = 0; offset < text.length && event.column + offset < grid.length; offset += 1) {
+      if (grid[event.column + offset] === "|") break;
+      grid[event.column + offset] = text[offset];
+    }
+  }
+  return lines.map((line) => `${line.stringName}|${(grids.get(line.stringName) || []).join("")}`).join("\n");
+}
+
+function simplifyTabByPulse(tab) {
+  const { events } = parseTabLayout(tab);
+  return renderTabFromEvents(tab, events.filter((event, index) => event.ghost || index % 2 === 0));
+}
+
+function ghostNoteTab(tab) {
+  const { events } = parseTabLayout(tab);
+  return renderTabFromEvents(tab, events.map((event, index) => {
+    if (event.ghost || index % 4 !== 1) return event;
+    return { ...event, ghost: true, fret: null, midi: null, width: 1 };
+  }));
+}
+
+function octaveRegisterTab(tab) {
+  const { events } = parseTabLayout(tab);
+  return renderTabFromEvents(tab, events.map((event, index) => {
+    if (event.ghost || index % 3 !== 1) return event;
+    const position = playablePositionForMidi(event.midi + 12, event.stringName)
+      || playablePositionForMidi(event.midi - 12, event.stringName);
+    return position ? { ...event, ...position, midi: stringMidi[position.stringName] + position.fret } : event;
+  }));
+}
+
+function rootFifthAnchorTab(tab) {
+  const { events } = parseTabLayout(tab);
+  const firstNote = events.find((event) => !event.ghost && Number.isFinite(event.midi));
+  if (!firstNote) return tab;
+  const root = firstNote.midi;
+  const fifth = root + 7;
+  return renderTabFromEvents(tab, events.map((event, index) => {
+    if (event.ghost) return event;
+    const targetMidi = index % 2 === 0 ? root : fifth;
+    const position = playablePositionForMidi(targetMidi, event.stringName);
+    return position ? { ...event, ...position, midi: stringMidi[position.stringName] + position.fret } : event;
+  }));
+}
+
+function chromaticApproachTab(tab) {
+  const { events } = parseTabLayout(tab);
+  return renderTabFromEvents(tab, events.map((event, index) => {
+    if (event.ghost || index % 4 !== 3 || !Number.isFinite(event.fret) || event.fret <= 0) return event;
+    return { ...event, fret: event.fret - 1, midi: event.midi - 1 };
+  }));
+}
+
+function rotateSegment(segment, steps) {
+  if (!segment || segment.length < 2) return segment;
+  const normalizedSteps = ((steps % segment.length) + segment.length) % segment.length;
+  return `${segment.slice(-normalizedSteps)}${segment.slice(0, -normalizedSteps)}`;
+}
+
+function rotateTab(tab, steps) {
+  return String(tab || "").split("\n").map((line) => {
+    const match = line.match(/^([EADG])\|(.*)$/);
+    if (!match) return line;
+    return `${match[1]}|${match[2].split("|").map((segment) => rotateSegment(segment, steps)).join("|")}`;
+  }).join("\n");
+}
+
+function generateExerciseVariant() {
+  const lesson = lessons[state.currentLesson];
+  if (!lesson?.tab?.trim()) return;
+  const previousCount = state.exerciseVariantCounts.get(state.currentLesson) || 0;
+  const variants = [
+    { label: state.language === "en" ? "Root-fifth anchor variation" : "Variante ancla raiz-quinta", tab: rootFifthAnchorTab(lesson.tab) },
+    { label: state.language === "en" ? "Octave register variation" : "Variante de octavas y registro", tab: octaveRegisterTab(lesson.tab) },
+    { label: state.language === "en" ? "Muting and ghost-note variation" : "Variante de muting y ghost notes", tab: ghostNoteTab(lesson.tab) },
+    { label: state.language === "en" ? "Chromatic approach variation" : "Variante de aproximacion cromatica", tab: chromaticApproachTab(lesson.tab) },
+    { label: state.language === "en" ? "Pulse simplification variation" : "Variante de pulso simplificado", tab: simplifyTabByPulse(lesson.tab) },
+    { label: state.language === "en" ? "Variation shifted 1 subdivision" : "Variante desplazada 1 subdivision", tab: rotateTab(lesson.tab, 1) },
+    { label: state.language === "en" ? "Variation +2 semitones" : "Variante +2 semitonos", tab: transposeTab(lesson.tab, 2) },
+    { label: state.language === "en" ? "Variation -2 semitones" : "Variante -2 semitonos", tab: transposeTab(lesson.tab, -2) }
+  ];
+  const variant = variants[previousCount % variants.length];
+  state.exerciseVariantCounts.set(state.currentLesson, previousCount + 1);
+  state.exerciseVariants.set(state.currentLesson, variant);
+  stopSongMidi();
+  renderLesson();
+}
+
+function resetExerciseVariant() {
+  state.exerciseVariants.delete(state.currentLesson);
+  stopSongMidi();
+  renderLesson();
 }
 
 function loadSoundFontScript(instrument) {
@@ -615,27 +378,32 @@ function parseSongTab(tab, tempo = 80, timing = DEFAULT_SONG_TIMING) {
   const beatsPerBar = timing?.beatsPerBar || DEFAULT_SONG_TIMING.beatsPerBar;
   const subdivisionsPerBeat = timing?.subdivisionsPerBeat || DEFAULT_SONG_TIMING.subdivisionsPerBeat;
   const beatSeconds = 60 / tempo;
-  const stepSeconds = beatSeconds / subdivisionsPerBeat;
   const events = [];
   const barSegments = stringLines.map(({ body }) => body.split("|"));
   const barCount = Math.max(0, ...barSegments.map((segments) => segments.length));
+  const barSubdivisions = beatsPerBar * subdivisionsPerBeat;
 
   for (let barIndex = 0; barIndex < barCount; barIndex += 1) {
     for (const { stringName } of stringLines) {
       const body = barSegments.find((segments, index) => stringLines[index].stringName === stringName)?.[barIndex] || "";
+      const usefulColumns = Math.max(1, [...body].reduce((count, char) => count + (char === "|" ? 0 : 1), 0));
+      const columnToBeat = barSubdivisions / usefulColumns;
       let column = 0;
       for (let index = 0; index < body.length; index += 1) {
         const char = body[index];
         if (/\d/.test(char)) {
+          const startColumn = column;
           let fretText = char;
           while (/\d/.test(body[index + 1] || "")) {
             index += 1;
             fretText += body[index];
           }
           const fret = Number(fretText);
+          const eventBeat = (barIndex * beatsPerBar) + (startColumn * columnToBeat / subdivisionsPerBeat);
+          const noteBeats = Math.max(0.35, Math.min(1.35, (fretText.length || 1) * columnToBeat / subdivisionsPerBeat * 2.2));
           events.push({
-            time: ((barIndex * beatsPerBar * subdivisionsPerBeat) + column) * stepSeconds,
-            duration: stepSeconds * Math.max(2.2, fretText.length * 1.1),
+            time: eventBeat * beatSeconds,
+            duration: noteBeats * beatSeconds,
             midi: stringMidi[stringName] + fret
           });
           column += fretText.length;
@@ -682,10 +450,134 @@ function songDuration(events) {
   return Math.max(...events.map((event) => event.time + event.duration));
 }
 
-function buildCompleteSongEvents(events, tempo = 80, repeats = FULL_SONG_REPEATS, timing = DEFAULT_SONG_TIMING) {
+function getTabBarCount(tab) {
+  const counts = String(tab || "").split("\n")
+    .map((line) => line.match(/^[EADG]\|(.*)$/)?.[1])
+    .filter(Boolean)
+    .map((body) => body.split("|").length);
+  return Math.max(1, ...counts);
+}
+
+function loopDurationForTab(tab, tempo = 80, timing = DEFAULT_SONG_TIMING, events = []) {
+  const beatSeconds = 60 / tempo;
+  const beatsPerBar = timing?.beatsPerBar || DEFAULT_SONG_TIMING.beatsPerBar;
+  const barsDuration = getTabBarCount(tab) * beatsPerBar * beatSeconds;
+  return Math.max(barsDuration, songDuration(events), beatsPerBar * beatSeconds);
+}
+
+function staffStepForMidi(midi) {
+  const name = noteNameForMidi(midi);
+  const match = name.match(/^([A-G])#?(-?\d+)$/);
+  if (!match) return 0;
+  const [, letter, octaveRaw] = match;
+  const letterIndex = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 }[letter];
+  const octave = Number(octaveRaw);
+  const g2Index = 2 * 7 + 4;
+  return octave * 7 + letterIndex - g2Index;
+}
+
+function staffFigureForBeats(beats) {
+  if (beats >= 3.5) return "whole";
+  if (beats >= 1.5) return "half";
+  if (beats >= 0.75) return "quarter";
+  if (beats >= 0.375) return "eighth";
+  return "sixteenth";
+}
+
+function staffFigureLabel(figure) {
+  const labels = state.language === "en"
+    ? { whole: "whole", half: "half", quarter: "quarter", eighth: "eighth", sixteenth: "sixteenth" }
+    : { whole: "redonda", half: "blanca", quarter: "negra", eighth: "corchea", sixteenth: "semicorchea" };
+  return labels[figure] || labels.quarter;
+}
+
+function staffFigureBeats(events, index, tempo) {
+  const beatSeconds = 60 / tempo;
+  const current = events[index];
+  const next = events.find((event, eventIndex) => eventIndex > index && event.time > current.time + 0.001);
+  const previous = [...events].slice(0, index).reverse().find((event) => current.time > event.time + 0.001);
+  const seconds = next
+    ? next.time - current.time
+    : previous
+      ? current.time - previous.time
+      : beatSeconds;
+  return Math.max(0.25, seconds / beatSeconds);
+}
+
+function renderStaffNoteFigure({ figure, x, y }) {
+  const openHead = figure === "whole" || figure === "half";
+  const headClass = openHead ? "staff-note staff-note-open" : "staff-note";
+  const noteHead = `<ellipse cx="${x}" cy="${y}" rx="9" ry="6" class="${headClass}" transform="rotate(-18 ${x} ${y})"></ellipse>`;
+  if (figure === "whole") return noteHead;
+
+  const stemUp = y >= 50;
+  const stemX = stemUp ? x + 8 : x - 8;
+  const stemEndY = stemUp ? y - 34 : y + 34;
+  const stem = `<line x1="${stemX}" y1="${y}" x2="${stemX}" y2="${stemEndY}" class="staff-stem" />`;
+  if (figure === "quarter" || figure === "half") return `${noteHead}${stem}`;
+
+  const flagDirection = stemUp ? 1 : -1;
+  const flagStartY = stemEndY;
+  const firstFlag = `<path d="M ${stemX} ${flagStartY} c ${12 * flagDirection} 5, ${15 * flagDirection} 15, ${3 * flagDirection} 21" class="staff-flag" />`;
+  const secondFlag = figure === "sixteenth"
+    ? `<path d="M ${stemX} ${flagStartY + (stemUp ? 8 : -8)} c ${12 * flagDirection} 5, ${15 * flagDirection} 15, ${3 * flagDirection} 21" class="staff-flag" />`
+    : "";
+  return `${noteHead}${stem}${firstFlag}${secondFlag}`;
+}
+
+function renderBassClefStaff(tab, tempo = 80) {
+  if (!lessonStaff) return;
+  const events = parseSongTab(tab, tempo, createSongTiming({ countInBeats: 0 })).slice(0, 24);
+  if (!events.length) {
+    lessonStaff.innerHTML = `<p class="helper-text">${state.language === "en" ? "No notes to show on the staff." : "Sin notas para mostrar en pentagrama."}</p>`;
+    return;
+  }
+
+  const width = Math.max(520, 120 + events.length * 42);
+  const lineGap = 12;
+  const topLineY = 32;
+  const bottomLineY = topLineY + lineGap * 4;
+  const bottomLineStep = 0; // G2, bottom line in bass clef.
+  const noteY = (midi) => bottomLineY - (staffStepForMidi(midi) - bottomLineStep) * (lineGap / 2);
+  const noteItems = events.map((event, index) => {
+    const x = 86 + index * 42;
+    const y = noteY(event.midi);
+    const noteName = noteNameForMidi(event.midi);
+    const figure = staffFigureForBeats(staffFigureBeats(events, index, tempo));
+    const accidental = noteName.includes("#")
+      ? `<text x="${x - 20}" y="${y + 5}" class="staff-accidental">#</text>`
+      : "";
+    const ledgerYs = [];
+    for (let ledgerY = bottomLineY + lineGap; ledgerY <= y + 1; ledgerY += lineGap) ledgerYs.push(ledgerY);
+    for (let ledgerY = topLineY - lineGap; ledgerY >= y - 1; ledgerY -= lineGap) ledgerYs.push(ledgerY);
+    const ledgers = ledgerYs.map((ledgerY) => `<line x1="${x - 12}" y1="${ledgerY}" x2="${x + 12}" y2="${ledgerY}" class="staff-ledger" />`).join("");
+    return `
+      ${ledgers}
+      ${accidental}
+      ${renderStaffNoteFigure({ figure, x, y })}
+      <text x="${x}" y="${bottomLineY + 22}" class="staff-figure-label">${staffFigureLabel(figure)}</text>
+      <text x="${x}" y="${bottomLineY + 34}" class="staff-note-label">${escapeHtml(noteName)}</text>
+    `;
+  }).join("");
+
+  const lines = Array.from({ length: 5 }, (_, index) => {
+    const y = topLineY + index * lineGap;
+    return `<line x1="58" y1="${y}" x2="${width - 24}" y2="${y}" class="staff-line" />`;
+  }).join("");
+
+  lessonStaff.innerHTML = `
+    <svg viewBox="0 0 ${width} 116" role="img" aria-label="${escapeHtml(uiText("staffAria"))}">
+      ${lines}
+      <text x="18" y="${topLineY + 39}" class="bass-clef">𝄢</text>
+      ${noteItems}
+    </svg>
+  `;
+}
+
+function buildCompleteSongEvents(events, tempo = 80, repeats = FULL_SONG_REPEATS, timing = DEFAULT_SONG_TIMING, loopDuration = null) {
   const beatSeconds = 60 / tempo;
   const sourceDuration = songDuration(events);
-  const loopDuration = Math.max(sourceDuration, beatSeconds * (timing?.beatsPerBar || DEFAULT_SONG_TIMING.beatsPerBar));
+  const loopSeconds = loopDuration || Math.max(sourceDuration, beatSeconds * (timing?.beatsPerBar || DEFAULT_SONG_TIMING.beatsPerBar));
   const completeEvents = [];
 
   for (let beat = 0; beat < (timing?.countInBeats || COUNT_IN_BEATS); beat += 1) {
@@ -699,7 +591,7 @@ function buildCompleteSongEvents(events, tempo = 80, repeats = FULL_SONG_REPEATS
 
   const songStart = (timing?.countInBeats || COUNT_IN_BEATS) * beatSeconds;
   for (let repeat = 0; repeat < repeats; repeat += 1) {
-    const offset = songStart + repeat * loopDuration;
+    const offset = songStart + repeat * loopSeconds;
     events.forEach((event) => {
       completeEvents.push({ ...event, time: event.time + offset });
     });
@@ -709,10 +601,11 @@ function buildCompleteSongEvents(events, tempo = 80, repeats = FULL_SONG_REPEATS
 }
 
 function buildFullSongEvents(events, tempo = 80, timing = DEFAULT_SONG_TIMING) {
-  const completeEvents = buildCompleteSongEvents(events, tempo, FULL_SONG_REPEATS, timing);
+  const fullMidiTab = getFullMidiTab(lessons[state.currentLesson]);
+  const loopDuration = loopDurationForTab(fullMidiTab, tempo, timing, events);
+  const completeEvents = buildCompleteSongEvents(events, tempo, FULL_SONG_REPEATS, timing, loopDuration);
   const beatSeconds = 60 / tempo;
   const songStart = (timing?.countInBeats || COUNT_IN_BEATS) * beatSeconds;
-  const loopDuration = Math.max(songDuration(events), beatSeconds * (timing?.beatsPerBar || DEFAULT_SONG_TIMING.beatsPerBar));
   const songLength = loopDuration * FULL_SONG_REPEATS;
   const totalBeats = Math.ceil(songLength / beatSeconds);
   const firstBassMidi = events[0]?.midi || 40;
@@ -722,7 +615,10 @@ function buildFullSongEvents(events, tempo = 80, timing = DEFAULT_SONG_TIMING) {
     const time = songStart + beat * beatSeconds;
     const beatsPerBar = timing?.beatsPerBar || DEFAULT_SONG_TIMING.beatsPerBar;
     const beatInBar = beat % beatsPerBar;
-    completeEvents.push({ time, duration: 0.08, midi: beatInBar === 0 ? 36 : 42, drum: beatInBar === 0 ? "kick" : "hat" });
+    completeEvents.push({ time, duration: 0.07, midi: 42, drum: "hat" });
+    if (beatInBar === 0 || beatInBar === 2) {
+      completeEvents.push({ time, duration: 0.11, midi: 36, drum: "kick" });
+    }
     if (beatInBar === 1 || beatInBar === 3) {
       completeEvents.push({ time, duration: 0.08, midi: 38, drum: "snare" });
     }
@@ -734,6 +630,14 @@ function buildFullSongEvents(events, tempo = 80, timing = DEFAULT_SONG_TIMING) {
   }
 
   return completeEvents.sort((a, b) => a.time - b.time || a.midi - b.midi);
+}
+
+function buildExerciseBassEvents(lesson) {
+  const timing = createSongTiming({ countInBeats: COUNT_IN_BEATS });
+  const tempo = getPracticeTempo();
+  const activeTab = getActiveLessonTab(lesson);
+  const baseEvents = parseSongTab(activeTab, tempo, timing);
+  return buildCompleteSongEvents(baseEvents, tempo, 3, timing, loopDurationForTab(activeTab, tempo, timing, baseEvents));
 }
 
 function writeAscii(bytes, text) {
@@ -815,15 +719,17 @@ function buildMidiFile(events, tempo = 80) {
 
 function downloadSongMidi() {
   const lesson = lessons[state.currentLesson];
-  if (!hasGeneratedSongTab(lesson.song)) {
-    alphaTabStatus.textContent = "Para descargar MIDI de estas canciones, usá el archivo GP/MusicXML cargado en AlphaTab.";
+  const fullMidiTab = getFullMidiTab(lesson);
+  if (!fullMidiTab?.trim()) {
+    alphaTabStatus.textContent = "No hay tablatura disponible para generar MIDI.";
     return;
   }
+  const tempo = getPracticeTempo();
   const timing = getSongTiming(lesson.song);
-  const baseEvents = parseSongTab(lesson.song.tab, lesson.tempo || 80, timing);
-  const events = buildCompleteSongEvents(baseEvents, lesson.tempo || 80, FULL_SONG_REPEATS, timing);
+  const baseEvents = parseSongTab(fullMidiTab, tempo, timing);
+  const events = buildCompleteSongEvents(baseEvents, tempo, FULL_SONG_REPEATS, timing);
   if (!events.length) return;
-  const midiBytes = buildMidiFile(events, lesson.tempo || 80);
+  const midiBytes = buildMidiFile(events, tempo);
   const blob = new Blob([midiBytes], { type: "audio/midi" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
@@ -836,7 +742,8 @@ function downloadSongMidi() {
 
 function renderAlphaTabRepertoire() {
   if (!alphaTabRepertoireContainer) return;
-  alphaTabRepertoireContainer.innerHTML = alphaTabRepertoireData.map((block) => `
+  const repertoireData = localizeRepertoireData(alphaTabRepertoireData, state.language);
+  alphaTabRepertoireContainer.innerHTML = repertoireData.map((block) => `
     <details class="alphatab-repertoire-block">
       <summary>${escapeHtml(block.title)}</summary>
       ${block.items.map((item) => `
@@ -856,7 +763,20 @@ function buildLessonPodcastScript(lesson, lessonIndex) {
   const practiceSteps = lesson.development.steps.join(" ");
   const commonMistakes = lesson.development.mistakes.join(" ");
   const criteria = lesson.development.criteria.join(" ");
-  const songTitle = lesson.song?.songs?.length ? lesson.song.songs.join(", ") : lesson.song?.title || "el repertorio de la clase";
+  const songTitle = lesson.song?.songs?.length ? lesson.song.songs.join(", ") : lesson.song?.title || (state.language === "en" ? "the lesson repertoire" : "el repertorio de la clase");
+  if (state.language === "en") {
+    return [
+      `Hello, welcome to lesson ${lessonIndex + 1}: ${lesson.title}. In this episode we will prepare the lesson before playing, so you know what to listen for, what to practice and how to evaluate your progress.`,
+      `The main goal is: ${lesson.goal}. On bass, every lesson has a concrete musical function. We are not playing isolated notes just to repeat a tab; we are building time, sound and judgment. Today's theory is based on: ${content}.`,
+      `The most important idea is: ${lesson.development.summary} If you can explain this in your own words before playing, your practice will have more direction. The bass works as a reference for pulse and harmony, so even a simple exercise needs each note in the right place, with clear duration and intention.`,
+      `The lesson has four moments. First, listen and count. Before playing, mark the pulse with your body or voice. Second, play slowly and control the sound. Third, use tablature as a map, not as autopilot. Fourth, record a short take to check whether the result matches the goal.`,
+      `The concrete practice is: ${lesson.exercise} To organize it, follow these steps: ${practiceSteps} Work in short blocks. If something fails, do not repeat the whole piece from the beginning. Isolate the bar or change that is difficult, lower the tempo and integrate it again when it is stable.`,
+      `In this lesson you will also use the practice song ${songTitle}. Treat it as a musical lab, not as a song to show off. First play the bass alone. Then use the metronome. Then try the full MIDI or the AlphaTab track if you are working with a Guitar Pro file. The goal is to hold the line without losing the pulse when musical context appears.`,
+      `The most common mistakes to watch are: ${commonMistakes} When one of these problems appears, do not hide it by playing louder or faster. The correction is usually to slow down, listen to each note's duration and relax the hand.`,
+      `To approve the lesson, use this criterion: ${criteria} The expected assignment is: ${lesson.delivery} A good take does not need to be perfect, but it must show control. If time falls apart, notes blur or the form is unclear, repeat it slower.`,
+      `Lesson closing: before recording, do one test round counting out loud. Then record a complete take without stopping. When listening back, ask three things: is the tempo steady, is the sound clean, and is the musical intention clear. If the answer is yes, you are ready to move on.`
+    ].join("\n\n");
+  }
   return [
     `Hola, bienvenida o bienvenido a la clase ${lessonIndex + 1}: ${lesson.title}. En este episodio vamos a preparar la leccion antes de tocar, para que sepas que escuchar, que practicar y como evaluar tu avance.`,
     `El objetivo central es este: ${lesson.goal}. En el bajo, cada clase tiene una funcion musical concreta. No buscamos tocar notas sueltas por repetir una tablatura, sino construir tiempo, sonido y criterio. La teoria de hoy se apoya en estos contenidos: ${content}.`,
@@ -907,6 +827,11 @@ function selectPodcastVoice(voices) {
     const selectedVoice = voices.find((voice) => voice.voiceURI === selectedVoiceURI);
     if (selectedVoice) return selectedVoice;
   }
+  if (state.language === "en") {
+    return voices
+      .filter((voice) => String(voice.lang || "").toLowerCase().startsWith("en"))
+      .sort((a, b) => Number(Boolean(b.localService)) - Number(Boolean(a.localService)))[0] || null;
+  }
   return voices
     .filter((voice) => String(voice.lang || "").toLowerCase().startsWith("es"))
     .sort((a, b) => scorePodcastVoice(b) - scorePodcastVoice(a))[0] || null;
@@ -915,17 +840,17 @@ function selectPodcastVoice(voices) {
 async function renderPodcastVoiceOptions() {
   if (!podcastVoiceSelect || !window.speechSynthesis) return;
   const voices = await getSpeechVoices();
-  const spanishVoices = voices
-    .filter((voice) => String(voice.lang || "").toLowerCase().startsWith("es"))
-    .sort((a, b) => scorePodcastVoice(b) - scorePodcastVoice(a));
-  if (!spanishVoices.length) {
-    podcastVoiceSelect.innerHTML = `<option value="">Voz del navegador</option>`;
+  const matchingVoices = voices
+    .filter((voice) => String(voice.lang || "").toLowerCase().startsWith(state.language))
+    .sort((a, b) => state.language === "es" ? scorePodcastVoice(b) - scorePodcastVoice(a) : Number(Boolean(b.localService)) - Number(Boolean(a.localService)));
+  if (!matchingVoices.length) {
+    podcastVoiceSelect.innerHTML = `<option value="">${uiText("browserVoice")}</option>`;
     podcastVoiceSelect.disabled = true;
     return;
   }
-  const selectedVoice = selectPodcastVoice(spanishVoices);
+  const selectedVoice = selectPodcastVoice(matchingVoices);
   podcastVoiceSelect.disabled = false;
-  podcastVoiceSelect.innerHTML = spanishVoices.map((voice) => {
+  podcastVoiceSelect.innerHTML = matchingVoices.map((voice) => {
     const label = `${voice.name} (${voice.lang})${String(voice.lang).toLowerCase() === "es-es" ? " - España" : ""}`;
     return `<option value="${escapeHtml(voice.voiceURI)}">${escapeHtml(label)}</option>`;
   }).join("");
@@ -935,7 +860,7 @@ async function renderPodcastVoiceOptions() {
 function stopLessonPodcast() {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
-  if (playPodcastButton) playPodcastButton.textContent = "Voz navegador";
+  if (playPodcastButton) playPodcastButton.textContent = uiText("browserVoice");
 }
 
 async function playLessonPodcast() {
@@ -947,40 +872,49 @@ async function playLessonPodcast() {
     stopLessonPodcast();
     return;
   }
-  const lesson = lessons[state.currentLesson];
+  const lesson = lessonText(lessons[state.currentLesson]);
   const utterance = new SpeechSynthesisUtterance(buildLessonPodcastScript(lesson, state.currentLesson));
   const podcastVoice = selectPodcastVoice(await getSpeechVoices());
   if (podcastVoice) utterance.voice = podcastVoice;
-  utterance.lang = "es-AR";
+  utterance.lang = state.language === "en" ? "en-US" : "es-AR";
   utterance.rate = 0.9;
   utterance.pitch = 1.04;
   utterance.volume = 0.96;
   utterance.onend = () => {
-    if (playPodcastButton) playPodcastButton.textContent = "Voz navegador";
+    if (playPodcastButton) playPodcastButton.textContent = uiText("browserVoice");
   };
   utterance.onerror = () => {
-    if (playPodcastButton) playPodcastButton.textContent = "Voz navegador";
+    if (playPodcastButton) playPodcastButton.textContent = uiText("browserVoice");
   };
-  if (playPodcastButton) playPodcastButton.textContent = "Detener";
+  if (playPodcastButton) playPodcastButton.textContent = uiText("stop");
   window.speechSynthesis.speak(utterance);
 }
 
 function downloadPodcastScript() {
-  const lesson = lessons[state.currentLesson];
+  const lesson = lessonText(lessons[state.currentLesson]);
   const script = buildLessonPodcastScript(lesson, state.currentLesson);
-  const notebookPrompt = [
-    "Instrucciones para NotebookLM:",
-    "Generar un audio en Español (Latinoamérica), tono docente, cálido y natural.",
-    "Evitar español de España, evitar exceso de modismos y mantener una explicación clara para alumno principiante/intermedio de bajo eléctrico.",
-    "Si la herramienta permite formato, usar The Brief o un audio de alrededor de 5 minutos con una sola narradora.",
-    "",
-    "Fuente / guion de la clase:",
-    script
-  ].join("\n");
+  const notebookPrompt = state.language === "en"
+    ? [
+        "Instructions for NotebookLM:",
+        "Generate audio in English, with a clear teacher tone for beginner/intermediate electric bass students.",
+        "Keep the explanation practical, natural and around 5 minutes if the tool allows that format.",
+        "",
+        "Lesson script source:",
+        script
+      ].join("\n")
+    : [
+        "Instrucciones para NotebookLM:",
+        "Generar un audio en Español (Latinoamérica), tono docente, cálido y natural.",
+        "Evitar español de España, evitar exceso de modismos y mantener una explicación clara para alumno principiante/intermedio de bajo eléctrico.",
+        "Si la herramienta permite formato, usar The Brief o un audio de alrededor de 5 minutos con una sola narradora.",
+        "",
+        "Fuente / guion de la clase:",
+        script
+      ].join("\n");
   const blob = new Blob([notebookPrompt], { type: "text/plain;charset=utf-8" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = `${String(state.currentLesson + 1).padStart(2, "0")}-guion-notebooklm-${slugifyFileName(lesson.title)}.txt`;
+  link.download = `${String(state.currentLesson + 1).padStart(2, "0")}-${state.language === "en" ? "notebooklm-script" : "guion-notebooklm"}-${slugifyFileName(lesson.title)}.txt`;
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -989,6 +923,10 @@ function downloadPodcastScript() {
 
 function hasGeneratedSongTab(song) {
   return Boolean(song?.tab?.trim()) && !song?.songs?.length;
+}
+
+function getFullMidiTab(lesson = lessons[state.currentLesson]) {
+  return hasGeneratedSongTab(lesson?.song) ? lesson.song.tab : getActiveLessonTab(lesson);
 }
 
 function formatPracticeSongs(song) {
@@ -1002,13 +940,13 @@ function renderGpLibrary() {
   if (!gpLibraryList) return;
   const files = state.gpLibraryFiles;
   if (!files.length) {
-    gpLibraryList.innerHTML = `<p class="helper-text">No hay archivos GP en la biblioteca local.</p>`;
+    gpLibraryList.innerHTML = `<p class="helper-text">${state.language === "en" ? "No GP files in the local library." : "No hay archivos GP en la biblioteca local."}</p>`;
     return;
   }
   gpLibraryList.innerHTML = files.map((file) => `
     <button type="button" class="gp-library-item" data-gp-path="${escapeHtml(file.path)}" data-gp-source="${escapeHtml(file.source || "local")}">
       <span class="gp-library-name">${escapeHtml(file.name)}</span>
-      <span class="gp-library-meta">${escapeHtml(file.source === "supabase" ? "Supabase" : file.folder || "Biblioteca")} · ${escapeHtml(file.extension || "gp")}</span>
+      <span class="gp-library-meta">${escapeHtml(file.source === "supabase" ? "Supabase" : file.folder || (state.language === "en" ? "Library" : "Biblioteca"))} · ${escapeHtml(file.extension || "gp")}</span>
     </button>
   `).join("");
   gpLibraryList.querySelectorAll("[data-gp-path]").forEach((button) => {
@@ -1029,8 +967,10 @@ async function fetchGpLibrary() {
     state.gpLibraryFiles = Array.isArray(data.files) ? data.files : [];
     if (gpLibraryStatus) {
       gpLibraryStatus.textContent = state.gpLibraryFiles.length
-        ? `${state.gpLibraryFiles.length} archivo${state.gpLibraryFiles.length === 1 ? "" : "s"} en ${data.source === "supabase" ? "Supabase" : "biblioteca local"}`
-        : data.error || "Sin archivos GP locales";
+        ? (state.language === "en"
+            ? `${state.gpLibraryFiles.length} file${state.gpLibraryFiles.length === 1 ? "" : "s"} in ${data.source === "supabase" ? "Supabase" : "local library"}`
+            : `${state.gpLibraryFiles.length} archivo${state.gpLibraryFiles.length === 1 ? "" : "s"} en ${data.source === "supabase" ? "Supabase" : "biblioteca local"}`)
+        : data.error || (state.language === "en" ? "No local GP files" : "Sin archivos GP locales");
     }
     renderGpLibrary();
   } catch (error) {
@@ -1077,27 +1017,27 @@ function renderAlphaTabTracks() {
   if (!alphaTabTracksContainer) return;
   const tracks = state.alphaTabTracks;
   if (!tracks.length) {
-    alphaTabTracksContainer.innerHTML = `<p class="helper-text">Todavía no hay pistas cargadas. Abrí un archivo GP/MusicXML para verlas acá.</p>`;
-    if (alphaTabTrackHint) alphaTabTrackHint.textContent = "Cargá un archivo para ver sus pistas";
+    alphaTabTracksContainer.innerHTML = `<p class="helper-text">${state.language === "en" ? "No tracks loaded yet. Open a GP/MusicXML file to see them here." : "Todavía no hay pistas cargadas. Abrí un archivo GP/MusicXML para verlas acá."}</p>`;
+    if (alphaTabTrackHint) alphaTabTrackHint.textContent = uiText("loadFileForTracks");
     updateAlphaTabButtons();
     return;
   }
 
   if (alphaTabTrackHint) {
     alphaTabTrackHint.textContent = state.alphaTabVisibleTrackIndex == null
-      ? `${tracks.length} pista${tracks.length === 1 ? "" : "s"} visible${tracks.length === 1 ? "" : "s"}`
-      : `Mostrando pista ${state.alphaTabVisibleTrackIndex + 1} de ${tracks.length}`;
+      ? (state.language === "en" ? `${tracks.length} track${tracks.length === 1 ? "" : "s"} visible` : `${tracks.length} pista${tracks.length === 1 ? "" : "s"} visible${tracks.length === 1 ? "" : "s"}`)
+      : (state.language === "en" ? `Showing track ${state.alphaTabVisibleTrackIndex + 1} of ${tracks.length}` : `Mostrando pista ${state.alphaTabVisibleTrackIndex + 1} de ${tracks.length}`);
   }
 
   const allTracksActive = state.alphaTabVisibleTrackIndex == null;
   const allTracksButton = `
     <div class="alphatab-track alphatab-track-all ${allTracksActive ? "is-visible" : ""}">
       <div>
-        <span class="alphatab-track-index">Todas</span>
-        <span class="alphatab-track-name">Partitura completa</span>
-        <span class="alphatab-track-meta">${tracks.length} pista${tracks.length === 1 ? "" : "s"} renderizada${tracks.length === 1 ? "" : "s"}</span>
+        <span class="alphatab-track-index">${state.language === "en" ? "All" : "Todas"}</span>
+        <span class="alphatab-track-name">${state.language === "en" ? "Full score" : "Partitura completa"}</span>
+        <span class="alphatab-track-meta">${state.language === "en" ? `${tracks.length} rendered track${tracks.length === 1 ? "" : "s"}` : `${tracks.length} pista${tracks.length === 1 ? "" : "s"} renderizada${tracks.length === 1 ? "" : "s"}`}</span>
       </div>
-      <button type="button" class="mini-button secondary" data-track-view="all" ${allTracksActive ? "disabled" : ""}>Ver</button>
+      <button type="button" class="mini-button secondary" data-track-view="all" ${allTracksActive ? "disabled" : ""}>${state.language === "en" ? "View" : "Ver"}</button>
     </div>
   `;
 
@@ -1108,14 +1048,14 @@ function renderAlphaTabTracks() {
     return `
       <div class="alphatab-track ${isMuted ? "is-muted" : ""} ${isVisible ? "is-visible" : ""}">
         <div>
-          <span class="alphatab-track-index">Pista ${index + 1}</span>
+          <span class="alphatab-track-index">${state.language === "en" ? "Track" : "Pista"} ${index + 1}</span>
           <span class="alphatab-track-name">${escapeHtml(name)}</span>
-          <span class="alphatab-track-meta">${escapeHtml(track?.shortName || `Pista ${index + 1}`)} · ${isMuted ? "Muteada" : "Activa"}</span>
+          <span class="alphatab-track-meta">${escapeHtml(track?.shortName || `${state.language === "en" ? "Track" : "Pista"} ${index + 1}`)} · ${isMuted ? (state.language === "en" ? "Muted" : "Muteada") : (state.language === "en" ? "Active" : "Activa")}</span>
         </div>
         <div class="alphatab-track-actions">
-          <button type="button" class="mini-button secondary" data-track-view="${index}" ${isVisible ? "disabled" : ""}>Ver</button>
+          <button type="button" class="mini-button secondary" data-track-view="${index}" ${isVisible ? "disabled" : ""}>${state.language === "en" ? "View" : "Ver"}</button>
           <button type="button" class="mini-button secondary" data-track-mute="${index}" aria-pressed="${isMuted ? "true" : "false"}">
-            ${isMuted ? "Activar" : "Mutear"}
+            ${isMuted ? (state.language === "en" ? "Activate" : "Activar") : (state.language === "en" ? "Mute" : "Mutear")}
           </button>
         </div>
       </div>
@@ -1132,8 +1072,8 @@ function renderAlphaTabTracks() {
         state.alphaTabVisibleTrackIndex = nextVisibleTrackIndex;
         state.alphaTabApi.renderTracks(tracksToRender);
         alphaTabStatus.textContent = nextVisibleTrackIndex == null
-          ? `${state.alphaTabLoadedName || "Archivo"}: mostrando todas las pistas.`
-          : `${state.alphaTabLoadedName || "Archivo"}: mostrando pista ${nextVisibleTrackIndex + 1}.`;
+          ? `${state.alphaTabLoadedName || (state.language === "en" ? "File" : "Archivo")}: ${state.language === "en" ? "showing all tracks." : "mostrando todas las pistas."}`
+          : `${state.alphaTabLoadedName || (state.language === "en" ? "File" : "Archivo")}: ${state.language === "en" ? `showing track ${nextVisibleTrackIndex + 1}.` : `mostrando pista ${nextVisibleTrackIndex + 1}.`}`;
         renderAlphaTabTracks();
       } catch (error) {
         alphaTabStatus.textContent = error.message || "No se pudo cambiar la pista visible";
@@ -1150,7 +1090,7 @@ function renderAlphaTabTracks() {
       try {
         state.alphaTabApi.changeTrackMute([track], shouldMute);
         if (track.playbackInfo) track.playbackInfo.isMute = shouldMute;
-        alphaTabStatus.textContent = `${getTrackDisplayName(track) || `Pista ${trackIndex + 1}`}: ${shouldMute ? "muteada" : "activa"}`;
+        alphaTabStatus.textContent = `${getTrackDisplayName(track) || `${state.language === "en" ? "Track" : "Pista"} ${trackIndex + 1}`}: ${shouldMute ? (state.language === "en" ? "muted" : "muteada") : (state.language === "en" ? "active" : "activa")}`;
         renderAlphaTabTracks();
       } catch (error) {
         alphaTabStatus.textContent = error.message || "No se pudo cambiar el mute de la pista";
@@ -1345,12 +1285,10 @@ function stopSongMidi() {
   state.midiMaster = null;
   state.midiSamples = null;
   state.bassBuffers.clear();
-  state.soundFontBuffers.clear();
-  state.soundFontAvailable = false;
   state.isMidiPlaying = false;
   state.midiMode = null;
-  if (playBassMidiButton) playBassMidiButton.textContent = "MIDI bajo";
-  if (playSongMidiButton) playSongMidiButton.textContent = "MIDI cancion completa";
+  if (playBassMidiButton) playBassMidiButton.textContent = uiText("bassMidi");
+  if (playSongMidiButton) playSongMidiButton.textContent = uiText("fullSongMidi");
 }
 
 function stopMetronome() {
@@ -1363,7 +1301,7 @@ function stopMetronome() {
   }
   state.metronomeContext = null;
   state.isMetronomePlaying = false;
-  if (metronomeButton) metronomeButton.textContent = "Metronomo";
+  if (metronomeButton) metronomeButton.textContent = `Metronomo ${getPracticeTempo()} BPM`;
 }
 
 function trackMidiNode(node) {
@@ -1414,15 +1352,18 @@ function createBassStringBuffer(audioContext, midi, duration) {
   const ring = new Float32Array(delay);
   const buffer = audioContext.createBuffer(1, length, sampleRate);
   const data = buffer.getChannelData(0);
-  const damping = 0.493 + Math.max(0, 58 - midi) * 0.0009;
-  const brightness = Math.max(0.12, Math.min(0.34, 0.34 - (midi - 40) * 0.006));
+  const damping = 0.497 + Math.max(0, 55 - midi) * 0.00075;
+  const brightness = Math.max(0.09, Math.min(0.28, 0.29 - (midi - 40) * 0.005));
+  const pickupBlend = Math.max(0.18, Math.min(0.42, 0.36 - (midi - 40) * 0.003));
 
   for (let index = 0; index < delay; index += 1) {
     const pickShape = 1 - Math.abs((index / delay) * 2 - 1);
-    ring[index] = (noiseAt(index + midi * 101) * 0.8 + Math.sin(index * 0.77) * 0.2) * (0.45 + pickShape * 0.55);
+    const fingerPull = Math.sin(Math.PI * 2 * index / delay) * 0.22;
+    ring[index] = (noiseAt(index + midi * 101) * 0.62 + fingerPull) * (0.38 + pickShape * 0.62);
   }
 
   let previous = 0;
+  let lowPassed = 0;
   for (let index = 0; index < length; index += 1) {
     const ringIndex = index % delay;
     const nextIndex = (ringIndex + 1) % delay;
@@ -1431,13 +1372,18 @@ function createBassStringBuffer(audioContext, midi, duration) {
     ring[ringIndex] = stringValue;
 
     const time = index / sampleRate;
-    const attack = Math.min(1, time / 0.006);
-    const release = Math.min(1, Math.max(0, (duration - time) / 0.08));
-    const body = stringValue * 0.82 + previous * 0.18;
-    const finger = noiseAt(index + 17) * Math.exp(-time * 65) * 0.04;
-    const fret = Math.sin(Math.PI * 2 * 1250 * time) * Math.exp(-time * 42) * 0.025;
-    data[index] = Math.tanh((body + finger + fret) * 1.4) * attack * release * 0.95;
-    previous = body;
+    const attack = Math.min(1, time / 0.011);
+    const pluckClick = Math.exp(-time * 95) * (noiseAt(index + midi * 37) * 0.08 + Math.sin(Math.PI * 2 * 1400 * time) * 0.035);
+    const fretClack = Math.sin(Math.PI * 2 * (820 + midi * 4) * time) * Math.exp(-time * 34) * 0.032;
+    const bridgeHarmonic = Math.sin(Math.PI * 2 * frequency * 2 * time) * Math.exp(-time * 4.8) * 0.13;
+    const neckBody = Math.sin(Math.PI * 2 * frequency * 0.5 * time) * Math.exp(-time * 1.1) * 0.035;
+    const release = Math.min(1, Math.max(0, (duration - time) / 0.11));
+    const sustainShape = 0.42 + 0.58 * Math.exp(-time * 0.95);
+    lowPassed += (stringValue - lowPassed) * pickupBlend;
+    const pickup = lowPassed * 0.82 + previous * 0.18;
+    const raw = pickup + bridgeHarmonic + neckBody + pluckClick + fretClack;
+    data[index] = Math.tanh(raw * 1.75) * attack * release * sustainShape * 0.92;
+    previous = pickup;
   }
 
   return buffer;
@@ -1561,6 +1507,16 @@ function playChord(audioContext, event, startTime, output) {
   playSample(audioContext, samples.chord, noteStart, Math.max(0.25, event.duration * 0.92), playbackRate, 0.42, output);
 }
 
+function createSoftClipCurve(amount = 1) {
+  const samples = 1024;
+  const curve = new Float32Array(samples);
+  for (let index = 0; index < samples; index += 1) {
+    const input = (index / (samples - 1)) * 2 - 1;
+    curve[index] = Math.tanh(input * amount);
+  }
+  return curve;
+}
+
 function playBass(audioContext, event, startTime, output) {
   const noteStart = startTime + event.time;
   const noteDuration = Math.max(0.18, event.duration * 0.96);
@@ -1573,28 +1529,63 @@ function playBass(audioContext, event, startTime, output) {
   const bassBuffer = getBassBuffer(audioContext, event.midi, Math.min(2.4, noteDuration + 0.34));
   const source = trackMidiNode(audioContext.createBufferSource());
   const amp = audioContext.createGain();
+  const inputTrim = audioContext.createGain();
+  const preamp = audioContext.createWaveShaper();
+  const lowCut = audioContext.createBiquadFilter();
   const tone = audioContext.createBiquadFilter();
+  const lowShelf = audioContext.createBiquadFilter();
+  const lowMid = audioContext.createBiquadFilter();
   const presence = audioContext.createBiquadFilter();
+  const cabinet = audioContext.createBiquadFilter();
+  const bassCompressor = audioContext.createDynamicsCompressor();
   const sub = trackMidiNode(audioContext.createOscillator());
   const subGain = audioContext.createGain();
   const subEnd = noteStart + noteDuration;
 
   source.buffer = bassBuffer;
+  inputTrim.gain.setValueAtTime(0.86, noteStart);
+  preamp.curve = createSoftClipCurve(1.35);
+  preamp.oversample = "2x";
+  lowCut.type = "highpass";
+  lowCut.frequency.setValueAtTime(35, noteStart);
+  lowCut.Q.setValueAtTime(0.62, noteStart);
   tone.type = "lowpass";
-  tone.frequency.setValueAtTime(1450, noteStart);
-  tone.Q.setValueAtTime(0.7, noteStart);
+  tone.frequency.setValueAtTime(2200, noteStart);
+  tone.Q.setValueAtTime(0.58, noteStart);
+  lowShelf.type = "lowshelf";
+  lowShelf.frequency.setValueAtTime(105, noteStart);
+  lowShelf.gain.setValueAtTime(4.2, noteStart);
+  lowMid.type = "peaking";
+  lowMid.frequency.setValueAtTime(240, noteStart);
+  lowMid.Q.setValueAtTime(0.72, noteStart);
+  lowMid.gain.setValueAtTime(2.1, noteStart);
   presence.type = "peaking";
-  presence.frequency.setValueAtTime(760, noteStart);
-  presence.Q.setValueAtTime(0.8, noteStart);
-  presence.gain.setValueAtTime(2.2, noteStart);
+  presence.frequency.setValueAtTime(860, noteStart);
+  presence.Q.setValueAtTime(0.9, noteStart);
+  presence.gain.setValueAtTime(3.4, noteStart);
+  cabinet.type = "lowpass";
+  cabinet.frequency.setValueAtTime(3600, noteStart);
+  cabinet.Q.setValueAtTime(0.38, noteStart);
+  bassCompressor.threshold.setValueAtTime(-23, noteStart);
+  bassCompressor.knee.setValueAtTime(18, noteStart);
+  bassCompressor.ratio.setValueAtTime(5.5, noteStart);
+  bassCompressor.attack.setValueAtTime(0.006, noteStart);
+  bassCompressor.release.setValueAtTime(0.16, noteStart);
   amp.gain.setValueAtTime(0.0001, noteStart);
-  amp.gain.exponentialRampToValueAtTime(0.82, noteStart + 0.008);
-  amp.gain.setValueAtTime(0.76, Math.max(noteStart + 0.02, subEnd - 0.08));
+  amp.gain.exponentialRampToValueAtTime(0.95, noteStart + 0.012);
+  amp.gain.setValueAtTime(0.74, Math.max(noteStart + 0.04, subEnd - 0.1));
   amp.gain.exponentialRampToValueAtTime(0.0001, subEnd);
 
-  source.connect(tone);
-  tone.connect(presence);
-  presence.connect(amp);
+  source.connect(inputTrim);
+  inputTrim.connect(preamp);
+  preamp.connect(lowCut);
+  lowCut.connect(tone);
+  tone.connect(lowShelf);
+  lowShelf.connect(lowMid);
+  lowMid.connect(presence);
+  presence.connect(cabinet);
+  cabinet.connect(bassCompressor);
+  bassCompressor.connect(amp);
   amp.connect(output);
   source.start(noteStart);
   source.stop(subEnd + 0.04);
@@ -1613,6 +1604,13 @@ function playMidiEvent(audioContext, event, startTime, output) {
   else if (event.drum) playDrum(audioContext, event, startTime, output);
   else if (event.chord) playChord(audioContext, event, startTime, output);
   else playBass(audioContext, event, startTime, output);
+}
+
+function withTimeout(promise, timeoutMs) {
+  return Promise.race([
+    promise,
+    new Promise((resolve) => window.setTimeout(resolve, timeoutMs))
+  ]);
 }
 
 function playMetronomeTick(audioContext, startTime, accented) {
@@ -1640,7 +1638,7 @@ async function playMetronome() {
     return;
   }
   const lesson = lessons[state.currentLesson];
-  const tempo = lesson.tempo || 80;
+  const tempo = getPracticeTempo();
   const beatSeconds = 60 / tempo;
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) {
@@ -1677,16 +1675,16 @@ async function playSongMidi(mode) {
     return;
   }
   const lesson = lessons[state.currentLesson];
-  if (!hasGeneratedSongTab(lesson.song)) {
-    alphaTabStatus.textContent = "Para estas canciones, cargá un archivo GP/MusicXML en AlphaTab.";
+  const tempo = getPracticeTempo();
+  const timing = getSongTiming(lesson.song);
+  const baseEvents = mode === "full" ? parseSongTab(getFullMidiTab(lesson), tempo, timing) : [];
+  const events = mode === "full"
+    ? buildFullSongEvents(baseEvents, tempo, timing)
+    : buildExerciseBassEvents(lesson);
+  if (!events.length) {
+    alphaTabStatus.textContent = "No hay notas disponibles para reproducir.";
     return;
   }
-  const timing = getSongTiming(lesson.song);
-  const baseEvents = parseSongTab(lesson.song.tab, lesson.tempo || 80, timing);
-  const events = mode === "full"
-    ? buildFullSongEvents(baseEvents, lesson.tempo || 80, timing)
-    : buildCompleteSongEvents(baseEvents, lesson.tempo || 80, FULL_SONG_REPEATS, timing);
-  if (!events.length) return;
 
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) {
@@ -1698,12 +1696,16 @@ async function playSongMidi(mode) {
   if (state.audioContext.state === "suspended") await state.audioContext.resume();
   state.isMidiPlaying = true;
   state.midiMode = mode;
-  if (mode === "full") playSongMidiButton.textContent = "Cargando samples...";
-  else playBassMidiButton.textContent = "Cargando samples...";
-  await prepareSoundFonts(state.audioContext, events, mode);
+  if (mode === "full") playSongMidiButton.textContent = state.language === "en" ? "Loading sound..." : "Cargando sonido...";
+  else playBassMidiButton.textContent = state.language === "en" ? "Loading sound..." : "Cargando sonido...";
+
+  const soundFontPromise = prepareSoundFonts(state.audioContext, events, mode).catch(() => {
+    state.soundFontAvailable = false;
+  });
+  await withTimeout(soundFontPromise, mode === "bass" ? 1400 : 900);
   if (!state.isMidiPlaying || state.midiMode !== mode) return;
-  if (mode === "full") playSongMidiButton.textContent = "Detener cancion";
-  else playBassMidiButton.textContent = "Detener bajo";
+  if (mode === "full") playSongMidiButton.textContent = state.language === "en" ? "Stop song" : "Detener cancion";
+  else playBassMidiButton.textContent = state.language === "en" ? "Stop exercise" : "Detener ejercicio";
 
   const startTime = state.audioContext.currentTime + 0.06;
   const output = ensureMidiMaster(state.audioContext);
@@ -1714,9 +1716,12 @@ async function playSongMidi(mode) {
 
 const authBadge = $("#auth-badge");
 const authMessage = $("#auth-message");
+const languageSelect = $("#language-select");
 const demoSessionBox = $("#demo-session-box");
 const demoUserSelect = $("#demo-user-select");
 const demoEnterButton = $("#demo-enter-button");
+const demoStudentName = $("#demo-student-name");
+const demoCreateStudentButton = $("#demo-create-student-button");
 const authName = $("#auth-name");
 const authEmail = $("#auth-email");
 const authPassword = $("#auth-password");
@@ -1727,9 +1732,23 @@ const currentUserName = $("#current-user-name");
 const currentUserRole = $("#current-user-role");
 const currentStudentCount = $("#current-student-count");
 const lessonButtons = $("#lesson-buttons");
+const theoryButtons = $("#theory-buttons");
+const theoryProgramLabel = $("#theory-program-label");
+const theoryProgramCount = $("#theory-program-count");
 const lessonTitle = $("#lesson-title");
 const lessonGoal = $("#lesson-goal");
 const lessonContent = $("#lesson-content");
+const theoryHeading = $("#theory-heading");
+const theoryTitle = $("#theory-title");
+const theoryGoal = $("#theory-goal");
+const theoryConceptsLabel = $("#theory-concepts-label");
+const theoryConcepts = $("#theory-concepts");
+const theoryApplyLabel = $("#theory-apply-label");
+const theoryApply = $("#theory-apply");
+const theoryEarLabel = $("#theory-ear-label");
+const theoryEar = $("#theory-ear");
+const theoryAssignmentLabel = $("#theory-assignment-label");
+const theoryAssignment = $("#theory-assignment");
 const lessonDevelopmentSummary = $("#lesson-development-summary");
 const lessonDevelopmentSteps = $("#lesson-development-steps");
 const lessonDevelopmentMistakes = $("#lesson-development-mistakes");
@@ -1743,16 +1762,21 @@ const podcastVoiceSelect = $("#podcast-voice-select");
 const lessonExercise = $("#lesson-exercise");
 const lessonDelivery = $("#lesson-delivery");
 const lessonTab = $("#lesson-tab");
+const lessonStaff = $("#lesson-staff");
+const exerciseVariantLabel = $("#exercise-variant-label");
 const lessonSongTitle = $("#lesson-song-title");
 const lessonSongStyle = $("#lesson-song-style");
 const lessonSongTab = $("#lesson-song-tab");
 const playBassMidiButton = $("#play-bass-midi");
 const playSongMidiButton = $("#play-song-midi");
 const metronomeButton = $("#metronome-button");
+const practiceTempoInput = $("#practice-tempo");
 const downloadSongMidiButton = $("#download-song-midi");
 const lessonRhythm = $("#lesson-rhythm");
 const lessonFingering = $("#lesson-fingering");
 const copyTabButton = $("#copy-tab-button");
+const variantExerciseButton = $("#variant-exercise-button");
+const resetVariantButton = $("#reset-variant-button");
 const lessonStatus = $("#lesson-status");
 const progressBar = $("#progress-bar");
 const progressLabel = $("#progress-label");
@@ -1937,8 +1961,12 @@ function saveStoredSession(session) {
   else window.localStorage.removeItem(SESSION_KEY);
 }
 
+function usesLocalSessionPicker() {
+  return Boolean(state.config?.demoMode || !state.config?.authEnabled);
+}
+
 function authHeaders(extra = {}) {
-  if (state.config?.demoMode) {
+  if (usesLocalSessionPicker()) {
     const demoUserId = getStoredDemoUserId();
     return demoUserId ? { "x-demo-user-id": demoUserId, ...extra } : { ...extra };
   }
@@ -2030,83 +2058,136 @@ async function ensureProfile(name = "") {
 }
 
 function renderAuthUi() {
-  const signedIn = state.config?.demoMode
+  const localSessionPicker = usesLocalSessionPicker();
+  const signedIn = localSessionPicker
     ? Boolean(state.activeUser)
     : Boolean(state.session?.access_token && state.activeUser);
-  authBadge.textContent = signedIn ? `${state.activeUser.name} · ${state.activeUser.role === "teacher" ? "Profesor" : "Alumno"}` : "Sin autenticar";
+  authBadge.textContent = signedIn ? `${state.activeUser.name} · ${state.activeUser.role === "teacher" ? uiText("teacher") : uiText("student")}` : uiText("unauthenticated");
   signOutButton.hidden = !signedIn;
-  signInButton.disabled = !state.config?.authEnabled || state.config?.demoMode;
-  signUpButton.disabled = !state.config?.authEnabled || state.config?.demoMode;
-  authName.disabled = Boolean(state.config?.demoMode);
-  authEmail.disabled = Boolean(state.config?.demoMode);
-  authPassword.disabled = Boolean(state.config?.demoMode);
-  demoSessionBox.hidden = !state.config?.demoMode;
-  document.querySelector(".auth-form:not(#demo-session-box)")?.toggleAttribute("hidden", Boolean(state.config?.demoMode));
+  signInButton.disabled = !state.config?.authEnabled || localSessionPicker;
+  signUpButton.disabled = !state.config?.authEnabled || localSessionPicker;
+  authName.disabled = localSessionPicker;
+  authEmail.disabled = localSessionPicker;
+  authPassword.disabled = localSessionPicker;
+  demoSessionBox.hidden = !localSessionPicker;
+  document.querySelector(".auth-form:not(#demo-session-box)")?.toggleAttribute("hidden", localSessionPicker);
   const canRecord = state.activeUser?.role === "student";
   recordToggle.disabled = !canRecord;
   audioFileInput.disabled = !canRecord;
   clearRecordingButton.disabled = !canRecord || !state.audioBlob;
   if (!canRecord && state.activeUser?.role === "teacher") {
-    recordingState.textContent = "Solo alumnos";
+    recordingState.textContent = uiText("onlyStudents");
   } else if (!canRecord && !state.activeUser) {
-    recordingState.textContent = "Inicia sesion";
-  } else if (!state.audioBlob && recordingState.textContent !== "Grabando") {
-    recordingState.textContent = "Listo";
+    recordingState.textContent = uiText("signInPrompt");
+  } else if (!state.audioBlob && recordingState.textContent !== uiText("stopRecording")) {
+    recordingState.textContent = uiText("ready");
   }
 }
 
 function renderSessionMeta() {
   if (!state.activeUser) {
-    currentUserName.textContent = state.config?.demoMode ? "Modo demo" : state.config?.authEnabled ? "Inicia sesion" : "Modo local";
+    currentUserName.textContent = state.config?.demoMode ? uiText("demoMode") : state.config?.authEnabled ? uiText("signInPrompt") : uiText("localMode");
     currentUserRole.textContent = state.config?.demoMode
-      ? "Elegi un alumno o profesor demo para probar la app"
+      ? uiText("demoPickUser")
       : state.config?.authEnabled
-      ? "Usa Supabase Auth para entrar como alumno o profesor"
-      : "Configura Supabase para habilitar autenticacion real";
-    currentStudentCount.textContent = `${state.studentCount || 0} alumnos`;
+      ? uiText("supabasePrompt")
+      : uiText("supabaseSetup");
+    currentStudentCount.textContent = uiText("studentCount", { count: state.studentCount || 0 });
     return;
   }
   currentUserName.textContent = state.activeUser.name;
   currentUserRole.textContent = state.activeUser.role === "teacher"
-    ? "Vista general de profesor con todas las entregas"
-    : `Alumno activo · ${state.approved.length} clases aprobadas`;
-  currentStudentCount.textContent = `${state.studentCount} alumnos`;
+    ? uiText("teacherOverview")
+    : uiText("activeStudentProgress", { count: state.approved.length });
+  currentStudentCount.textContent = uiText("studentCount", { count: state.studentCount });
 }
 
 function renderDemoUsers() {
   if (!state.config?.demoMode) return;
   const stored = getStoredDemoUserId();
   demoUserSelect.innerHTML = `
-    <option value="">Seleccionar usuario demo</option>
-    ${state.users.map((user) => `<option value="${escapeHtml(user.id)}" ${user.id === stored ? "selected" : ""}>${escapeHtml(user.name)} · ${user.role === "teacher" ? "Profesor" : "Alumno"}</option>`).join("")}
+    <option value="">${uiText("demoUserSelect")}</option>
+    ${state.users.map((user) => `<option value="${escapeHtml(user.id)}" ${user.id === stored ? "selected" : ""}>${escapeHtml(user.name)} · ${user.role === "teacher" ? uiText("teacher") : uiText("student")}</option>`).join("")}
   `;
 }
 
 function renderLessonButtons() {
   const isStudent = state.activeUser?.role === "student";
+  if (theoryProgramLabel) {
+    theoryProgramLabel.textContent = state.language === "en" ? "Parallel music theory" : "Teoría musical";
+  }
+  if (theoryProgramCount) {
+    theoryProgramCount.textContent = state.language === "en" ? "22 parallel lessons" : "22 clases paralelas";
+  }
   lessonButtons.innerHTML = lessons.map((lesson, index) => {
+    const localized = lessonText(lesson, index);
     const active = index === state.currentLesson ? " is-active" : "";
     const approved = state.approved.includes(index) ? " is-approved" : "";
-    const label = isStudent ? (state.approved.includes(index) ? "Aprobada" : "En practica") : "Disponible";
+    const label = isStudent ? (state.approved.includes(index) ? uiText("approved") : uiText("practicing")) : uiText("available");
     return `
       <button class="lesson-button${active}${approved}" type="button" data-lesson="${index}">
-        <strong>${index + 1}. ${escapeHtml(lesson.title.replace(/^Clase \d+: /, ""))}</strong>
+        <strong>${index + 1}. ${escapeHtml(localized.title.replace(/^(Clase|Lesson) \d+:\s*/, ""))}</strong>
         <span>${label}</span>
       </button>
     `;
   }).join("");
 }
 
+function renderTheoryButtons() {
+  if (!theoryButtons) return;
+  theoryButtons.innerHTML = theoryLessons.map((lesson, index) => {
+    const theory = getTheoryLesson(index, state.language);
+    const active = index === state.currentLesson ? " is-active" : "";
+    return `
+      <button class="lesson-button${active}" type="button" data-lesson="${index}" data-kind="theory">
+        <strong>${index + 1}. ${escapeHtml(theory.title.replace(/^(Teor[ií]a|Theory)\s+\d+:\s*/, ""))}</strong>
+        <span>${state.language === "en" ? "Theory track" : "Teoría musical"}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderTheoryLesson() {
+  const theory = getTheoryLesson(state.currentLesson, state.language);
+  if (!theory) return;
+  const labels = state.language === "en"
+    ? {
+        heading: "Parallel Music Theory",
+        concepts: "Concepts",
+        apply: "Bass application",
+        ear: "Ear and rhythm",
+        assignment: "Mini assignment"
+      }
+    : {
+        heading: "Teoría musical paralela",
+        concepts: "Conceptos",
+        apply: "Aplicación al bajo",
+        ear: "Oído y ritmo",
+        assignment: "Mini tarea"
+      };
+  if (theoryHeading) theoryHeading.textContent = labels.heading;
+  if (theoryTitle) theoryTitle.textContent = theory.title;
+  if (theoryGoal) theoryGoal.textContent = theory.goal;
+  if (theoryConceptsLabel) theoryConceptsLabel.textContent = labels.concepts;
+  if (theoryConcepts) theoryConcepts.innerHTML = theory.concepts.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  if (theoryApplyLabel) theoryApplyLabel.textContent = labels.apply;
+  if (theoryApply) theoryApply.textContent = theory.apply;
+  if (theoryEarLabel) theoryEarLabel.textContent = labels.ear;
+  if (theoryEar) theoryEar.textContent = theory.earTraining;
+  if (theoryAssignmentLabel) theoryAssignmentLabel.textContent = labels.assignment;
+  if (theoryAssignment) theoryAssignment.textContent = theory.assignment;
+}
+
 function renderProgress() {
-  progressLabel.textContent = `${state.approved.length}/${lessons.length} aprobadas`;
+  progressLabel.textContent = uiText("approvedProgress", { approved: state.approved.length, total: lessons.length });
   progressBar.style.width = `${(state.approved.length / lessons.length) * 100}%`;
 }
 
 function resetFeedbackPanel() {
-  aiReadiness.textContent = "Sin entrega";
+  aiReadiness.textContent = uiText("noSubmission");
   scoreGrid.innerHTML = "";
-  feedbackBox.textContent = "Graba una entrega para recibir una devolucion.";
-  analysisDetail.textContent = "Aca vas a ver el detalle tecnico de la toma: tempo, errores de entrada y comparacion nota por nota.";
+  feedbackBox.textContent = uiText("feedbackEmpty");
+  analysisDetail.textContent = uiText("analysisEmpty");
   clearAudioMarkers();
   sendTeacher.disabled = true;
 }
@@ -2116,25 +2197,44 @@ function renderLesson() {
   stopSongMidi();
   stopLessonPodcast();
   const lesson = lessons[state.currentLesson];
-  const podcastScript = buildLessonPodcastScript(lesson, state.currentLesson);
-  const song = lesson.song || { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: [], tab: "" };
-  lessonTitle.textContent = lesson.title;
-  lessonGoal.textContent = lesson.goal;
-  lessonExercise.textContent = lesson.exercise;
-  lessonDelivery.textContent = lesson.delivery;
-  lessonTab.textContent = lesson.tab;
-  lessonSongTitle.textContent = song.songs?.length ? song.title : `Cancion de practica: ${song.title}`;
+  const localizedLesson = lessonText(lesson);
+  state.practiceTempo = lesson.tempo || 80;
+  const podcastScript = buildLessonPodcastScript(localizedLesson, state.currentLesson);
+  const song = localizeSong(lesson.song, state.language) || { title: state.language === "en" ? "Practice songs" : "Canciones de practica", style: state.language === "en" ? "Extra repertoire: choose one and load your GP/MusicXML file in AlphaTab. Correction is based on the technical assignment." : "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: [], tab: "" };
+  const activeLessonTab = getActiveLessonTab(lesson);
+  const activeVariantLabel = getActiveVariantLabel();
+  lessonTitle.textContent = localizedLesson.title;
+  lessonGoal.textContent = localizedLesson.goal;
+  lessonExercise.textContent = localizedLesson.exercise;
+  lessonDelivery.textContent = localizedLesson.delivery;
+  lessonTab.textContent = activeLessonTab;
+  if (exerciseVariantLabel) {
+    exerciseVariantLabel.hidden = !activeVariantLabel;
+    exerciseVariantLabel.textContent = activeVariantLabel
+      ? uiText("variantPracticeNote", { label: activeVariantLabel })
+      : "";
+  }
+  if (resetVariantButton) resetVariantButton.hidden = !activeVariantLabel;
+  if (practiceTempoInput) practiceTempoInput.value = String(getPracticeTempo());
+  renderBassClefStaff(activeLessonTab, getPracticeTempo());
+  lessonSongTitle.textContent = song.songs?.length ? song.title : uiText("practiceSong", { title: song.title });
   lessonSongStyle.textContent = song.style;
   lessonSongTab.textContent = formatPracticeSongs(song);
   const generatedSongTabAvailable = hasGeneratedSongTab(song);
-  if (playBassMidiButton) playBassMidiButton.disabled = !generatedSongTabAvailable;
-  if (playSongMidiButton) playSongMidiButton.disabled = !generatedSongTabAvailable;
-  if (downloadSongMidiButton) downloadSongMidiButton.disabled = !generatedSongTabAvailable;
-  lessonDevelopmentSummary.textContent = lesson.development.summary;
-  lessonDevelopmentSteps.innerHTML = lesson.development.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
-  lessonDevelopmentMistakes.innerHTML = lesson.development.mistakes.map((mistake) => `<li>${escapeHtml(mistake)}</li>`).join("");
-  lessonDevelopmentCriteria.innerHTML = lesson.development.criteria.map((criterion) => `<li>${escapeHtml(criterion)}</li>`).join("");
-  lessonPodcastSummary.textContent = `Audio-guia de 5 minutos para preparar ${lesson.title.toLowerCase()}.`;
+  const fullMidiAvailable = Boolean(getFullMidiTab(lesson)?.trim());
+  if (playBassMidiButton) playBassMidiButton.disabled = !activeLessonTab?.trim();
+  if (playSongMidiButton) {
+    playSongMidiButton.disabled = !fullMidiAvailable;
+    playSongMidiButton.title = generatedSongTabAvailable
+      ? (state.language === "en" ? "Play the full song tablature" : "Reproducir la tablatura de cancion completa")
+      : (state.language === "en" ? "Generate a full band using the active exercise" : "Genera una banda completa usando el ejercicio activo");
+  }
+  if (downloadSongMidiButton) downloadSongMidiButton.disabled = !fullMidiAvailable;
+  lessonDevelopmentSummary.textContent = localizedLesson.development.summary;
+  lessonDevelopmentSteps.innerHTML = localizedLesson.development.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
+  lessonDevelopmentMistakes.innerHTML = localizedLesson.development.mistakes.map((mistake) => `<li>${escapeHtml(mistake)}</li>`).join("");
+  lessonDevelopmentCriteria.innerHTML = localizedLesson.development.criteria.map((criterion) => `<li>${escapeHtml(criterion)}</li>`).join("");
+  lessonPodcastSummary.textContent = uiText("podcastSummary", { title: localizedLesson.title.toLowerCase() });
   lessonPodcastScript.textContent = podcastScript;
   if (lessonPodcastAudio) {
     const audioFile = getPodcastAudioFileName(state.currentLesson);
@@ -2145,19 +2245,26 @@ function renderLesson() {
       lessonPodcastAudio.removeAttribute("src");
     };
   }
-  lessonRhythm.textContent = lesson.rhythmGuide;
-  lessonFingering.textContent = lesson.fingering;
-  if (metronomeButton) metronomeButton.textContent = `Metronomo ${lesson.tempo} BPM`;
-  copyTabButton.textContent = "Copiar tab";
-  lessonStatus.textContent = state.activeUser?.role === "student" && state.approved.includes(state.currentLesson) ? "Aprobada" : "En practica";
-  lessonContent.innerHTML = lesson.content.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  lessonRhythm.textContent = localizedLesson.rhythmGuide;
+  lessonFingering.textContent = localizedLesson.fingering;
+  if (metronomeButton) metronomeButton.textContent = `${uiText("metronome")} ${getPracticeTempo()} BPM`;
+  copyTabButton.textContent = uiText("copyTab");
+  lessonStatus.textContent = state.activeUser?.role === "student" && state.approved.includes(state.currentLesson) ? uiText("approved") : uiText("practicing");
+  lessonContent.innerHTML = localizedLesson.content.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  renderTheoryLesson();
   renderLessonButtons();
+  renderTheoryButtons();
   renderProgress();
 }
 
 function severityClassForPair(pair) {
   if (!pair) return "";
+  if (pair.status === "extra") return "is-warning";
+  if (pair.status === "missing" || pair.status === "wrong") return "is-critical";
+  if (pair.status === "octave" || pair.status === "unclear") return "is-warning";
+  if (pair.status === "correct" || pair.status === "ghost" || pair.status === "detected") return "is-good";
   if (pair.expectedNote && !pair.detectedNote) return "is-critical";
+  if (pair.detectedNote && pair.reliable === false) return "is-critical";
   if (pair.expectedNote && pair.detectedNote && pair.noteCorrect === false) return "is-critical";
   const cents = Math.abs(pair.centsError ?? 0);
   const onset = Math.abs(pair.onsetErrorMs ?? 0);
@@ -2169,6 +2276,14 @@ function severityClassForPair(pair) {
 }
 
 function pairStatusLabel(pair) {
+  if (pair?.status === "extra") return "Extra";
+  if (pair?.status === "missing") return "Omitida";
+  if (pair?.status === "wrong") return "Corregir";
+  if (pair?.status === "octave") return "Octava";
+  if (pair?.status === "unclear") return "Dudosa";
+  if (pair?.status === "ghost") return "Ghost";
+  if (pair?.status === "correct" || pair?.status === "detected") return "OK";
+  if (pair?.detectedNote && pair.reliable === false) return "Dudosa";
   const severity = severityClassForPair(pair);
   if (severity === "is-critical") return "Corregir";
   if (severity === "is-warning") return "Ajustar";
@@ -2182,10 +2297,36 @@ function clearAudioMarkers() {
 }
 
 function buildMarkerEvents(analysis) {
-  if (!analysis?.notes?.length) return [];
+  if (!analysis) return [];
+  const robust = analysis.robustComparison;
+  
+  if (robust && robust.pairs) {
+    // Si tenemos datos de DTW, los usamos para las marcas
+    return robust.pairs
+      .filter(p => p.student) // Solo marcamos donde hubo un ataque detectado
+      .map((p, idx) => ({
+        index: idx,
+        time: p.student.onset / 1000,
+        note: p.student.noteName || "-",
+        expected: p.expectedNote,
+        status: p.correct ? "OK" : "Corregir",
+        severity: p.correct ? "is-low" : "is-critical"
+      }));
+  }
+
+  // Fallback legacy
+  if (!analysis.notes?.length) return [];
   const pairs = analysis.comparison?.pairs || [];
+  const pairByActualIndex = new Map(
+    pairs
+      .filter((pair) => Number.isInteger(pair.actualIndex))
+      .map((pair) => [pair.actualIndex, pair])
+  );
+  const extraIndexes = new Set(analysis.comparison?.unmatchedActualIndexes || []);
   return analysis.notes.map((note, index) => {
-    const pair = pairs[index] || null;
+    const pair = pairByActualIndex.get(index) || (extraIndexes.has(index)
+      ? { status: "extra", detectedNote: note.note, expectedNote: null, reliable: true }
+      : null);
     return {
       index,
       time: Number(note.start || 0),
@@ -2242,15 +2383,38 @@ function renderAudioMarkers(analysis) {
 }
 
 function renderAnalysisDetail(analysis) {
-  if (!analysis || (!analysis.metrics && !analysis.comparison)) {
+  if (!analysis) {
     analysisDetail.textContent = "No hay detalle tecnico disponible para esta entrega.";
     return;
   }
+  if (analysis.error === "no_signal") {
+    analysisDetail.innerHTML = `
+      <div class="analysis-issues">
+        <strong>No se pudo analizar la toma</strong>
+        <p>${escapeHtml(analysis.issues?.[0] || "No se detectaron notas claras en la grabacion.")}</p>
+      </div>
+    `;
+    clearAudioMarkers();
+    return;
+  }
+  const robust = analysis.robustComparison;
   const metrics = analysis.metrics || {};
+  const coverageValue = Number.isFinite(metrics.coverage)
+    ? metrics.coverage
+    : Number.isFinite(metrics.completion)
+      ? metrics.completion / 100
+      : null;
+  const coverageWarning = Number.isFinite(coverageValue) && coverageValue < 0.8
+    ? `<div class="analysis-coverage-warning">El analisis cubrio ${Math.round(coverageValue * 100)}% del ejercicio. Para una evaluacion completa, toca el ejercicio entero sin pausas prolongadas.</div>`
+    : "";
   const issues = analysis.issues?.length
     ? `<ul>${analysis.issues.slice(0, 4).map((issue) => `<li>${escapeHtml(issue)}</li>`).join("")}</ul>`
     : "<p>Sin alertas destacadas.</p>";
-  const comparisons = analysis.comparison?.pairs?.length
+  
+  const pairs = Array.isArray(robust?.pairs) ? robust.pairs : (analysis.comparison?.pairs || []);
+  const extraNotes = Array.isArray(robust?.extras) ? robust.extras : (analysis.comparison?.extraEvents || []);
+
+  const comparisons = (pairs.length || extraNotes.length)
     ? `
       <div class="analysis-table-wrap">
         <table class="analysis-table">
@@ -2261,27 +2425,48 @@ function renderAnalysisDetail(analysis) {
               <th>Detectada</th>
               <th>Afinacion</th>
               <th>Entrada</th>
-              <th>Duracion</th>
               <th>Estado</th>
             </tr>
           </thead>
           <tbody>
-            ${analysis.comparison.pairs.slice(0, 12).map((pair) => `
-              <tr class="${escapeHtml(severityClassForPair(pair))}">
-                <td>${pair.index + 1}</td>
-                <td>${escapeHtml(pair.expectedNote || "-")}</td>
-                <td>${escapeHtml(pair.detectedNote || "-")}</td>
-                <td>${Number.isFinite(pair.centsError) ? `${pair.centsError > 0 ? "+" : ""}${escapeHtml(pair.centsError)} cents` : "-"}</td>
-                <td>${Number.isFinite(pair.onsetErrorMs) ? `${pair.onsetErrorMs > 0 ? "+" : ""}${pair.onsetErrorMs} ms` : "-"}</td>
-                <td>${Number.isFinite(pair.durationErrorMs) ? `${pair.durationErrorMs > 0 ? "+" : ""}${pair.durationErrorMs} ms` : "-"}</td>
-                <td><span class="analysis-status ${escapeHtml(severityClassForPair(pair))}">${escapeHtml(pairStatusLabel(pair))}</span></td>
+            ${pairs.slice(0, 32).map((pair) => {
+              const status = robust 
+                ? (pair.correct ? "OK" : (pair.status === "octava" || pair.status === "octave" ? "Octava" : (pair.detectedNote ? "Corregir" : "Omitida")))
+                : (pairStatusLabel(pair));
+              const severity = robust
+                ? (pair.correct ? "low" : (pair.status === "octava" || pair.status === "octave" ? "warning" : (pair.detectedNote ? "medium" : "high")))
+                : severityClassForPair(pair);
+              const pitchErr = Number.isFinite(pair.centsError) ? pair.centsError : pair.pitchDiffCents;
+              const onsetErr = Number.isFinite(pair.onsetErrorMs) ? pair.onsetErrorMs : pair.onsetDiffMs;
+              
+              return `
+                <tr class="${escapeHtml(severity)}">
+                  <td>${pair.index + 1}</td>
+                  <td>${escapeHtml(pair.expectedNote || "-")}</td>
+                  <td>${escapeHtml(pair.detectedNote || "-")}</td>
+                  <td>${Number.isFinite(pitchErr) ? `${pitchErr > 0 ? "+" : ""}${escapeHtml(pitchErr)}` : "-"}</td>
+                  <td>${Number.isFinite(onsetErr) ? `${onsetErr > 0 ? "+" : ""}${escapeHtml(onsetErr)} ms` : "-"}</td>
+                  <td><span class="analysis-status ${escapeHtml(severity)}">${escapeHtml(status)}</span></td>
+                </tr>
+              `;
+            }).join("")}
+            ${extraNotes.slice(0, 10).map((extra, i) => `
+              <tr class="high">
+                <td>+${i + 1}</td>
+                <td>-</td>
+                <td>${escapeHtml(extra.noteName || extra.note || "Ruido")}</td>
+                <td>-</td>
+                <td>${Number.isFinite(extra.onset || extra.start) ? `${Math.round(extra.onset || extra.start * 1000)} ms` : "-"}</td>
+                <td><span class="analysis-status high">Extra</span></td>
               </tr>
             `).join("")}
           </tbody>
         </table>
+        ${extraNotes.length > 10 ? `<p class="extra-hint">...y ${extraNotes.length - 10} ataques extra mas detectados.</p>` : ""}
       </div>
     `
     : "";
+
   analysisDetail.innerHTML = `
     <div class="analysis-metrics">
       <span>Tempo detectado: <strong>${escapeHtml(analysis.tempoDetected ?? "-")}</strong></span>
@@ -2291,6 +2476,10 @@ function renderAnalysisDetail(analysis) {
       <span>Volumen medio: <strong>${Number.isFinite(metrics.audio?.meanVolumeDb) ? `${metrics.audio.meanVolumeDb} dB` : "-"}</strong></span>
       <span>Acierto de notas: <strong>${Number.isFinite(metrics.noteAccuracy) ? `${metrics.noteAccuracy}%` : "-"}</strong></span>
       <span>Completitud: <strong>${Number.isFinite(metrics.completion) ? `${metrics.completion}%` : "-"}</strong></span>
+      <span>Ventana aplicada: <strong>${metrics.windowApplied ? "Si" : "No"}</strong></span>
+      <span>Duracion evaluada: <strong>${Number.isFinite(metrics.evaluatedDurationSec) ? `${metrics.evaluatedDurationSec}s` : "-"}</strong></span>
+      <span>Completitud confiable: <strong>${Number.isFinite(metrics.reliableCompletion) ? `${metrics.reliableCompletion}%` : "-"}</strong></span>
+      <span>Notas dudosas: <strong>${Number.isFinite(metrics.unreliableNotes) ? metrics.unreliableNotes : "-"}</strong></span>
       <span>ID navegador: <strong>${escapeHtml(metrics.clientTakeId || state.audioTakeId || "-")}</strong></span>
       <span>Huella toma: <strong>${escapeHtml(metrics.takeFingerprint || "-")}</strong></span>
     </div>
@@ -2298,8 +2487,62 @@ function renderAnalysisDetail(analysis) {
       <strong>Lectura tecnica</strong>
       ${issues}
     </div>
+    ${coverageWarning}
     ${comparisons}
   `;
+}
+
+function renderVisualTabFeedback(analysis) {
+  if (!analysis?.robustComparison?.pairs) return;
+  const lesson = lessons[state.currentLesson];
+  const activeTab = getActiveLessonTab(lesson);
+  const { lines, events: allEvents } = parseTabLayout(activeTab);
+  const pairs = analysis.robustComparison.pairs;
+
+  // El backend usa una version monofonica de la tabla (el midi mas bajo por columna)
+  // Debemos filtrar allEvents para que los indices coincidan con robustComparison.pairs
+  const monophonicEvents = [...allEvents.reduce((byColumn, event) => {
+    const current = byColumn.get(event.column);
+    if (!current || event.midi < current.midi) byColumn.set(event.column, event);
+    return byColumn;
+  }, new Map()).values()].sort((a, b) => a.column - b.column || a.midi - b.midi);
+
+  // Mapear eventos de la tabla a su resultado de comparacion
+  const eventResults = new Map();
+  monophonicEvents.forEach((event, index) => {
+    const pair = pairs.find(p => p.index === index);
+    if (pair) {
+      let severity = "tab-note-critical";
+      if (pair.correct) severity = "tab-note-good";
+      else if (pair.status === "octava" || pair.status === "octave" || pair.detectedNote) severity = "tab-note-warning";
+      eventResults.set(event, severity);
+    }
+  });
+
+  const htmlLines = lines.map(line => {
+    let html = `<span class="tab-char">${line.stringName}|</span>`;
+    const lineEvents = allEvents.filter(e => e.stringName === line.stringName);
+    
+    for (let col = 0; col < line.body.length; col++) {
+      const char = line.body[col];
+      const event = lineEvents.find(e => e.column === col);
+      
+      if (event) {
+        // Solo pintar si es el evento que sobrevivio al filtro monofonico
+        const severity = eventResults.get(event);
+        const text = event.ghost ? "x" : String(event.fret);
+        html += `<span class="tab-char ${severity || ""}">${text}</span>`;
+        col += (text.length - 1);
+      } else {
+        const isGhost = char.toLowerCase() === "x";
+        const ghostClass = isGhost ? "tab-ghost" : "";
+        html += `<span class="tab-char ${ghostClass}">${escapeHtml(char)}</span>`;
+      }
+    }
+    return html;
+  });
+
+  lessonTab.innerHTML = htmlLines.join("\n");
 }
 
 function renderFeedback(scores, feedback, analysis) {
@@ -2315,7 +2558,25 @@ function renderFeedback(scores, feedback, analysis) {
     : `Promedio ${feedback.average}/100`;
   renderAnalysisDetail(analysis);
   renderAudioMarkers(analysis);
-  sendTeacher.disabled = state.activeUser?.role !== "student";
+  renderVisualTabFeedback(analysis);
+  sendTeacher.disabled = state.activeUser?.role !== "student" || analysis?.error === "no_signal";
+}
+
+function renderLanguage() {
+  if (languageSelect) languageSelect.value = state.language;
+  translateStaticDom(state.language);
+}
+
+function rerenderForLanguageChange() {
+  renderLanguage();
+  renderAuthUi();
+  renderDemoUsers();
+  renderSessionMeta();
+  renderLesson();
+  renderAssignments();
+  renderSubmissions();
+  renderAlphaTabRepertoire();
+  renderAlphaTabTracks();
 }
 
 async function persistProgress() {
@@ -2329,7 +2590,7 @@ async function persistProgress() {
 
 async function loadBootstrap() {
   try {
-    const demoUserId = state.config?.demoMode ? getStoredDemoUserId() : "";
+    const demoUserId = usesLocalSessionPicker() ? getStoredDemoUserId() : "";
     const query = demoUserId ? `?userId=${encodeURIComponent(demoUserId)}` : "";
     const data = await fetchJson(`/api/bootstrap${query}`, {
       headers: authHeaders()
@@ -2351,8 +2612,8 @@ async function loadBootstrap() {
     state.availableStudents = data.teacherState?.availableStudents || [];
     authMessage.textContent = state.activeUser
       ? `Sesion iniciada como ${state.activeUser.role === "teacher" ? "profesor" : "alumno"}.`
-      : state.config?.demoMode
-        ? "Selecciona un usuario demo para probar la app."
+      : usesLocalSessionPicker()
+        ? "Selecciona un usuario local o crea un alumno para probar la app."
         : "Inicia sesion o crea una cuenta de alumno.";
   } catch (error) {
     state.activeUser = null;
@@ -2370,6 +2631,21 @@ async function loadBootstrap() {
   renderLesson();
   renderAssignments();
   renderSubmissions();
+}
+
+async function createDemoStudentAndEnter() {
+  if (!usesLocalSessionPicker()) return;
+  const name = demoStudentName.value.trim();
+  if (!name) throw new Error("Escribi el nombre del alumno.");
+  const data = await fetchJson("/api/users", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name, role: "student" })
+  });
+  demoStudentName.value = "";
+  setStoredDemoUserId(data.user.id);
+  await loadBootstrap();
+  authMessage.textContent = `Alumno creado: ${data.user.name}.`;
 }
 
 async function analyzeWithBackend() {
@@ -2485,7 +2761,8 @@ function loadAudioBlob(blob, label = "Audio listo") {
   if (audioPlayback.src?.startsWith("blob:")) URL.revokeObjectURL(audioPlayback.src);
   state.audioBlob = blob;
   state.audioTakeId = newTakeId();
-  state.audioTakeLabel = `Toma ${state.audioTakeId} · ${formatBytes(blob.size)} · ${blob.type || "audio"}`;
+  const fileName = blob.name ? `${blob.name} · ` : "";
+  state.audioTakeLabel = `${fileName}Toma ${state.audioTakeId} · ${formatBytes(blob.size)} · ${blob.type || "audio"}`;
   updateTakeMeta("duracion calculando...");
   state.lastFeedback = null;
   audioPlayback.src = URL.createObjectURL(blob);
@@ -2538,7 +2815,7 @@ function startMicMeter(stream) {
     const level = Math.min(100, Math.round(rms * 280));
     state.micPeakLevel = Math.max(state.micPeakLevel, level);
     micMeterFill.style.width = `${level}%`;
-    micMeterLabel.textContent = level < 3
+    micMeterLabel.textContent = level < 5
       ? `Nivel microfono: muy bajo · pico ${state.micPeakLevel}%`
       : `Nivel microfono: ${level}% · pico ${state.micPeakLevel}%`;
     state.micMeterFrame = requestAnimationFrame(tick);
@@ -2571,6 +2848,30 @@ function clearCurrentRecording() {
   updateTakeMeta();
 }
 
+async function playCountIn(tempo, onComplete) {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    onComplete();
+    return;
+  }
+  const ctx = new AudioContextClass();
+  const beatSeconds = 60 / tempo;
+  const startTime = ctx.currentTime + 0.1;
+  
+  for (let i = 0; i < 4; i++) {
+    const scheduledTime = startTime + (i * beatSeconds);
+    playMetronomeTick(ctx, scheduledTime, i === 0);
+    setTimeout(() => {
+      recordingState.textContent = `Contando: ${i + 1}...`;
+    }, (startTime + (i * beatSeconds) - ctx.currentTime) * 1000);
+  }
+
+  setTimeout(() => {
+    ctx.close();
+    onComplete();
+  }, (startTime + (4 * beatSeconds) - ctx.currentTime) * 1000);
+}
+
 async function startRecording() {
   if (!window.isSecureContext && location.hostname !== "127.0.0.1" && location.hostname !== "localhost") {
     throw new Error("El navegador solo permite grabar microfono en localhost o HTTPS.");
@@ -2578,6 +2879,10 @@ async function startRecording() {
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error("Este navegador no soporta grabacion desde microfono.");
   }
+  
+  const lesson = lessons[state.currentLesson];
+  const tempo = lesson.tempo || 80;
+
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   startMicMeter(stream);
   state.chunks = [];
@@ -2603,15 +2908,21 @@ async function startRecording() {
       return;
     }
     micMeterFill.style.width = `${Math.min(100, peak)}%`;
-    micMeterLabel.textContent = peak < 3
+    micMeterLabel.textContent = peak < 5
       ? `Nivel microfono: pico ${peak}% · señal muy baja`
       : `Nivel microfono: pico ${peak}%`;
     loadAudioBlob(blob, "Grabacion lista");
   };
-  state.mediaRecorder.start();
-  recordToggle.textContent = "Detener";
-  recordToggle.classList.add("active");
-  recordingState.textContent = "Grabando";
+
+  // Iniciar conteo previo
+  recordToggle.disabled = true;
+  await playCountIn(tempo, () => {
+    recordToggle.disabled = false;
+    state.mediaRecorder.start();
+    recordToggle.textContent = "Detener";
+    recordToggle.classList.add("active");
+    recordingState.textContent = "Grabando";
+  });
 }
 
 function stopRecording() {
@@ -2729,6 +3040,8 @@ function renderSubmissionDetail() {
       <span>Afinacion: <strong>${Number.isFinite(submission.analysis.metrics.meanPitchErrorCents) ? `${submission.analysis.metrics.meanPitchErrorCents} cents` : "-"}</strong></span>
       <span>Volumen: <strong>${Number.isFinite(submission.analysis.metrics.audio?.meanVolumeDb) ? `${submission.analysis.metrics.audio.meanVolumeDb} dB` : "-"}</strong></span>
       <span>Notas: <strong>${Number.isFinite(submission.analysis.metrics.noteAccuracy) ? `${submission.analysis.metrics.noteAccuracy}%` : "-"}</strong></span>
+      <span>Confiables: <strong>${Number.isFinite(submission.analysis.metrics.reliableCompletion) ? `${submission.analysis.metrics.reliableCompletion}%` : "-"}</strong></span>
+      <span>Dudosas: <strong>${Number.isFinite(submission.analysis.metrics.unreliableNotes) ? submission.analysis.metrics.unreliableNotes : "-"}</strong></span>
       <span>Huella: <strong>${escapeHtml(submission.analysis.metrics.takeFingerprint || "-")}</strong></span>
     </div>
   ` : "";
@@ -2757,7 +3070,7 @@ function renderSubmissionDetail() {
             <tr class="${escapeHtml(severityClassForPair(pair))}">
               <td>${pair.index + 1}</td>
               <td>${escapeHtml(pair.expectedNote || "-")}</td>
-              <td>${escapeHtml(pair.detectedNote || "-")}</td>
+              <td>${escapeHtml(pair.octaveCorrected && pair.comparedNote ? `${pair.detectedNote} -> ${pair.comparedNote}` : pair.detectedNote || "-")}</td>
               <td>${Number.isFinite(pair.centsError) ? `${pair.centsError > 0 ? "+" : ""}${escapeHtml(pair.centsError)} cents` : "-"}</td>
               <td>${Number.isFinite(pair.onsetErrorMs) ? `${pair.onsetErrorMs > 0 ? "+" : ""}${pair.onsetErrorMs} ms` : "-"}</td>
               <td>${Number.isFinite(pair.durationErrorMs) ? `${pair.durationErrorMs > 0 ? "+" : ""}${pair.durationErrorMs} ms` : "-"}</td>
@@ -2864,9 +3177,11 @@ document.addEventListener("click", async (event) => {
 
   if (lessonButton) {
     state.currentLesson = Number(lessonButton.dataset.lesson);
-    await persistProgress();
     resetFeedbackPanel();
     renderLesson();
+    persistProgress().catch((error) => {
+      authMessage.textContent = `Clase cambiada, pero no se pudo guardar el progreso: ${error.message}`;
+    });
   }
 
   if (viewTab) {
@@ -2908,11 +3223,18 @@ signOutButton.addEventListener("click", signOut);
 demoEnterButton.addEventListener("click", async () => {
   const userId = demoUserSelect.value;
   if (!userId) {
-    authMessage.textContent = "Selecciona un usuario demo.";
+    authMessage.textContent = uiText("selectedStudentRequired");
     return;
   }
   setStoredDemoUserId(userId);
   await loadBootstrap();
+});
+demoCreateStudentButton.addEventListener("click", async () => {
+  try {
+    await createDemoStudentAndEnter();
+  } catch (error) {
+    authMessage.textContent = error.message;
+  }
 });
 assignStudentButton.addEventListener("click", async () => {
   try {
@@ -2928,28 +3250,41 @@ createStudentButton.addEventListener("click", async () => {
     authMessage.textContent = error.message;
   }
 });
+if (languageSelect) {
+  languageSelect.addEventListener("change", () => {
+    state.language = languageSelect.value;
+    saveLanguage(state.language);
+    rerenderForLanguageChange();
+  });
+}
 
 recordToggle.addEventListener("click", async () => {
   if (!state.activeUser) {
-    recordingState.textContent = "Inicia sesion";
+    recordingState.textContent = uiText("signInPrompt");
     feedbackBox.textContent = state.config?.demoMode
-      ? "Elegí un alumno demo antes de grabar."
-      : "Inicia sesion como alumno antes de grabar.";
+      ? (state.language === "en" ? "Choose a demo student before recording." : "Elegí un alumno demo antes de grabar.")
+      : !state.config?.authEnabled
+        ? (state.language === "en" ? "Choose or create a local student before recording." : "Elegí o crea un alumno local antes de grabar.")
+      : (state.language === "en" ? "Sign in as a student before recording." : "Inicia sesion como alumno antes de grabar.");
     return;
   }
   if (state.activeUser.role !== "student") {
-    recordingState.textContent = "Solo alumnos";
-    feedbackBox.textContent = "La grabacion de ejercicios esta disponible solo para usuarios alumno.";
+    recordingState.textContent = uiText("onlyStudents");
+    feedbackBox.textContent = state.language === "en"
+      ? "Exercise recording is available only for student users."
+      : "La grabacion de ejercicios esta disponible solo para usuarios alumno.";
     return;
   }
   try {
     if (state.mediaRecorder && state.mediaRecorder.state === "recording") stopRecording();
     else await startRecording();
   } catch (error) {
-    recordToggle.textContent = "Grabar";
+    recordToggle.textContent = uiText("record");
     recordToggle.classList.remove("active");
-    recordingState.textContent = "Microfono bloqueado";
-    feedbackBox.textContent = `No se pudo acceder al microfono: ${error.message}. Revisa permisos del navegador o subi un audio.`;
+    recordingState.textContent = state.language === "en" ? "Microphone blocked" : "Microfono bloqueado";
+    feedbackBox.textContent = state.language === "en"
+      ? `Could not access the microphone: ${error.message}. Check browser permissions or upload audio.`
+      : `No se pudo acceder al microfono: ${error.message}. Revisa permisos del navegador o subi un audio.`;
   }
 });
 
@@ -2986,23 +3321,34 @@ audioMarkerList.addEventListener("click", (event) => {
 });
 copyTabButton.addEventListener("click", async () => {
   const lesson = lessons[state.currentLesson];
+  const localizedLesson = lessonText(lesson);
+  const song = localizeSong(lesson.song, state.language);
+  const activeLessonTab = getActiveLessonTab(lesson);
+  const activeVariantLabel = getActiveVariantLabel();
   const practiceSongs = lesson.song?.songs?.length
-    ? lesson.song.songs.map((song, index) => `${index + 1}. ${song}`).join("\n")
-    : lesson.song.tab;
-  const text = `${lesson.title}\n\nEjercicio\n${lesson.tab}\n\nCanciones de practica\n${lesson.song.style}\n${practiceSongs}\n\nRitmo: ${lesson.rhythmGuide}\nDigitacion: ${lesson.fingering}`;
+    ? song.songs.map((item, index) => `${index + 1}. ${item}`).join("\n")
+    : song.tab;
+  const variantHeader = activeVariantLabel ? ` (${activeVariantLabel})` : "";
+  const text = `${localizedLesson.title}\n\n${uiText("exercise")}${variantHeader}\n${activeLessonTab}\n\n${state.language === "en" ? "Practice songs" : "Canciones de practica"}\n${song.style}\n${practiceSongs}\n\n${uiText("rhythm")}: ${localizedLesson.rhythmGuide}\n${uiText("fingering")}: ${localizedLesson.fingering}`;
   try {
     await navigator.clipboard.writeText(text);
-    copyTabButton.textContent = "Copiada";
+    copyTabButton.textContent = uiText("copied");
     setTimeout(() => {
-      copyTabButton.textContent = "Copiar tab";
+      copyTabButton.textContent = uiText("copyTab");
     }, 1200);
   } catch {
-    copyTabButton.textContent = "No se pudo copiar";
+    copyTabButton.textContent = uiText("copyFailed");
     setTimeout(() => {
-      copyTabButton.textContent = "Copiar tab";
+      copyTabButton.textContent = uiText("copyTab");
     }, 1400);
   }
 });
+if (variantExerciseButton) {
+  variantExerciseButton.addEventListener("click", generateExerciseVariant);
+}
+if (resetVariantButton) {
+  resetVariantButton.addEventListener("click", resetExerciseVariant);
+}
 playBassMidiButton.addEventListener("click", () => {
   playSongMidi("bass").catch((error) => {
     authMessage.textContent = error.message;
@@ -3021,6 +3367,26 @@ metronomeButton.addEventListener("click", () => {
     stopMetronome();
   });
 });
+  if (practiceTempoInput) {
+  practiceTempoInput.addEventListener("change", async () => {
+    const previousMidiMode = state.isMidiPlaying ? state.midiMode : null;
+    const wasMetronomePlaying = state.isMetronomePlaying;
+    state.practiceTempo = Math.max(35, Math.min(220, Number(practiceTempoInput.value || lessons[state.currentLesson].tempo || 80)));
+    practiceTempoInput.value = String(getPracticeTempo());
+    renderBassClefStaff(getActiveLessonTab(), getPracticeTempo());
+    if (metronomeButton) metronomeButton.textContent = wasMetronomePlaying
+      ? `${uiText("stop")} ${uiText("metronome").toLowerCase()} (${getPracticeTempo()} BPM)`
+      : `${uiText("metronome")} ${getPracticeTempo()} BPM`;
+    if (wasMetronomePlaying) {
+      stopMetronome();
+      await playMetronome();
+    }
+    if (previousMidiMode) {
+      stopSongMidi();
+      await playSongMidi(previousMidiMode);
+    }
+  });
+}
 downloadSongMidiButton.addEventListener("click", downloadSongMidi);
 if (playPodcastButton) {
   playPodcastButton.addEventListener("click", playLessonPodcast);
@@ -3081,6 +3447,7 @@ async function init() {
   drawBassCanvas();
   loadStoredSession();
   await fetchConfig();
+  renderLanguage();
   renderAuthUi();
   renderSessionMeta();
   renderLesson();
@@ -3093,14 +3460,17 @@ async function init() {
   renderSubmissions();
   resetFeedbackPanel();
   if (state.config?.demoMode) {
-    authMessage.textContent = "Modo demo activo. Selecciona un alumno o profesor para probar la app.";
+    authMessage.textContent = uiText("demoActive");
+    await loadBootstrap();
+  } else if (!state.config?.authEnabled) {
+    authMessage.textContent = uiText("localActive");
     await loadBootstrap();
   } else if (state.session?.access_token) {
     await loadBootstrap();
   } else {
     authMessage.textContent = state.config.authEnabled
-      ? "Inicia sesion o crea una cuenta de alumno."
-      : "Configura SUPABASE_URL, SUPABASE_ANON_KEY y SUPABASE_SERVICE_ROLE_KEY para habilitar autenticacion.";
+      ? uiText("authInitial")
+      : (state.language === "en" ? "Configure SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY to enable authentication." : "Configura SUPABASE_URL, SUPABASE_ANON_KEY y SUPABASE_SERVICE_ROLE_KEY para habilitar autenticacion.");
   }
 }
 

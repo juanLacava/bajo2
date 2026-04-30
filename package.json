@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check app.js && node --check server.js",
+    "check": "node --check app.js && node --check server.js && node --check frontend/constants.js && node --check frontend/i18n.js && node --check frontend/utils.js && node --check frontend/lesson-data.js && node --check frontend/theory-data.js && node --check shared/lessons.js",
+    "generate:lesson-audio": "node scripts/generate-lesson-audio.mjs",
+    "test": "node --test",
     "start": "node server.js"
   },
   "engines": {
