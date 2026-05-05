@@ -2,7 +2,7 @@ import { createServer as createHttpServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
-import { basename, dirname, extname, join, normalize, relative, resolve } from "node:path";
+import { basename, dirname, extname, join, normalize, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -78,6 +78,8 @@ const PUBLIC_FILES = new Set([
   "/frontend/utils.js",
   "/shared/lessons.js"
 ]);
+const VENDOR_DIR = join(ROOT, "vendor");
+const VENDOR_URL_PREFIX = "/vendor/";
 const PODCAST_FILE_EXTENSIONS = new Set([".mp3", ".wav", ".m4a", ".ogg", ".webm"]);
 const SUBMISSION_AUDIO_EXTENSIONS = new Set([".wav", ".webm", ".mp3", ".m4a", ".ogg", ".audio"]);
 const GP_FILE_EXTENSIONS = new Set([".gp", ".gp3", ".gp4", ".gp5", ".gpx", ".xml", ".musicxml", ".tex"]);
@@ -279,6 +281,11 @@ function sendJson(response, status, payload) {
 function sanitizePath(urlPath) {
   const decoded = decodeURIComponent(urlPath.split("?")[0]);
   const requested = decoded === "/" ? "/index.html" : decoded;
+  if (requested.startsWith(VENDOR_URL_PREFIX)) {
+    const fullPath = normalize(join(VENDOR_DIR, requested.slice(VENDOR_URL_PREFIX.length)));
+    if (!fullPath.startsWith(VENDOR_DIR + sep)) return null;
+    return fullPath;
+  }
   if (!PUBLIC_FILES.has(requested)) return null;
   const fullPath = normalize(join(ROOT, requested));
   if (!fullPath.startsWith(ROOT)) return null;

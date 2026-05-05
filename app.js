@@ -1172,6 +1172,8 @@ const demoUserSelect = $("#demo-user-select");
 const demoEnterButton = $("#demo-enter-button");
 const demoStudentName = $("#demo-student-name");
 const demoCreateStudentButton = $("#demo-create-student-button");
+const demoSelectLabel = $("#demo-select-label");
+const demoCreateLabel = $("#demo-create-label");
 const authName = $("#auth-name");
 const authEmail = $("#auth-email");
 const authPassword = $("#auth-password");
@@ -2070,10 +2072,12 @@ async function loadBootstrap() {
     state.assignedStudents = data.teacherState?.assignedStudents || [];
     state.availableStudents = data.teacherState?.availableStudents || [];
     authMessage.textContent = state.activeUser
-      ? `Sesion iniciada como ${state.activeUser.role === "teacher" ? "profesor" : "alumno"}.`
+      ? state.activeUser.role === "student"
+        ? uiText("demoStartHint")
+        : `${uiText("teacher")}: ${state.activeUser.name}`
       : usesLocalSessionPicker()
-        ? "Selecciona un usuario local o crea un alumno para probar la app."
-        : "Inicia sesion o crea una cuenta de alumno.";
+        ? uiText("demoActive")
+        : uiText("authInitial");
   } catch (error) {
     state.activeUser = null;
     state.approved = [];
@@ -2104,7 +2108,6 @@ async function createDemoStudentAndEnter() {
   demoStudentName.value = "";
   setStoredDemoUserId(data.user.id);
   await loadBootstrap();
-  authMessage.textContent = `Alumno creado: ${data.user.name}.`;
 }
 
 async function analyzeWithBackend() {

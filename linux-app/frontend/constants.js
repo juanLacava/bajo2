@@ -5,6 +5,6 @@ export const DEFAULT_SONG_TIMING = {
   subdivisionsPerBeat: 4
 };
 
-export const ALPHATAB_SCRIPT_URL = "https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/alphaTab.min.js";
-export const ALPHATAB_FONT_URL = "https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/font/";
-export const ALPHATAB_SOUNDFONT_URL = "https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/soundfont/sonivox.sf2";
+export const ALPHATAB_SCRIPT_URL = "/vendor/alphatab/dist/alphaTab.min.js";
+export const ALPHATAB_FONT_URL = "/vendor/alphatab/dist/font/";
+export const ALPHATAB_SOUNDFONT_URL = "/vendor/alphatab/dist/soundfont/sonivox.sf2";

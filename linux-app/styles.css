@@ -254,6 +254,20 @@ main {
   margin-top: 2px;
 }
 
+.demo-section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted, rgba(255,255,255,0.45));
+  padding-top: 4px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+#demo-session-box .demo-section-label:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
 .hero-meta strong,
 .hero-meta span {
   display: block;
