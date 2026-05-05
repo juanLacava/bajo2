@@ -1,0 +1,19 @@
+{
+  "name": "bajo-coach-ia-linux",
+  "version": "1.0.0",
+  "description": "App nativa de Linux para practicar bajo con IA",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --linux AppImage -c.asar=false"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "electron": "^30.0.1",
+    "electron-builder": "^24.13.3"
+  }
+}
