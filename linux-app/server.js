@@ -2,7 +2,7 @@ import { createServer as createHttpServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
-import { basename, extname, join, normalize, relative, resolve, dirname } from "node:path";
+import { basename, dirname, extname, join, normalize, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -16,8 +16,13 @@ import {
   parseAubioTimes,
   parsePitchOutput
 } from "./lib/audio-tools.js";
-import { compareWithBestReferenceWindow, compareWithReferenceDTW } from "./lib/comparison.js";
+import {
+  compareWithBestReferenceWindow,
+  compareWithReference,
+  compareWithReferenceDTW
+} from "./lib/comparison.js";
 import { buildFeedbackContext, buildFeedbackText, localFeedback } from "./lib/feedback.js";
+import { buildExpectedEvents, estimateTempo, parseBassTabEvents } from "./lib/lesson-analysis.js";
 import { scoreAnalysis as scoreAnalysisCore } from "./lib/scoring.js";
 import {
   chooseSegmentation as chooseSegmentationCore,
@@ -26,6 +31,13 @@ import {
   segmentNotesByExpectedGrid as segmentNotesByExpectedGridCore,
   segmentNotesByOnsets as segmentNotesByOnsetsCore
 } from "./lib/segmentation.js";
+import {
+  bassWrittenNoteToSoundingMidi,
+  frequencyToPitch,
+  midiForNoteName,
+  noteNameForMidi,
+  noteToMidi
+} from "./lib/utils.js";
 
 function loadDotEnv(path = ".env") {
   if (!existsSync(path)) return;
@@ -45,7 +57,7 @@ loadDotEnv();
 
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = __dirname;
-const UPLOAD_DIR = process.env.ELECTRON_RUN === "true" 
+const UPLOAD_DIR = process.env.ELECTRON_RUN === "true"
   ? join(process.env.HOME, ".config", "bajo-coach-ia", "uploads")
   : join(ROOT, "uploads");
 const DATA_DIR = process.env.ELECTRON_RUN === "true"
@@ -53,10 +65,6 @@ const DATA_DIR = process.env.ELECTRON_RUN === "true"
   : join(ROOT, "data");
 const PODCAST_DIR = join(ROOT, "podcasts");
 const STATE_PATH = join(DATA_DIR, "app-state.json");
-
-// Asegurar directorios
-await mkdir(UPLOAD_DIR, { recursive: true });
-await mkdir(DATA_DIR, { recursive: true });
 const GP_LIBRARY_DIR = resolve(process.env.GP_LIBRARY_DIR || join(process.env.HOME || ROOT, "Descargas", "gp"));
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 const PUBLIC_FILES = new Set([
@@ -451,13 +459,15 @@ function getDemoUserId(request, url) {
 }
 
 async function readRequestBody(request) {
+  const contentLength = Number(request.headers["content-length"]);
+  if (Number.isFinite(contentLength) && contentLength > MAX_UPLOAD_BYTES) {
+    throw new Error("Archivo demasiado grande");
+  }
   const chunks = [];
   let total = 0;
   for await (const chunk of request) {
     total += chunk.length;
-    if (total > MAX_UPLOAD_BYTES) {
-      throw new Error("Archivo demasiado grande");
-    }
+    if (total > MAX_UPLOAD_BYTES) throw new Error("Archivo demasiado grande");
     chunks.push(chunk);
   }
   return Buffer.concat(chunks);
@@ -633,202 +643,6 @@ async function convertToWav(inputPath, outputPath) {
   });
 }
 
-function frequencyToPitch(frequency) {
-  const midiFloat = 69 + 12 * Math.log2(frequency / 440);
-  const midi = Math.round(midiFloat);
-  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-  const name = names[((midi % 12) + 12) % 12];
-  const octave = Math.floor(midi / 12) - 1;
-  return {
-    note: `${name}${octave}`,
-    midi,
-    midiFloat,
-    centsFromNearest: (midiFloat - midi) * 100
-  };
-}
-
-function median(values) {
-  if (!values.length) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
-}
-
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
-
-function noteToMidi(noteName) {
-  if (!noteName || noteName === "X") return -1; 
-  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-  const match = String(noteName).trim().match(/^([A-G]#?)(\d)$/);
-  if (!match) return null;
-  const index = names.indexOf(match[1]);
-  const octave = parseInt(match[2], 10);
-  return (octave + 1) * 12 + index;
-}
-
-function bassWrittenNoteToSoundingMidi(noteName) {
-  const midi = noteToMidi(noteName);
-  return midi === -1 || midi === null ? midi : midi - 12;
-}
-
-function midiForNoteName(note) {
-  if (!note) return null;
-  const match = String(note).trim().match(/^([A-G])(#?)(-?\d+)$/);
-  if (!match) return null;
-  const [, base, sharp, octaveRaw] = match;
-  const octave = Number(octaveRaw);
-  const pitchClass = {
-    C: 0,
-    D: 2,
-    E: 4,
-    F: 5,
-    G: 7,
-    A: 9,
-    B: 11
-  }[base];
-  return (octave + 1) * 12 + pitchClass + (sharp ? 1 : 0);
-}
-
-function parseBassTabEvents(tab, lesson = {}) {
-  const openStringMidi = { E: 40, A: 45, D: 50, G: 55 };
-  const lines = String(tab || "")
-    .split(/\r?\n/)
-    .map((line) => {
-      const match = line.match(/^\s*([EADG])\|(.+?)\|?\s*$/i);
-      return match ? { string: match[1].toUpperCase(), body: match[2] } : null;
-    })
-    .filter(Boolean);
-  if (!lines.length) return [];
-
-  const events = [];
-  for (const line of lines) {
-    for (let column = 0; column < line.body.length; column += 1) {
-      const char = line.body[column];
-      if (/\d/.test(char)) {
-        let rawFret = char;
-        let cursor = column + 1;
-        while (cursor < line.body.length && /\d/.test(line.body[cursor])) {
-          rawFret += line.body[cursor];
-          cursor += 1;
-        }
-        const fret = Number(rawFret);
-        if (Number.isFinite(fret)) {
-          const midi = openStringMidi[line.string] + fret;
-          events.push({ column, note: noteNameForMidi(midi), midi, isGhost: false });
-        }
-        column = cursor - 1;
-      } else if (char.toLowerCase() === "x") {
-        events.push({ column, note: null, midi: null, isGhost: true });
-      }
-    }
-  }
-  if (!events.length) return [];
-
-  const firstColumn = Math.min(...events.map((event) => event.column));
-  const columnBeat = Number.isFinite(lesson.tabColumnBeat) ? lesson.tabColumnBeat : 0.25;
-  const sorted = events.sort((a, b) => a.column - b.column || (a.midi ?? 999) - (b.midi ?? 999));
-  const baseEvents = sorted.map((event, index) => ({
-    note: event.note,
-    midi: event.midi,
-    index,
-    isGhost: event.isGhost,
-    expectedStart: Number(((event.column - firstColumn) * columnBeat).toFixed(3)),
-    expectedDuration: 0
-  }));
-
-  for (let index = 0; index < baseEvents.length; index += 1) {
-    const current = baseEvents[index];
-    const next = baseEvents[index + 1];
-    const gap = next ? Math.max(columnBeat, next.expectedStart - current.expectedStart) : Math.max(columnBeat, lesson.expectedDurationBeats || columnBeat * 3);
-    current.expectedDuration = Number(Math.max(columnBeat * 0.75, gap * 0.82).toFixed(3));
-  }
-
-  const expectedCount = Number(lesson.expectedCount || 0);
-  if (expectedCount > baseEvents.length && baseEvents.length > 0) {
-    const patternLength = Math.max(
-      ...baseEvents.map((event) => event.expectedStart + event.expectedDuration),
-      columnBeat * 4
-    );
-    const repeats = Math.ceil(expectedCount / baseEvents.length);
-    const repeated = [];
-    for (let repeat = 0; repeat < repeats; repeat += 1) {
-      for (const event of baseEvents) {
-        if (repeated.length >= expectedCount) break;
-        repeated.push({
-          ...event,
-          index: repeated.length,
-          expectedStart: Number((event.expectedStart + repeat * patternLength).toFixed(3))
-        });
-      }
-    }
-    return repeated;
-  }
-
-  return baseEvents;
-}
-
-function noteNameForMidi(midi) {
-  if (!Number.isFinite(midi)) return null;
-  const rounded = Math.round(midi);
-  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-  return `${names[((rounded % 12) + 12) % 12]}${Math.floor(rounded / 12) - 1}`;
-}
-
-function pitchClassDistance(a, b) {
-  const raw = Math.abs((((a - b) % 12) + 12) % 12);
-  return Math.min(raw, 12 - raw);
-}
-
-function comparisonPitch(actual, expectedMidi) {
-  if (!actual || expectedMidi === null || expectedMidi === undefined) {
-    return {
-      midiFloat: actual?.midiFloat ?? actual?.midi ?? null,
-      midi: actual?.midi ?? null,
-      note: actual?.note || null,
-      octaveCorrected: false
-    };
-  }
-  const actualMidiFloat = actual.midiFloat ?? actual.midi;
-  if (!Number.isFinite(actualMidiFloat)) {
-    return {
-      midiFloat: actual?.midi ?? null,
-      midi: actual?.midi ?? null,
-      note: actual?.note || null,
-      octaveCorrected: false
-    };
-  }
-  const candidates = [-24, -12, 0, 12, 24].map((shift) => actualMidiFloat + shift);
-  const best = candidates
-    .map((midiFloat) => ({ midiFloat, distance: Math.abs(midiFloat - expectedMidi) }))
-    .sort((a, b) => a.distance - b.distance)[0];
-  const originalPitchClassDistance = pitchClassDistance(Math.round(actualMidiFloat), expectedMidi);
-  const octaveCorrected = best.distance <= 0.55 && Math.abs(best.midiFloat - actualMidiFloat) >= 11.5 && originalPitchClassDistance <= 1;
-  const midiFloat = octaveCorrected ? best.midiFloat : actualMidiFloat;
-  return {
-    midiFloat,
-    midi: Math.round(midiFloat),
-    note: noteNameForMidi(midiFloat),
-    octaveCorrected
-  };
-}
-
-function noteReliability(note, beatDuration = 0.75) {
-  const problems = [];
-  const minimumUsefulDuration = Math.min(0.08, Math.max(0.045, beatDuration * 0.12));
-  if (!note) problems.push("sin nota detectada");
-  if (note && note.duration < minimumUsefulDuration) problems.push("duracion demasiado corta");
-  if (note && note.samples < 4) problems.push("pocas muestras de pitch");
-  if (note && Number.isFinite(note.confidence) && note.confidence < 0.58) problems.push("pitch poco consistente");
-  if (note && Number.isFinite(note.stability) && note.stability > 80) problems.push("afinacion inestable");
-  if (note?.requiresAttack && note.attackMatched === false) problems.push("sin ataque claro");
-  return {
-    reliable: problems.length === 0,
-    problems
-  };
-}
-
 function groupNotes(points) {
   return groupNotesCore(points, { frequencyToPitch });
 }
@@ -855,317 +669,9 @@ function chooseSegmentation(lesson, onsetNotes, gridNotes) {
   return chooseSegmentationCore(lesson, onsetNotes, gridNotes, { buildExpectedEvents });
 }
 
-function findBestPerformanceWindow(lesson, notes, audioStats = {}) {
-  const expectedEvents = buildExpectedEvents(lesson, []);
-  if (!notes.length || !expectedEvents.length) {
-    return { notes, window: null };
-  }
-  const expectedSpan = Math.max(...expectedEvents.map((event) => event.expectedStart + event.expectedDuration));
-  const duration = audioStats.durationSeconds || notes.at(-1)?.end || 0;
-  const expectedCount = expectedEvents.length;
-  if (duration <= expectedSpan + 2 && notes.length <= expectedCount * 1.8) {
-    return { notes, window: null };
-  }
-
-  const beatDuration = 60 / lesson.tempo;
-  const matchWindow = Math.max(0.18, Math.min(0.42, beatDuration * 0.5));
-  let best = null;
-  for (const candidate of notes) {
-    const offset = candidate.start - expectedEvents[0].expectedStart;
-    const windowStart = Math.max(0, offset - Math.min(0.12, beatDuration * 0.15));
-    const windowEnd = offset + expectedSpan + Math.min(0.45, beatDuration * 0.5);
-    const windowNotes = notes.filter((note) => note.start >= windowStart && note.start <= windowEnd);
-    if (!windowNotes.length) continue;
-    const used = new Set();
-    let score = 0;
-    for (const expected of expectedEvents) {
-      const target = expected.expectedStart + offset;
-      let bestMatch = null;
-      for (let index = 0; index < windowNotes.length; index += 1) {
-        if (used.has(index)) continue;
-        const actual = windowNotes[index];
-        const distance = Math.abs(actual.start - target);
-        if (distance > matchWindow) continue;
-        const expectedMidi = expected.midi;
-        const pitchDistance = expectedMidi === null ? 0 : Math.abs((actual.midiFloat ?? actual.midi) - expectedMidi);
-        const matchScore = 4 - distance / matchWindow - pitchDistance * 0.9;
-        if (!bestMatch || matchScore > bestMatch.score) bestMatch = { index, actual, score: matchScore };
-      }
-      if (bestMatch) {
-        used.add(bestMatch.index);
-        score += Math.max(0.5, bestMatch.score);
-      }
-    }
-    score -= Math.max(0, windowNotes.length - expectedCount) * 0.35;
-    if (!best || score > best.score) {
-      best = { score, notes: windowNotes, start: windowStart, end: windowEnd };
-    }
-  }
-
-  const minimumUsefulScore = Math.max(1.5, expectedCount * 0.75);
-  if (!best || best.score < minimumUsefulScore || best.notes.length >= notes.length) {
-    return { notes, window: null };
-  }
-  return {
-    notes: best.notes,
-    window: {
-      start: Number(best.start.toFixed(3)),
-      end: Number(best.end.toFixed(3)),
-      originalNoteCount: notes.length,
-      selectedNoteCount: best.notes.length,
-      score: Number(best.score.toFixed(2))
-    }
-  };
-}
-
-function estimateTempo(notes) {
-  if (notes.length < 3) return null;
-  const intervals = [];
-  for (let index = 1; index < notes.length; index += 1) {
-    const interval = notes[index].start - notes[index - 1].start;
-    if (interval > 0.18 && interval < 2.5) intervals.push(interval);
-  }
-  if (!intervals.length) return null;
-  return Math.round(60 / median(intervals));
-}
-
-function timingOffsetFor(expectedEvents, notes) {
-  const count = Math.min(expectedEvents.length, notes.length, 6);
-  if (!count) return 0;
-  const offsets = [];
-  for (let index = 0; index < count; index += 1) {
-    offsets.push(notes[index].start - expectedEvents[index].expectedStart);
-  }
-  return median(offsets);
-}
-
-function buildExpectedEvents(lesson, detectedNotes) {
-  if (Array.isArray(lesson.expectedPattern) && lesson.expectedPattern.length) {
-    return lesson.expectedPattern
-      .filter((event) => event?.note && event.note !== "X")
-      .map((event, index) => ({
-      note: event.note === "X" ? null : (event.note || null),
-      midi: event.note === "X" ? null : midiForNoteName(event.note || null),
-      index,
-      isGhost: event.isGhost || event.note === "X",
-      expectedSource: "manual-pattern",
-      expectedStart: Number(((event.startBeat || 0) * (60 / lesson.tempo)).toFixed(3)),
-      expectedDuration: Number((((event.durationBeats || 0.85)) * (60 / lesson.tempo)).toFixed(3))
-    }));
-  }
-  const tabEvents = parseBassTabEvents(lesson.tab, lesson);
-  if (tabEvents.length) {
-    return tabEvents
-      .filter((event) => !event.isGhost)
-      .map((event, index) => ({
-        note: event.note,
-        midi: event.midi,
-        index,
-        isGhost: false,
-        expectedSource: "lesson-tab-fallback",
-        expectedStart: Number((event.expectedStart * (60 / lesson.tempo)).toFixed(3)),
-        expectedDuration: Number((Math.max(0.12, event.expectedDuration) * (60 / lesson.tempo)).toFixed(3))
-      }));
-  }
-  const stepBeats = lesson.expectedStepBeats || 1;
-  const durationBeats = lesson.expectedDurationBeats || Math.max(0.2, stepBeats * 0.85);
-  if (lesson.expectedNotes.length) {
-    const repeatedPattern = lesson.expectedNotes.length === 1;
-    const count = repeatedPattern ? Math.max(lesson.expectedCount || 1, 1) : lesson.expectedNotes.length;
-    return Array.from({ length: count }, (_, index) => ({
-      note: repeatedPattern ? lesson.expectedNotes[0] : lesson.expectedNotes[index],
-      midi: midiForNoteName(repeatedPattern ? lesson.expectedNotes[0] : lesson.expectedNotes[index]),
-      index,
-      expectedSource: "expected-notes",
-      expectedStart: Number((index * stepBeats * (60 / lesson.tempo)).toFixed(3)),
-      expectedDuration: Number((durationBeats * (60 / lesson.tempo)).toFixed(3))
-    }));
-  }
-  return detectedNotes.map((note, index) => ({
-    note: null,
-    midi: null,
-    index,
-    expectedSource: "detected-notes",
-    expectedStart: Number((index * stepBeats * (60 / lesson.tempo)).toFixed(3)),
-    expectedDuration: Number((durationBeats * (60 / lesson.tempo)).toFixed(3))
-  }));
-}
-
-function alignmentPitchCost(expected, actual) {
-  if (!actual || expected.midi === null || expected.midi === undefined) return 0;
-  const comparablePitch = comparisonPitch(actual, expected.midi);
-  if (!Number.isFinite(comparablePitch.midiFloat)) return 4;
-  const semitoneDistance = Math.abs(comparablePitch.midiFloat - expected.midi);
-  const octavePenalty = comparablePitch.octaveCorrected ? 0.35 : 0;
-  return Math.min(4, semitoneDistance) + octavePenalty;
-}
-
-function notePairStatus({ actual, expected, reliability, comparablePitch, centsError }) {
-  if (!actual) return "missing";
-  if (expected.isGhost) return reliability.reliable ? "ghost" : "unclear";
-  if (!expected.note) return reliability.reliable ? "detected" : "unclear";
-  if (!Number.isFinite(centsError)) return "wrong";
-  if (Math.abs(centsError) > 50) return "wrong";
-  if (comparablePitch.octaveCorrected) return "octave";
-  if (!reliability.reliable) return "unclear";
-  if (Math.abs(centsError) <= 50) return comparablePitch.octaveCorrected ? "octave" : "correct";
-  return "wrong";
-}
-
-function compareWithReference(lesson, notes) {
-  const expectedEvents = buildExpectedEvents(lesson, notes);
-  const beatDuration = 60 / lesson.tempo;
-  const timingOffset = timingOffsetFor(expectedEvents, notes);
-  const referenceCount = expectedEvents.length;
-  const actualCount = notes.length;
-
-  if (!referenceCount) {
-    return {
-      expectedEvents,
-      pairs: [],
-      timingOffsetMs: Math.round(timingOffset * 1000),
-      missingNotes: 0,
-      extraNotes: actualCount,
-      unmatchedActualIndexes: notes.map((_, index) => index),
-      extraEvents: notes.map((note, index) => ({ index, note })),
-      alignmentCost: 0,
-      alignmentMethod: "reference-dtw"
-    };
-  }
-
-  const missingCost = 2.8;
-  const extraCost = 1.35;
-  const maxWarpSeconds = Math.max(0.7, beatDuration * 1.35);
-  const dp = Array.from({ length: referenceCount + 1 }, () => new Array(actualCount + 1).fill(Infinity));
-  const back = Array.from({ length: referenceCount + 1 }, () => new Array(actualCount + 1).fill(null));
-  dp[0][0] = 0;
-
-  for (let refIndex = 1; refIndex <= referenceCount; refIndex += 1) {
-    dp[refIndex][0] = dp[refIndex - 1][0] + missingCost;
-    back[refIndex][0] = "missing";
-  }
-  for (let actualIndex = 1; actualIndex <= actualCount; actualIndex += 1) {
-    dp[0][actualIndex] = dp[0][actualIndex - 1] + extraCost;
-    back[0][actualIndex] = "extra";
-  }
-
-  function localMatchCost(refIndex, actualIndex) {
-    const expected = expectedEvents[refIndex];
-    const actual = notes[actualIndex];
-    const adjustedStart = expected.expectedStart + timingOffset;
-    const onsetDistance = Math.abs(actual.start - adjustedStart);
-    const timeCost = Math.min(4.5, onsetDistance / Math.max(0.16, beatDuration * 0.55));
-    const warpPenalty = onsetDistance > maxWarpSeconds ? (onsetDistance - maxWarpSeconds) / beatDuration * 3 : 0;
-    const pitchCost = alignmentPitchCost(expected, actual) * 0.85;
-    const indexCost = Math.abs(refIndex - actualIndex) * 0.05;
-    const reliability = noteReliability(actual, beatDuration);
-    const reliabilityCost = reliability.reliable ? 0 : 0.45;
-    return timeCost + warpPenalty + pitchCost + indexCost + reliabilityCost;
-  }
-
-  for (let refIndex = 1; refIndex <= referenceCount; refIndex += 1) {
-    for (let actualIndex = 1; actualIndex <= actualCount; actualIndex += 1) {
-      const matchCost = dp[refIndex - 1][actualIndex - 1] + localMatchCost(refIndex - 1, actualIndex - 1);
-      const omitCost = dp[refIndex - 1][actualIndex] + missingCost;
-      const insertCost = dp[refIndex][actualIndex - 1] + extraCost;
-      const bestCost = Math.min(matchCost, omitCost, insertCost);
-      dp[refIndex][actualIndex] = bestCost;
-      if (bestCost === matchCost) back[refIndex][actualIndex] = "match";
-      else if (bestCost === omitCost) back[refIndex][actualIndex] = "missing";
-      else back[refIndex][actualIndex] = "extra";
-    }
-  }
-
-  const matchedActualByExpected = new Map();
-  const omittedExpectedIndexes = new Set();
-  const extraActualIndexes = new Set();
-  let refCursor = referenceCount;
-  let actualCursor = actualCount;
-  while (refCursor > 0 || actualCursor > 0) {
-    const operation = back[refCursor][actualCursor];
-    if (operation === "match") {
-      matchedActualByExpected.set(refCursor - 1, actualCursor - 1);
-      refCursor -= 1;
-      actualCursor -= 1;
-    } else if (operation === "missing") {
-      omittedExpectedIndexes.add(refCursor - 1);
-      refCursor -= 1;
-    } else if (operation === "extra") {
-      extraActualIndexes.add(actualCursor - 1);
-      actualCursor -= 1;
-    } else {
-      break;
-    }
-  }
-
-  const matchedActualIndexes = new Set([...matchedActualByExpected.values()]);
-  for (let actualIndex = 0; actualIndex < actualCount; actualIndex += 1) {
-    if (!matchedActualIndexes.has(actualIndex)) extraActualIndexes.add(actualIndex);
-  }
-
-  const pairs = expectedEvents.map((expected, index) => {
-    const actualIndex = matchedActualByExpected.has(index) ? matchedActualByExpected.get(index) : null;
-    const actual = actualIndex !== null ? notes[actualIndex] : null;
-    const adjustedStart = expected.expectedStart + timingOffset;
-    const reliability = actual ? noteReliability(actual, beatDuration) : { reliable: false, problems: ["sin nota detectada"] };
-    const comparablePitch = comparisonPitch(actual, expected.midi);
-    const centsError = actual && expected.midi !== null
-      ? Number(((comparablePitch.midiFloat - expected.midi) * 100).toFixed(1))
-      : null;
-    const onsetErrorMs = actual ? Math.round(((actual.start - adjustedStart) * 1000)) : null;
-    const durationErrorMs = actual ? Math.round((actual.duration - expected.expectedDuration) * 1000) : null;
-    const status = notePairStatus({ actual, expected, reliability, comparablePitch, centsError });
-    const pitchWithinTolerance = expected.note && Number.isFinite(centsError) && Math.abs(centsError) <= 50;
-    const noteCorrect = actual
-      ? (expected.note ? pitchWithinTolerance : reliability.reliable)
-      : false;
-    return {
-      index,
-      actualIndex,
-      expectedNote: expected.note,
-      expectedIsGhost: Boolean(expected.isGhost),
-      expectedSource: expected.expectedSource || "unknown",
-      detectedNote: actual?.note || null,
-      comparedNote: comparablePitch.note,
-      octaveCorrected: comparablePitch.octaveCorrected,
-      status,
-      centsError,
-      intonationCents: actual ? actual.cents ?? null : null,
-      pitchStabilityCents: actual ? actual.stability ?? null : null,
-      pitchConfidence: actual ? actual.confidence ?? null : null,
-      reliable: reliability.reliable,
-      reliabilityProblems: reliability.problems,
-      onsetErrorMs,
-      durationErrorMs,
-      expectedStartMs: Math.round(adjustedStart * 1000),
-      rawExpectedStartMs: Math.round(expected.expectedStart * 1000),
-      expectedDurationMs: Math.round(expected.expectedDuration * 1000),
-      noteCorrect
-    };
-  });
-
-  const unmatchedActualIndexes = notes.map((_, index) => index).filter((index) => !matchedActualIndexes.has(index));
-  return {
-    expectedEvents,
-    pairs,
-    timingOffsetMs: Math.round(timingOffset * 1000),
-    missingNotes: pairs.filter((pair) => !pair.detectedNote).length,
-    extraNotes: unmatchedActualIndexes.length,
-    unmatchedActualIndexes,
-    omittedEvents: [...omittedExpectedIndexes].sort((a, b) => a - b).map((index) => expectedEvents[index]),
-    extraEvents: unmatchedActualIndexes.map((index) => ({ index, note: notes[index] })),
-    alignmentCost: Number((dp[referenceCount][actualCount] || 0).toFixed(3)),
-    alignmentMethod: "reference-dtw"
-  };
-}
-
-function compareToLesson(lesson, notes) {
-  return compareWithReference(lesson, notes);
-}
-
 function scoreAnalysis(lesson, notes, points, onsets = [], audioStats = {}, robustComparison = null) {
   return scoreAnalysisCore(lesson, notes, points, onsets, audioStats, robustComparison, {
-    compareToLesson,
+    compareToLesson: compareWithReference,
     estimateTempo
   });
 }
@@ -1451,10 +957,7 @@ async function handleAnalyze(request, response, url) {
     robustComparison
   };
 
-  analysis.scores.Notas = Math.round(robustComparison.metrics.accuracy * 100);
   analysis.metrics.coverage = Number((robustComparison.metrics.coverage || 0).toFixed(3));
-  analysis.metrics.completion = Math.round((robustComparison.metrics.coverage || 0) * 100);
-  analysis.metrics.extraNotes = robustComparison.metrics.extraNotes;
   analysis.metrics.windowApplied = Boolean(robustComparison.metrics.windowApplied);
   analysis.metrics.evaluatedDurationSec = Number.isFinite(robustWindowStart) && Number.isFinite(robustWindowEnd)
     ? Number(((robustWindowEnd - robustWindowStart) / 1000).toFixed(3))
@@ -1480,11 +983,12 @@ async function handleAnalyze(request, response, url) {
           }
         });
         history = Array.isArray(rows) ? rows : [];
-      } catch (err) {
+    } catch (err) {
         console.error("Error recuperando historial Supabase:", err);
       }
     } else if (DEMO_MODE) {
-      history = (appState.submissions || [])
+      const localState = await loadState();
+      history = (localState.submissions || [])
         .filter(s => s.studentId === actor.id && s.lessonIndex === lessonIndex)
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
         .slice(0, 5);
@@ -1587,21 +1091,11 @@ async function handleBootstrap(request, response, url) {
   }
   const state = await loadState();
   if (DEMO_MODE) {
-    const activeUserId = url.searchParams.get("userId") || "";
-    if (!activeUserId) {
-      sendJson(response, 200, {
-        users: state.users,
-        activeUser: null,
-        studentCount: getStudentIds(state).length,
-        studentState: null,
-        teacherState: {
-          submissions: [],
-          assignedStudents: [],
-          availableStudents: []
-        }
-      });
-      return;
-    }
+    const requestedUserId = url.searchParams.get("userId") || "";
+    const fallbackUser = state.users.find((user) => user.role === "student") || state.users[0] || null;
+    const activeUserId = requestedUserId || fallbackUser?.id || "";
+    sendJson(response, 200, buildBootstrap(state, activeUserId));
+    return;
   }
   const fallbackUser = state.users.find((user) => user.role === "student") || state.users[0];
   const activeUserId = url.searchParams.get("userId") || fallbackUser?.id;
@@ -2147,7 +1641,7 @@ function createAppServer() {
 
 function startServer(port = PORT) {
   const server = createAppServer();
-  server.listen(port, "127.0.0.1", () => {
+  server.listen(port, () => {
     console.log(`Bajo Coach IA disponible en http://127.0.0.1:${port}`);
   });
   return server;

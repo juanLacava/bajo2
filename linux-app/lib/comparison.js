@@ -1,14 +1,10 @@
-function median(values) {
-  if (!values.length) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
-}
+import { median, average } from "./utils.js";
+import { noteNameForMidi } from "./utils.js";
+import { buildExpectedEvents, timingOffsetFor } from "./lesson-analysis.js";
 
-function average(values) {
-  if (!values.length) return 0;
-  return values.reduce((sum, value) => sum + value, 0) / values.length;
-}
+const EXACT_PITCH_TOLERANCE = 0.95;
+const NEAR_PITCH_TOLERANCE = 1.35;
+const MIN_PARTIAL_CONFIDENCE = 0.25;
 
 function acceptedReferencePitches(event) {
   if (Array.isArray(event.acceptedPitches) && event.acceptedPitches.length) {
@@ -17,11 +13,7 @@ function acceptedReferencePitches(event) {
   return Number.isFinite(event.pitch) ? [event.pitch] : [];
 }
 
-const EXACT_PITCH_TOLERANCE = 0.95;
-const NEAR_PITCH_TOLERANCE = 1.35;
-const MIN_PARTIAL_CONFIDENCE = 0.25;
-
-function pitchMatch(refEvent, studentPitch) {
+export function pitchMatch(refEvent, studentPitch) {
   if (!Number.isFinite(studentPitch)) return { distance: Infinity, exact: false, pitchClass: false };
   const accepted = acceptedReferencePitches(refEvent);
   if (!accepted.length) return { distance: Infinity, exact: false, pitchClass: false };
@@ -35,7 +27,7 @@ function pitchMatch(refEvent, studentPitch) {
   return { distance, exact: distance <= EXACT_PITCH_TOLERANCE, near: distance <= NEAR_PITCH_TOLERANCE, pitchClass };
 }
 
-function isReliableStudentEvent(event) {
+export function isReliableStudentEvent(event) {
   if (!event) return false;
   if (Number.isFinite(event.confidence) && event.confidence < 0.45) return false;
   if (Number.isFinite(event.samples) && event.samples < 4) return false;
@@ -49,7 +41,222 @@ function allowsPartialCredit(event) {
   return true;
 }
 
-function compareWithReferenceDTW(refEvents, stuEvents, options = {}) {
+// ─── helpers for compareWithReference ──────────────────────────────────────
+
+export function pitchClassDistance(a, b) {
+  const raw = Math.abs((((a - b) % 12) + 12) % 12);
+  return Math.min(raw, 12 - raw);
+}
+
+export function comparisonPitch(actual, expectedMidi) {
+  if (!actual || expectedMidi === null || expectedMidi === undefined) {
+    return {
+      midiFloat: actual?.midiFloat ?? actual?.midi ?? null,
+      midi: actual?.midi ?? null,
+      note: actual?.note || null,
+      octaveCorrected: false
+    };
+  }
+  const actualMidiFloat = actual.midiFloat ?? actual.midi;
+  if (!Number.isFinite(actualMidiFloat)) {
+    return { midiFloat: actual?.midi ?? null, midi: actual?.midi ?? null, note: actual?.note || null, octaveCorrected: false };
+  }
+  const candidates = [-24, -12, 0, 12, 24].map((shift) => actualMidiFloat + shift);
+  const best = candidates
+    .map((midiFloat) => ({ midiFloat, distance: Math.abs(midiFloat - expectedMidi) }))
+    .sort((a, b) => a.distance - b.distance)[0];
+  const originalPitchClassDistance = pitchClassDistance(Math.round(actualMidiFloat), expectedMidi);
+  const octaveCorrected = best.distance <= 0.55
+    && Math.abs(best.midiFloat - actualMidiFloat) >= 11.5
+    && originalPitchClassDistance <= 1;
+  const midiFloat = octaveCorrected ? best.midiFloat : actualMidiFloat;
+  return { midiFloat, midi: Math.round(midiFloat), note: noteNameForMidi(midiFloat), octaveCorrected };
+}
+
+export function noteReliability(note, beatDuration = 0.75) {
+  const problems = [];
+  const minimumUsefulDuration = Math.min(0.08, Math.max(0.045, beatDuration * 0.12));
+  if (!note) problems.push("sin nota detectada");
+  if (note && note.duration < minimumUsefulDuration) problems.push("duracion demasiado corta");
+  if (note && note.samples < 4) problems.push("pocas muestras de pitch");
+  if (note && Number.isFinite(note.confidence) && note.confidence < 0.58) problems.push("pitch poco consistente");
+  if (note && Number.isFinite(note.stability) && note.stability > 80) problems.push("afinacion inestable");
+  if (note?.requiresAttack && note.attackMatched === false) problems.push("sin ataque claro");
+  return { reliable: problems.length === 0, problems };
+}
+
+function alignmentPitchCost(expected, actual) {
+  if (!actual || expected.midi === null || expected.midi === undefined) return 0;
+  const comparable = comparisonPitch(actual, expected.midi);
+  if (!Number.isFinite(comparable.midiFloat)) return 4;
+  const semitoneDistance = Math.abs(comparable.midiFloat - expected.midi);
+  const octavePenalty = comparable.octaveCorrected ? 0.35 : 0;
+  return Math.min(4, semitoneDistance) + octavePenalty;
+}
+
+function notePairStatus({ actual, expected, reliability, comparablePitch, centsError }) {
+  if (!actual) return "missing";
+  if (expected.isGhost) return reliability.reliable ? "ghost" : "unclear";
+  if (!expected.note) return reliability.reliable ? "detected" : "unclear";
+  if (!Number.isFinite(centsError)) return "wrong";
+  if (Math.abs(centsError) > 50) return "wrong";
+  if (comparablePitch.octaveCorrected) return "octave";
+  if (!reliability.reliable) return "unclear";
+  return comparablePitch.octaveCorrected ? "octave" : "correct";
+}
+
+// ─── legacy full-DTW comparison (used by scoreAnalysis legacy path) ─────────
+
+export function compareWithReference(lesson, notes) {
+  const expectedEvents = buildExpectedEvents(lesson, notes);
+  const beatDuration = 60 / lesson.tempo;
+  const timingOffset = timingOffsetFor(expectedEvents, notes);
+  const referenceCount = expectedEvents.length;
+  const actualCount = notes.length;
+
+  if (!referenceCount) {
+    return {
+      expectedEvents,
+      pairs: [],
+      timingOffsetMs: Math.round(timingOffset * 1000),
+      missingNotes: 0,
+      extraNotes: actualCount,
+      unmatchedActualIndexes: notes.map((_, index) => index),
+      extraEvents: notes.map((note, index) => ({ index, note })),
+      alignmentCost: 0,
+      alignmentMethod: "reference-dtw"
+    };
+  }
+
+  const missingCost = 2.8;
+  const extraCost = 1.35;
+  const maxWarpSeconds = Math.max(0.7, beatDuration * 1.35);
+  const dp = Array.from({ length: referenceCount + 1 }, () => new Array(actualCount + 1).fill(Infinity));
+  const back = Array.from({ length: referenceCount + 1 }, () => new Array(actualCount + 1).fill(null));
+  dp[0][0] = 0;
+
+  for (let refIndex = 1; refIndex <= referenceCount; refIndex += 1) {
+    dp[refIndex][0] = dp[refIndex - 1][0] + missingCost;
+    back[refIndex][0] = "missing";
+  }
+  for (let actualIndex = 1; actualIndex <= actualCount; actualIndex += 1) {
+    dp[0][actualIndex] = dp[0][actualIndex - 1] + extraCost;
+    back[0][actualIndex] = "extra";
+  }
+
+  function localMatchCost(refIndex, actualIndex) {
+    const expected = expectedEvents[refIndex];
+    const actual = notes[actualIndex];
+    const adjustedStart = expected.expectedStart + timingOffset;
+    const onsetDistance = Math.abs(actual.start - adjustedStart);
+    const timeCost = Math.min(4.5, onsetDistance / Math.max(0.16, beatDuration * 0.55));
+    const warpPenalty = onsetDistance > maxWarpSeconds ? (onsetDistance - maxWarpSeconds) / beatDuration * 3 : 0;
+    const pitchCost = alignmentPitchCost(expected, actual) * 0.85;
+    const indexCost = Math.abs(refIndex - actualIndex) * 0.05;
+    const reliability = noteReliability(actual, beatDuration);
+    const reliabilityCost = reliability.reliable ? 0 : 0.45;
+    return timeCost + warpPenalty + pitchCost + indexCost + reliabilityCost;
+  }
+
+  for (let refIndex = 1; refIndex <= referenceCount; refIndex += 1) {
+    for (let actualIndex = 1; actualIndex <= actualCount; actualIndex += 1) {
+      const matchCost = dp[refIndex - 1][actualIndex - 1] + localMatchCost(refIndex - 1, actualIndex - 1);
+      const omitCost = dp[refIndex - 1][actualIndex] + missingCost;
+      const insertCost = dp[refIndex][actualIndex - 1] + extraCost;
+      const bestCost = Math.min(matchCost, omitCost, insertCost);
+      dp[refIndex][actualIndex] = bestCost;
+      if (bestCost === matchCost) back[refIndex][actualIndex] = "match";
+      else if (bestCost === omitCost) back[refIndex][actualIndex] = "missing";
+      else back[refIndex][actualIndex] = "extra";
+    }
+  }
+
+  const matchedActualByExpected = new Map();
+  const omittedExpectedIndexes = new Set();
+  const extraActualIndexes = new Set();
+  let refCursor = referenceCount;
+  let actualCursor = actualCount;
+  while (refCursor > 0 || actualCursor > 0) {
+    const operation = back[refCursor][actualCursor];
+    if (operation === "match") {
+      matchedActualByExpected.set(refCursor - 1, actualCursor - 1);
+      refCursor -= 1;
+      actualCursor -= 1;
+    } else if (operation === "missing") {
+      omittedExpectedIndexes.add(refCursor - 1);
+      refCursor -= 1;
+    } else if (operation === "extra") {
+      extraActualIndexes.add(actualCursor - 1);
+      actualCursor -= 1;
+    } else {
+      break;
+    }
+  }
+
+  const matchedActualIndexes = new Set([...matchedActualByExpected.values()]);
+  for (let actualIndex = 0; actualIndex < actualCount; actualIndex += 1) {
+    if (!matchedActualIndexes.has(actualIndex)) extraActualIndexes.add(actualIndex);
+  }
+
+  const pairs = expectedEvents.map((expected, index) => {
+    const actualIndex = matchedActualByExpected.has(index) ? matchedActualByExpected.get(index) : null;
+    const actual = actualIndex !== null ? notes[actualIndex] : null;
+    const adjustedStart = expected.expectedStart + timingOffset;
+    const reliability = actual
+      ? noteReliability(actual, beatDuration)
+      : { reliable: false, problems: ["sin nota detectada"] };
+    const comparable = comparisonPitch(actual, expected.midi);
+    const centsError = actual && expected.midi !== null
+      ? Number(((comparable.midiFloat - expected.midi) * 100).toFixed(1))
+      : null;
+    const onsetErrorMs = actual ? Math.round((actual.start - adjustedStart) * 1000) : null;
+    const durationErrorMs = actual ? Math.round((actual.duration - expected.expectedDuration) * 1000) : null;
+    const status = notePairStatus({ actual, expected, reliability, comparablePitch: comparable, centsError });
+    const pitchWithinTolerance = expected.note && Number.isFinite(centsError) && Math.abs(centsError) <= 50;
+    const noteCorrect = actual ? (expected.note ? pitchWithinTolerance : reliability.reliable) : false;
+    return {
+      index,
+      actualIndex,
+      expectedNote: expected.note,
+      expectedIsGhost: Boolean(expected.isGhost),
+      expectedSource: expected.expectedSource || "unknown",
+      detectedNote: actual?.note || null,
+      comparedNote: comparable.note,
+      octaveCorrected: comparable.octaveCorrected,
+      status,
+      centsError,
+      intonationCents: actual ? actual.cents ?? null : null,
+      pitchStabilityCents: actual ? actual.stability ?? null : null,
+      pitchConfidence: actual ? actual.confidence ?? null : null,
+      reliable: reliability.reliable,
+      reliabilityProblems: reliability.problems,
+      onsetErrorMs,
+      durationErrorMs,
+      expectedStartMs: Math.round(adjustedStart * 1000),
+      rawExpectedStartMs: Math.round(expected.expectedStart * 1000),
+      expectedDurationMs: Math.round(expected.expectedDuration * 1000),
+      noteCorrect
+    };
+  });
+
+  const unmatchedActualIndexes = notes.map((_, index) => index).filter((index) => !matchedActualIndexes.has(index));
+  return {
+    expectedEvents,
+    pairs,
+    timingOffsetMs: Math.round(timingOffset * 1000),
+    missingNotes: pairs.filter((pair) => !pair.detectedNote).length,
+    extraNotes: unmatchedActualIndexes.length,
+    unmatchedActualIndexes,
+    omittedEvents: [...omittedExpectedIndexes].sort((a, b) => a - b).map((index) => expectedEvents[index]),
+    extraEvents: unmatchedActualIndexes.map((index) => ({ index, note: notes[index] })),
+    alignmentCost: Number((dp[referenceCount][actualCount] || 0).toFixed(3)),
+    alignmentMethod: "reference-dtw"
+  };
+}
+
+// ─── robust DTW + window search ─────────────────────────────────────────────
+
+export function compareWithReferenceDTW(refEvents, stuEvents, options = {}) {
   const {
     pitchWeight = 1.0,
     timeWeight = 0.005,
@@ -165,6 +372,7 @@ function compareWithReferenceDTW(refEvents, stuEvents, options = {}) {
       }
     } else {
       state = "omitida";
+      points = stuEvents.length ? 0.12 : 0;
     }
 
     weightedScore += points;
@@ -197,7 +405,7 @@ function compareWithReferenceDTW(refEvents, stuEvents, options = {}) {
   };
 }
 
-function compareWithBestReferenceWindow(refEvents, stuEvents, options = {}) {
+export function compareWithBestReferenceWindow(refEvents, stuEvents, options = {}) {
   const R = refEvents.length;
   const S = stuEvents.length;
   if (R === 0 || S === 0 || S <= R) return compareWithReferenceDTW(refEvents, stuEvents, options);
@@ -241,10 +449,3 @@ function compareWithBestReferenceWindow(refEvents, stuEvents, options = {}) {
     }
   };
 }
-
-export {
-  compareWithBestReferenceWindow,
-  compareWithReferenceDTW,
-  isReliableStudentEvent,
-  pitchMatch
-};

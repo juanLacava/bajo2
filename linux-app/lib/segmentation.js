@@ -1,9 +1,4 @@
-function median(values) {
-  if (!values.length) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
-}
+import { median, clamp, midiForNoteName } from "./utils.js";
 
 function mode(values) {
   const counts = new Map();
@@ -11,33 +6,11 @@ function mode(values) {
   return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
 }
 
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
-
 function stdDeviation(values) {
   if (values.length < 2) return 0;
   const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
   const variance = values.reduce((sum, value) => sum + ((value - mean) ** 2), 0) / values.length;
   return Math.sqrt(variance);
-}
-
-function midiForNoteName(note) {
-  if (!note) return null;
-  const match = String(note).trim().match(/^([A-G])(#?)(-?\d+)$/);
-  if (!match) return null;
-  const [, base, sharp, octaveRaw] = match;
-  const octave = Number(octaveRaw);
-  const pitchClass = {
-    C: 0,
-    D: 2,
-    E: 4,
-    F: 5,
-    G: 7,
-    A: 9,
-    B: 11
-  }[base] + (sharp ? 1 : 0);
-  return (octave + 1) * 12 + pitchClass;
 }
 
 function requireFrequencyToPitch(dependencies = {}) {

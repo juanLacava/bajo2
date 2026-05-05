@@ -1,25 +1,4 @@
-function average(values) {
-  if (!values.length) return 0;
-  return values.reduce((sum, value) => sum + value, 0) / values.length;
-}
-
-function midiForNoteName(note) {
-  if (!note) return null;
-  const match = String(note).trim().match(/^([A-G])(#?)(-?\d+)$/);
-  if (!match) return null;
-  const [, base, sharp, octaveRaw] = match;
-  const octave = Number(octaveRaw);
-  const pitchClass = {
-    C: 0,
-    D: 2,
-    E: 4,
-    F: 5,
-    G: 7,
-    A: 9,
-    B: 11
-  }[base] + (sharp ? 1 : 0);
-  return (octave + 1) * 12 + pitchClass;
-}
+import { average, midiForNoteName } from "./utils.js";
 
 function scoreAverage(scores) {
   return Math.round(

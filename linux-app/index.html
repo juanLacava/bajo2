@@ -99,7 +99,13 @@
             <button id="mark-approved" class="icon-button" type="button" title="Aprobar clase">✓</button>
           </div>
 
-          <div class="lesson-grid">
+          <div class="theory-nav">
+            <button id="view-instrument" class="view-tab is-active" type="button">Bajo Eléctrico</button>
+            <button id="view-theory" class="view-tab" type="button">Teoría Musical</button>
+          </div>
+
+          <!-- SECCION INSTRUMENTO -->
+          <div id="instrument-content" class="lesson-grid">
             <article class="info-block">
               <h3>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
@@ -113,32 +119,6 @@
                 Contenido
               </h3>
               <ul id="lesson-content"></ul>
-            </article>
-            <article class="info-block theory-block">
-              <h3>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg>
-                <span id="theory-heading">Teoría musical paralela</span>
-              </h3>
-              <p id="theory-title" class="theory-title"></p>
-              <p id="theory-goal"></p>
-              <div class="theory-grid">
-                <div>
-                  <strong id="theory-concepts-label">Conceptos</strong>
-                  <ul id="theory-concepts"></ul>
-                </div>
-                <div>
-                  <strong id="theory-apply-label">Aplicación al bajo</strong>
-                  <p id="theory-apply"></p>
-                </div>
-                <div>
-                  <strong id="theory-ear-label">Oído y ritmo</strong>
-                  <p id="theory-ear"></p>
-                </div>
-                <div>
-                  <strong id="theory-assignment-label">Mini tarea</strong>
-                  <p id="theory-assignment"></p>
-                </div>
-              </div>
             </article>
             <article class="info-block">
               <h3>
@@ -250,10 +230,53 @@
                   <p id="lesson-rhythm"></p>
                 </div>
                 <div>
-                  <strong>Digitacion sugerida</strong>
+                  <strong>Digitacion</strong>
                   <p id="lesson-fingering"></p>
                 </div>
               </div>
+            </article>
+          </div>
+
+          <div id="theory-content" class="lesson-grid" hidden>
+            <article class="info-block tab-block">
+              <h3 id="theory-heading">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+                Teoria musical
+              </h3>
+              <p id="theory-title" class="theory-title"></p>
+              <p id="theory-goal" style="font-style: italic; color: var(--muted); margin-bottom: 15px;"></p>
+            </article>
+
+            <article class="info-block">
+              <h3 id="theory-concepts-label">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                Conceptos clave
+              </h3>
+              <ul id="theory-concepts"></ul>
+            </article>
+
+            <article class="info-block">
+              <h3 id="theory-apply-label">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                Aplicacion al bajo
+              </h3>
+              <p id="theory-apply"></p>
+            </article>
+
+            <article class="info-block">
+              <h3 id="theory-ear-label">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10s3-3 3-8"/><path d="M22 10s-3-3-3-8"/><path d="M14 2c1.2 1.2 1.4 2.7 1.4 4.6 0 1.9-.2 3.4-1.4 4.6"/><path d="M10 2c-1.2 1.2-1.4 2.7-1.4 4.6 0 1.9.2 3.4 1.4 4.6"/><path d="M2 10h20"/><path d="M7 10v4a5 5 0 0 0 10 0v-4"/></svg>
+                Entrenamiento auditivo
+              </h3>
+              <p id="theory-ear"></p>
+            </article>
+
+            <article class="info-block">
+              <h3 id="theory-assignment-label">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+                Tarea teorica
+              </h3>
+              <p id="theory-assignment"></p>
             </article>
           </div>
 
@@ -393,6 +416,6 @@
     </main>
 
     <script defer src="https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/alphaTab.min.js"></script>
-    <script type="module" src="app.js?v=theory-20260430"></script>
+    <script type="module" src="app.js?v=ui-20260430-2"></script>
   </body>
 </html>

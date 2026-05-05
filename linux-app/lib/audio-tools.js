@@ -1,18 +1,22 @@
 import { spawn } from "node:child_process";
 
-function runCommand(command, args) {
+function runCommand(command, args, { timeoutMs = 0 } = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { stdio: ["ignore", "pipe", "pipe"] });
     let stdout = "";
     let stderr = "";
-    child.stdout.on("data", (data) => {
-      stdout += data.toString();
-    });
-    child.stderr.on("data", (data) => {
-      stderr += data.toString();
-    });
-    child.on("error", reject);
+    let timer = null;
+    if (timeoutMs > 0) {
+      timer = setTimeout(() => {
+        child.kill();
+        reject(new Error(`${command} timeout after ${timeoutMs}ms`));
+      }, timeoutMs);
+    }
+    child.stdout.on("data", (data) => { stdout += data.toString(); });
+    child.stderr.on("data", (data) => { stderr += data.toString(); });
+    child.on("error", (err) => { if (timer) clearTimeout(timer); reject(err); });
     child.on("close", (code) => {
+      if (timer) clearTimeout(timer);
       if (code === 0) resolve({ stdout, stderr });
       else reject(new Error(`${command} fallo con codigo ${code}: ${stderr}`));
     });
@@ -70,7 +74,7 @@ async function detectOnsetsWithMethod(wavPath, method, threshold = null) {
   try {
     const args = ["onset", "-i", wavPath, "-m", method, "-s", "-60", "-M", "80ms"];
     if (threshold !== null) args.push("-t", String(threshold));
-    const { stdout } = await runCommand("aubio", args);
+    const { stdout } = await runCommand("aubio", args, { timeoutMs: 15000 });
     return parseAubioTimes(stdout);
   } catch {
     return [];
@@ -79,7 +83,7 @@ async function detectOnsetsWithMethod(wavPath, method, threshold = null) {
 
 async function detectNoteOnsets(wavPath) {
   try {
-    const { stdout } = await runCommand("aubio", ["notes", "-i", wavPath, "-s", "-60", "-d", "10", "-T", "seconds"]);
+    const { stdout } = await runCommand("aubio", ["notes", "-i", wavPath, "-s", "-60", "-d", "10", "-T", "seconds"], { timeoutMs: 15000 });
     return parseAubioTimes(stdout);
   } catch {
     return [];
