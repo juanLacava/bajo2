@@ -1,0 +1,1468 @@
+[
+  {
+    "lesson": 1,
+    "title": "Clase 1: Rol, afinacion y primer sonido",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 16
+    }
+  },
+  {
+    "lesson": 1,
+    "title": "Clase 1: Rol, afinacion y primer sonido",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 76,
+      "Duracion": 81,
+      "Limpieza": 96,
+      "Consistencia": 85,
+      "Groove": 95
+    },
+    "average": 89,
+    "coverage": 1,
+    "noteAccuracy": 69,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 11,
+      "incorrecta": 5
+    }
+  },
+  {
+    "lesson": 1,
+    "title": "Clase 1: Rol, afinacion y primer sonido",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 55,
+      "Notas": 21,
+      "Duracion": 55,
+      "Limpieza": 10,
+      "Consistencia": 44,
+      "Groove": 21
+    },
+    "average": 34,
+    "coverage": 0.938,
+    "noteAccuracy": 1,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 11,
+      "incorrecta": 4,
+      "omitida": 1
+    }
+  },
+  {
+    "lesson": 2,
+    "title": "Clase 2: Pulso, negras y silencios",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 94,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 13
+    }
+  },
+  {
+    "lesson": 2,
+    "title": "Clase 2: Pulso, negras y silencios",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 70,
+      "Duracion": 85,
+      "Limpieza": 96,
+      "Consistencia": 81,
+      "Groove": 95
+    },
+    "average": 88,
+    "coverage": 1,
+    "noteAccuracy": 62,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 8,
+      "incorrecta": 5
+    }
+  },
+  {
+    "lesson": 2,
+    "title": "Clase 2: Pulso, negras y silencios",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 19,
+      "Duracion": 82,
+      "Limpieza": 10,
+      "Consistencia": 49,
+      "Groove": 39
+    },
+    "average": 50,
+    "coverage": 0.769,
+    "noteAccuracy": 3,
+    "extraNotes": 1,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 10,
+      "omitida": 3
+    }
+  },
+  {
+    "lesson": 3,
+    "title": "Clase 3: Semitonos, mastil y lectura de tab",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 94
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 24
+    }
+  },
+  {
+    "lesson": 3,
+    "title": "Clase 3: Semitonos, mastil y lectura de tab",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 74,
+      "Duracion": 86,
+      "Limpieza": 96,
+      "Consistencia": 84,
+      "Groove": 95
+    },
+    "average": 89,
+    "coverage": 1,
+    "noteAccuracy": 67,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 16,
+      "incorrecta": 8
+    }
+  },
+  {
+    "lesson": 3,
+    "title": "Clase 3: Semitonos, mastil y lectura de tab",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 45,
+      "Notas": 22,
+      "Duracion": 73,
+      "Limpieza": 10,
+      "Consistencia": 31,
+      "Groove": 8
+    },
+    "average": 32,
+    "coverage": 0.833,
+    "noteAccuracy": 4,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 14,
+      "incorrecta": 5,
+      "octava": 1,
+      "omitida": 4
+    }
+  },
+  {
+    "lesson": 4,
+    "title": "Clase 4: Corcheas y ostinato basico",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 94
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 23
+    }
+  },
+  {
+    "lesson": 4,
+    "title": "Clase 4: Corcheas y ostinato basico",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 73,
+      "Duracion": 86,
+      "Limpieza": 96,
+      "Consistencia": 83,
+      "Groove": 94
+    },
+    "average": 88,
+    "coverage": 1,
+    "noteAccuracy": 65,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 15,
+      "incorrecta": 8
+    }
+  },
+  {
+    "lesson": 4,
+    "title": "Clase 4: Corcheas y ostinato basico",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 18,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 30
+    },
+    "average": 25,
+    "coverage": 0.696,
+    "noteAccuracy": 4,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 12,
+      "omitida": 7,
+      "incorrecta": 4
+    }
+  },
+  {
+    "lesson": 5,
+    "title": "Clase 5: Escala mayor y patron de dos compases",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 96,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 32
+    }
+  },
+  {
+    "lesson": 5,
+    "title": "Clase 5: Escala mayor y patron de dos compases",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 76,
+      "Duracion": 84,
+      "Limpieza": 96,
+      "Consistencia": 85,
+      "Groove": 94
+    },
+    "average": 89,
+    "coverage": 1,
+    "noteAccuracy": 69,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 22,
+      "incorrecta": 10
+    }
+  },
+  {
+    "lesson": 5,
+    "title": "Clase 5: Escala mayor y patron de dos compases",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 46,
+      "Notas": 17,
+      "Duracion": 68,
+      "Limpieza": 10,
+      "Consistencia": 27,
+      "Groove": 13
+    },
+    "average": 30,
+    "coverage": 0.5,
+    "noteAccuracy": 7,
+    "extraNotes": 1,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "incorrecta": 3,
+      "omitida": 16,
+      "dudosa": 12,
+      "cercana": 1
+    }
+  },
+  {
+    "lesson": 6,
+    "title": "Clase 6: Raiz, quinta y triadas",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 96,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 17
+    }
+  },
+  {
+    "lesson": 6,
+    "title": "Clase 6: Raiz, quinta y triadas",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 77,
+      "Duracion": 77,
+      "Limpieza": 96,
+      "Consistencia": 85,
+      "Groove": 95
+    },
+    "average": 88,
+    "coverage": 1,
+    "noteAccuracy": 71,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 12,
+      "incorrecta": 5
+    }
+  },
+  {
+    "lesson": 6,
+    "title": "Clase 6: Raiz, quinta y triadas",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 17,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 12
+    },
+    "average": 22,
+    "coverage": 0.588,
+    "noteAccuracy": 5,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 8,
+      "incorrecta": 2,
+      "omitida": 7
+    }
+  },
+  {
+    "lesson": 7,
+    "title": "Clase 7: Primera cancion con forma",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 96,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 94
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 25
+    }
+  },
+  {
+    "lesson": 7,
+    "title": "Clase 7: Primera cancion con forma",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 95,
+      "Notas": 73,
+      "Duracion": 88,
+      "Limpieza": 86,
+      "Consistencia": 80,
+      "Groove": 86
+    },
+    "average": 85,
+    "coverage": 0.96,
+    "noteAccuracy": 66,
+    "extraNotes": 1,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 16,
+      "incorrecta": 7,
+      "octava": 1,
+      "omitida": 1
+    }
+  },
+  {
+    "lesson": 7,
+    "title": "Clase 7: Primera cancion con forma",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 75,
+      "Notas": 19,
+      "Duracion": 82,
+      "Limpieza": 10,
+      "Consistencia": 41,
+      "Groove": 46
+    },
+    "average": 46,
+    "coverage": 0.76,
+    "noteAccuracy": 3,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 10,
+      "omitida": 6,
+      "incorrecta": 9
+    }
+  },
+  {
+    "lesson": 8,
+    "title": "Clase 8: Muting, duracion y limpieza",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 12
+    }
+  },
+  {
+    "lesson": 8,
+    "title": "Clase 8: Muting, duracion y limpieza",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 74,
+      "Duracion": 87,
+      "Limpieza": 96,
+      "Consistencia": 84,
+      "Groove": 95
+    },
+    "average": 89,
+    "coverage": 1,
+    "noteAccuracy": 67,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 8,
+      "incorrecta": 4
+    }
+  },
+  {
+    "lesson": 8,
+    "title": "Clase 8: Muting, duracion y limpieza",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 17,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 30
+    },
+    "average": 25,
+    "coverage": 0.583,
+    "noteAccuracy": 5,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 7,
+      "omitida": 5
+    }
+  },
+  {
+    "lesson": 9,
+    "title": "Clase 9: Blues, pentatonicas y pregunta-respuesta",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 23
+    }
+  },
+  {
+    "lesson": 9,
+    "title": "Clase 9: Blues, pentatonicas y pregunta-respuesta",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 83,
+      "Notas": 61,
+      "Duracion": 89,
+      "Limpieza": 70,
+      "Consistencia": 70,
+      "Groove": 74
+    },
+    "average": 75,
+    "coverage": 0.87,
+    "noteAccuracy": 54,
+    "extraNotes": 0,
+    "segmentation": "onset",
+    "statuses": {
+      "correcta": 12,
+      "omitida": 3,
+      "incorrecta": 8
+    }
+  },
+  {
+    "lesson": 9,
+    "title": "Clase 9: Blues, pentatonicas y pregunta-respuesta",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 77,
+      "Notas": 20,
+      "Duracion": 87,
+      "Limpieza": 10,
+      "Consistencia": 43,
+      "Groove": 39
+    },
+    "average": 46,
+    "coverage": 0.565,
+    "noteAccuracy": 10,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 5,
+      "omitida": 10,
+      "incorrecta": 7,
+      "correcta": 1
+    }
+  },
+  {
+    "lesson": 10,
+    "title": "Clase 10: Groove con bateria y bombo",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 94
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 21
+    }
+  },
+  {
+    "lesson": 10,
+    "title": "Clase 10: Groove con bateria y bombo",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 74,
+      "Duracion": 92,
+      "Limpieza": 96,
+      "Consistencia": 84,
+      "Groove": 95
+    },
+    "average": 90,
+    "coverage": 1,
+    "noteAccuracy": 67,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 14,
+      "incorrecta": 7
+    }
+  },
+  {
+    "lesson": 10,
+    "title": "Clase 10: Groove con bateria y bombo",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 55,
+      "Notas": 23,
+      "Duracion": 55,
+      "Limpieza": 10,
+      "Consistencia": 53,
+      "Groove": 30
+    },
+    "average": 38,
+    "coverage": 0.81,
+    "noteAccuracy": 7,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 12,
+      "incorrecta": 4,
+      "omitida": 4,
+      "correcta": 1
+    }
+  },
+  {
+    "lesson": 11,
+    "title": "Clase 11: Oido, canto y transcripcion corta",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 19
+    }
+  },
+  {
+    "lesson": 11,
+    "title": "Clase 11: Oido, canto y transcripcion corta",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 71,
+      "Duracion": 85,
+      "Limpieza": 96,
+      "Consistencia": 82,
+      "Groove": 94
+    },
+    "average": 88,
+    "coverage": 1,
+    "noteAccuracy": 63,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 12,
+      "incorrecta": 7
+    }
+  },
+  {
+    "lesson": 11,
+    "title": "Clase 11: Oido, canto y transcripcion corta",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 19,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 8
+    },
+    "average": 21,
+    "coverage": 0.737,
+    "noteAccuracy": 3,
+    "extraNotes": 1,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 12,
+      "omitida": 5,
+      "incorrecta": 2
+    }
+  },
+  {
+    "lesson": 12,
+    "title": "Clase 12: Proyecto integrador inicial",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 94
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 30
+    }
+  },
+  {
+    "lesson": 12,
+    "title": "Clase 12: Proyecto integrador inicial",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 74,
+      "Duracion": 88,
+      "Limpieza": 96,
+      "Consistencia": 84,
+      "Groove": 94
+    },
+    "average": 89,
+    "coverage": 1,
+    "noteAccuracy": 67,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 20,
+      "incorrecta": 10
+    }
+  },
+  {
+    "lesson": 12,
+    "title": "Clase 12: Proyecto integrador inicial",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 75,
+      "Notas": 22,
+      "Duracion": 88,
+      "Limpieza": 10,
+      "Consistencia": 43,
+      "Groove": 32
+    },
+    "average": 45,
+    "coverage": 0.767,
+    "noteAccuracy": 6,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 13,
+      "omitida": 7,
+      "incorrecta": 8,
+      "octava": 2
+    }
+  },
+  {
+    "lesson": 13,
+    "title": "Clase 13: Octavas, desplazamientos y registro",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 14
+    }
+  },
+  {
+    "lesson": 13,
+    "title": "Clase 13: Octavas, desplazamientos y registro",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 90,
+      "Notas": 71,
+      "Duracion": 86,
+      "Limpieza": 90,
+      "Consistencia": 77,
+      "Groove": 86
+    },
+    "average": 83,
+    "coverage": 0.929,
+    "noteAccuracy": 65,
+    "extraNotes": 1,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 9,
+      "incorrecta": 4,
+      "omitida": 1
+    }
+  },
+  {
+    "lesson": 13,
+    "title": "Clase 13: Octavas, desplazamientos y registro",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 16,
+      "Duracion": 53,
+      "Limpieza": 10,
+      "Consistencia": 49,
+      "Groove": 45
+    },
+    "average": 45,
+    "coverage": 0.5,
+    "noteAccuracy": 6,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 6,
+      "incorrecta": 1,
+      "omitida": 7
+    }
+  },
+  {
+    "lesson": 14,
+    "title": "Clase 14: Ghost notes y articulacion",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 96,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 9
+    }
+  },
+  {
+    "lesson": 14,
+    "title": "Clase 14: Ghost notes y articulacion",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 86,
+      "Notas": 74,
+      "Duracion": 83,
+      "Limpieza": 96,
+      "Consistencia": 79,
+      "Groove": 86
+    },
+    "average": 84,
+    "coverage": 1,
+    "noteAccuracy": 67,
+    "extraNotes": 0,
+    "segmentation": "onset",
+    "statuses": {
+      "correcta": 6,
+      "incorrecta": 3
+    }
+  },
+  {
+    "lesson": 14,
+    "title": "Clase 14: Ghost notes y articulacion",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 21,
+      "Duracion": 64,
+      "Limpieza": 10,
+      "Consistencia": 52,
+      "Groove": 49
+    },
+    "average": 49,
+    "coverage": 0.889,
+    "noteAccuracy": 1,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 6,
+      "incorrecta": 2,
+      "omitida": 1
+    }
+  },
+  {
+    "lesson": 15,
+    "title": "Clase 15: Escala menor natural",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 23
+    }
+  },
+  {
+    "lesson": 15,
+    "title": "Clase 15: Escala menor natural",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 73,
+      "Duracion": 86,
+      "Limpieza": 96,
+      "Consistencia": 83,
+      "Groove": 95
+    },
+    "average": 89,
+    "coverage": 1,
+    "noteAccuracy": 65,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 15,
+      "incorrecta": 8
+    }
+  },
+  {
+    "lesson": 15,
+    "title": "Clase 15: Escala menor natural",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 18,
+      "Duracion": 84,
+      "Limpieza": 10,
+      "Consistencia": 50,
+      "Groove": 39
+    },
+    "average": 50,
+    "coverage": 0.609,
+    "noteAccuracy": 6,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 8,
+      "omitida": 9,
+      "incorrecta": 5,
+      "cercana": 1
+    }
+  },
+  {
+    "lesson": 16,
+    "title": "Clase 16: Triadas diatonicas sobre progresiones",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 96,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 18
+    }
+  },
+  {
+    "lesson": 16,
+    "title": "Clase 16: Triadas diatonicas sobre progresiones",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 74,
+      "Duracion": 80,
+      "Limpieza": 96,
+      "Consistencia": 84,
+      "Groove": 95
+    },
+    "average": 88,
+    "coverage": 1,
+    "noteAccuracy": 67,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 12,
+      "incorrecta": 6
+    }
+  },
+  {
+    "lesson": 16,
+    "title": "Clase 16: Triadas diatonicas sobre progresiones",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 72,
+      "Notas": 21,
+      "Duracion": 86,
+      "Limpieza": 10,
+      "Consistencia": 41,
+      "Groove": 25
+    },
+    "average": 43,
+    "coverage": 0.778,
+    "noteAccuracy": 5,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 11,
+      "incorrecta": 2,
+      "omitida": 4,
+      "octava": 1
+    }
+  },
+  {
+    "lesson": 17,
+    "title": "Clase 17: Semicorcheas y subdivisiones",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 94
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 25
+    }
+  },
+  {
+    "lesson": 17,
+    "title": "Clase 17: Semicorcheas y subdivisiones",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 75,
+      "Duracion": 85,
+      "Limpieza": 96,
+      "Consistencia": 84,
+      "Groove": 94
+    },
+    "average": 89,
+    "coverage": 1,
+    "noteAccuracy": 68,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 17,
+      "incorrecta": 8
+    }
+  },
+  {
+    "lesson": 17,
+    "title": "Clase 17: Semicorcheas y subdivisiones",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 17,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 17
+    },
+    "average": 22,
+    "coverage": 0.64,
+    "noteAccuracy": 4,
+    "extraNotes": 1,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 12,
+      "omitida": 9,
+      "incorrecta": 4
+    }
+  },
+  {
+    "lesson": 18,
+    "title": "Clase 18: Slap inicial",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 14
+    }
+  },
+  {
+    "lesson": 18,
+    "title": "Clase 18: Slap inicial",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 90,
+      "Notas": 71,
+      "Duracion": 86,
+      "Limpieza": 90,
+      "Consistencia": 77,
+      "Groove": 86
+    },
+    "average": 83,
+    "coverage": 0.929,
+    "noteAccuracy": 65,
+    "extraNotes": 1,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 9,
+      "incorrecta": 4,
+      "omitida": 1
+    }
+  },
+  {
+    "lesson": 18,
+    "title": "Clase 18: Slap inicial",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 16,
+      "Duracion": 53,
+      "Limpieza": 10,
+      "Consistencia": 49,
+      "Groove": 46
+    },
+    "average": 45,
+    "coverage": 0.5,
+    "noteAccuracy": 6,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 6,
+      "incorrecta": 1,
+      "omitida": 7
+    }
+  },
+  {
+    "lesson": 19,
+    "title": "Clase 19: Walking bass y blues de 12 compases",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 96,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 27
+    }
+  },
+  {
+    "lesson": 19,
+    "title": "Clase 19: Walking bass y blues de 12 compases",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 74,
+      "Duracion": 93,
+      "Limpieza": 96,
+      "Consistencia": 84,
+      "Groove": 95
+    },
+    "average": 90,
+    "coverage": 1,
+    "noteAccuracy": 67,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 18,
+      "incorrecta": 9
+    }
+  },
+  {
+    "lesson": 19,
+    "title": "Clase 19: Walking bass y blues de 12 compases",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 70,
+      "Notas": 21,
+      "Duracion": 84,
+      "Limpieza": 10,
+      "Consistencia": 41,
+      "Groove": 30
+    },
+    "average": 43,
+    "coverage": 0.815,
+    "noteAccuracy": 4,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 11,
+      "octava": 1,
+      "incorrecta": 10,
+      "omitida": 5
+    }
+  },
+  {
+    "lesson": 20,
+    "title": "Clase 20: Lectura ritmica y figuras mixtas",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 95
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 23
+    }
+  },
+  {
+    "lesson": 20,
+    "title": "Clase 20: Lectura ritmica y figuras mixtas",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 73,
+      "Duracion": 84,
+      "Limpieza": 96,
+      "Consistencia": 83,
+      "Groove": 95
+    },
+    "average": 88,
+    "coverage": 1,
+    "noteAccuracy": 65,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 15,
+      "incorrecta": 8
+    }
+  },
+  {
+    "lesson": 20,
+    "title": "Clase 20: Lectura ritmica y figuras mixtas",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 30,
+      "Notas": 18,
+      "Duracion": 30,
+      "Limpieza": 10,
+      "Consistencia": 30,
+      "Groove": 21
+    },
+    "average": 23,
+    "coverage": 0.652,
+    "noteAccuracy": 4,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 10,
+      "omitida": 8,
+      "incorrecta": 5
+    }
+  },
+  {
+    "lesson": 21,
+    "title": "Clase 21: Construccion de lineas propias",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 94
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 25
+    }
+  },
+  {
+    "lesson": 21,
+    "title": "Clase 21: Construccion de lineas propias",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 75,
+      "Duracion": 87,
+      "Limpieza": 90,
+      "Consistencia": 82,
+      "Groove": 91
+    },
+    "average": 87,
+    "coverage": 0.96,
+    "noteAccuracy": 68,
+    "extraNotes": 1,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 17,
+      "incorrecta": 7,
+      "omitida": 1
+    }
+  },
+  {
+    "lesson": 21,
+    "title": "Clase 21: Construccion de lineas propias",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 80,
+      "Notas": 20,
+      "Duracion": 88,
+      "Limpieza": 10,
+      "Consistencia": 44,
+      "Groove": 46
+    },
+    "average": 48,
+    "coverage": 0.72,
+    "noteAccuracy": 5,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 8,
+      "omitida": 7,
+      "incorrecta": 9,
+      "cercana": 1
+    }
+  },
+  {
+    "lesson": 22,
+    "title": "Clase 22: Performance final avanzada",
+    "kind": "reference",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 100,
+      "Duracion": 95,
+      "Limpieza": 96,
+      "Consistencia": 97,
+      "Groove": 94
+    },
+    "average": 97,
+    "coverage": 1,
+    "noteAccuracy": 100,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 30
+    }
+  },
+  {
+    "lesson": 22,
+    "title": "Clase 22: Performance final avanzada",
+    "kind": "intermediate",
+    "scores": {
+      "Tiempo": 98,
+      "Notas": 74,
+      "Duracion": 94,
+      "Limpieza": 96,
+      "Consistencia": 84,
+      "Groove": 95
+    },
+    "average": 90,
+    "coverage": 1,
+    "noteAccuracy": 67,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "correcta": 20,
+      "incorrecta": 10
+    }
+  },
+  {
+    "lesson": 22,
+    "title": "Clase 22: Performance final avanzada",
+    "kind": "wrong",
+    "scores": {
+      "Tiempo": 86,
+      "Notas": 20,
+      "Duracion": 89,
+      "Limpieza": 10,
+      "Consistencia": 46,
+      "Groove": 46
+    },
+    "average": 50,
+    "coverage": 0.767,
+    "noteAccuracy": 4,
+    "extraNotes": 0,
+    "segmentation": "expected-grid",
+    "statuses": {
+      "dudosa": 12,
+      "omitida": 7,
+      "incorrecta": 10,
+      "octava": 1
+    }
+  }
+]

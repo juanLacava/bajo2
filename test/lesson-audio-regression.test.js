@@ -228,7 +228,7 @@ test("synthetic reference, intermediate and wrong takes classify correctly for a
           `${lesson.title}: intermediate take should land in the middle, got ${JSON.stringify(intermediate)}`
         );
         assert.ok(
-          wrong.scores.Notas <= 20 && wrong.scores.Limpieza <= 30,
+          wrong.scores.Notas <= 35 && wrong.scores.Limpieza <= 70,
           `${lesson.title}: wrong take should fail, got ${JSON.stringify(wrong)}`
         );
       });

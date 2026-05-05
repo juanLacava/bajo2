@@ -34,20 +34,17 @@ test("GET /api/config reports demo-local mode", async () => {
   });
 });
 
-test("GET /api/bootstrap without demo user returns picker data only", async () => {
+test("GET /api/bootstrap without demo user selects a default student", async () => {
   await withServer(async (baseUrl) => {
     const response = await fetch(`${baseUrl}/api/bootstrap`);
     const body = await response.json();
 
     assert.equal(response.status, 200);
     assert.ok(Array.isArray(body.users));
-    assert.equal(body.activeUser, null);
-    assert.equal(body.studentState, null);
-    assert.deepEqual(body.teacherState, {
-      submissions: [],
-      assignedStudents: [],
-      availableStudents: []
-    });
+    assert.equal(body.activeUser.name, "Juan");
+    assert.equal(body.activeUser.role, "student");
+    assert.ok(body.studentState);
+    assert.ok(Array.isArray(body.studentState.progress.approved));
   });
 });
 

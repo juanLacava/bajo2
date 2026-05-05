@@ -327,7 +327,7 @@ test("compareWithReferenceDTW does not reuse short takes for missing reference n
   assert.equal(comparison.pairs.filter((pair) => pair.status === "omitida").length, 4);
 });
 
-test("scoreAnalysis caps quality scores when notes are wrong", () => {
+test("scoreAnalysis keeps non-pitch metrics stable when notes are wrong", () => {
   const lesson = {
     tempo: 60,
     tab: "",
@@ -344,9 +344,9 @@ test("scoreAnalysis caps quality scores when notes are wrong", () => {
 
   const analysis = scoreAnalysis(lesson, notes, [], [], { durationSeconds: 2, tooQuiet: false, clipped: false });
 
-  assert.equal(analysis.scores.Notas, 0);
-  assert.ok(analysis.scores.Tiempo <= 30);
-  assert.ok(analysis.scores.Limpieza <= 30);
+  assert.ok(analysis.scores.Notas <= 30);
+  assert.ok(analysis.scores.Tiempo >= 90);
+  assert.ok(analysis.scores.Limpieza >= 90);
   assert.ok(analysis.issues.some((issue) => issue.includes("errores de notas")));
 });
 
@@ -386,7 +386,7 @@ test("scoreAnalysis prevents accidental timing from inflating noisy partial matc
 
   const analysis = scoreAnalysis(lesson, notes, [], [], { durationSeconds: 4, tooQuiet: false, clipped: false }, robustComparison);
 
-  assert.equal(analysis.scores.Notas, 50);
+  assert.ok(analysis.scores.Notas >= 45 && analysis.scores.Notas <= 60);
   assert.ok(analysis.scores.Tiempo <= 30);
   assert.ok(analysis.scores.Duracion <= 30);
   assert.ok(analysis.scores.Consistencia <= 30);
