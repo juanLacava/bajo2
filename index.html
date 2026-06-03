@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bajo Coach IA</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=mobile-20260518-66" />
   </head>
   <body>
     <header class="topbar">
@@ -97,13 +97,14 @@
             <div>
               <p class="eyebrow" id="lesson-status">En practica</p>
               <h2 id="lesson-title"></h2>
+              <div id="lesson-development-summary" class="lesson-summary lesson-guion"></div>
             </div>
             <button id="mark-approved" class="icon-button" type="button" title="Aprobar clase">✓</button>
           </div>
 
           <div class="theory-nav">
-            <button id="view-instrument" class="view-tab is-active" type="button">Bajo Eléctrico</button>
-            <button id="view-theory" class="view-tab" type="button">Teoría Musical</button>
+            <button id="view-instrument" class="view-tab is-active" type="button" data-lesson-mode="instrument">Bajo Eléctrico</button>
+            <button id="view-theory" class="view-tab" type="button" data-lesson-mode="theory">Teoría Musical</button>
           </div>
 
           <!-- SECCION INSTRUMENTO -->
@@ -121,13 +122,6 @@
                 Contenido
               </h3>
               <ul id="lesson-content"></ul>
-            </article>
-            <article class="info-block">
-              <h3>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                Desarrollo
-              </h3>
-              <p id="lesson-development-summary"></p>
             </article>
             <article class="info-block">
               <h3>
@@ -149,28 +143,6 @@
                 Criterio de avance
               </h3>
               <ul id="lesson-development-criteria"></ul>
-            </article>
-            <article class="info-block podcast-block">
-              <div class="tab-header">
-                <h3>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-                  Podcast de la clase
-                </h3>
-                <div class="lesson-song-actions">
-                  <button id="download-podcast-script" class="mini-button secondary" type="button">Guion NotebookLM</button>
-                  <button id="play-podcast-button" class="mini-button secondary" type="button">Voz navegador</button>
-                </div>
-              </div>
-              <label class="podcast-voice-picker" for="podcast-voice-select">
-                <span>Voz</span>
-                <select id="podcast-voice-select"></select>
-              </label>
-              <p id="lesson-podcast-summary"></p>
-              <audio id="lesson-podcast-audio" controls hidden></audio>
-              <details class="podcast-script">
-                <summary>Ver guion</summary>
-                <p id="lesson-podcast-script"></p>
-              </details>
             </article>
             <article class="info-block">
               <h3>
@@ -199,14 +171,47 @@
                 </div>
               </div>
               <p id="exercise-variant-label" class="variant-label" hidden></p>
-              <pre id="lesson-tab"></pre>
-              <div class="staff-panel" aria-label="Pentagrama en clave de fa">
-                <div class="staff-header">
-                  <strong>Pentagrama</strong>
-                  <span>Clave de fa</span>
+              <div id="bar-feedback-strip" class="bar-feedback-strip" hidden></div>
+              <div id="bar-hotspots" class="bar-hotspots" hidden></div>
+              <div class="tuner-row">
+                <button id="tuner-toggle" class="mini-button secondary" type="button">Afinar bajo</button>
+                <div id="tuner-panel" class="tuner-panel" hidden>
+                  <span id="tuner-string-big" class="tuner-string-big">—</span>
+                  <div class="tuner-dial" aria-hidden="true">
+                    <svg viewBox="-110 -110 220 110">
+                      <g class="tuner-dial-zones">
+                        <path class="tuner-zone tuner-zone-far-low" d="M 0 0 L -100 0 A 100 100 0 0 1 -64.279 -76.604 Z" />
+                        <path class="tuner-zone tuner-zone-low" d="M 0 0 L -64.279 -76.604 A 100 100 0 0 1 -13.917 -99.027 Z" />
+                        <path class="tuner-zone tuner-zone-ok" d="M 0 0 L -13.917 -99.027 A 100 100 0 0 1 13.917 -99.027 Z" />
+                        <path class="tuner-zone tuner-zone-high" d="M 0 0 L 13.917 -99.027 A 100 100 0 0 1 64.279 -76.604 Z" />
+                        <path class="tuner-zone tuner-zone-far-high" d="M 0 0 L 64.279 -76.604 A 100 100 0 0 1 100 0 Z" />
+                      </g>
+                      <g class="tuner-dial-bands">
+                        <path class="tuner-band tuner-band-far-low" d="M -100 0 A 100 100 0 0 1 -64.279 -76.604" />
+                        <path class="tuner-band tuner-band-low" d="M -64.279 -76.604 A 100 100 0 0 1 -13.917 -99.027" />
+                        <path class="tuner-band tuner-band-ok" d="M -13.917 -99.027 A 100 100 0 0 1 13.917 -99.027" />
+                        <path class="tuner-band tuner-band-high" d="M 13.917 -99.027 A 100 100 0 0 1 64.279 -76.604" />
+                        <path class="tuner-band tuner-band-far-high" d="M 64.279 -76.604 A 100 100 0 0 1 100 0" />
+                      </g>
+                      <g class="tuner-dial-ticks">
+                        <line x1="0" y1="-100" x2="0" y2="-86" class="tuner-tick center" />
+                        <line x1="-13.917" y1="-99.027" x2="-12.524" y2="-89.124" class="tuner-tick edge-ok" />
+                        <line x1="13.917" y1="-99.027" x2="12.524" y2="-89.124" class="tuner-tick edge-ok" />
+                        <line x1="-64.279" y1="-76.604" x2="-57.851" y2="-68.944" class="tuner-tick edge-warn" />
+                        <line x1="64.279" y1="-76.604" x2="57.851" y2="-68.944" class="tuner-tick edge-warn" />
+                      </g>
+                      <line id="tuner-needle" x1="0" y1="0" x2="0" y2="-95" class="tuner-needle" />
+                      <circle cx="0" cy="0" r="6" class="tuner-pivot" />
+                    </svg>
+                  </div>
+                  <span id="tuner-status" class="tuner-status">Toca una cuerda</span>
                 </div>
-                <div id="lesson-staff" class="lesson-staff"></div>
               </div>
+              <div id="lesson-chord-strip" class="chord-strip" hidden aria-label="Cifrado armónico por compás"></div>
+              <div id="lesson-alphatab" class="lesson-alphatab" aria-label="Partitura y tablatura del ejercicio">
+                <p class="helper-text">Cargando partitura...</p>
+              </div>
+              <pre id="lesson-tab" aria-label="Tablatura con feedback"></pre>
               <div class="lesson-song">
                 <div class="lesson-song-header">
                   <div>
@@ -218,8 +223,37 @@
                       <span>BPM</span>
                       <input id="practice-tempo" type="number" min="35" max="220" step="1" inputmode="numeric" />
                     </label>
+                    <div class="tempo-presets" role="group" aria-label="Tempo de práctica">
+                      <button type="button" class="tempo-preset" data-tempo-scale="0.5">50%</button>
+                      <button type="button" class="tempo-preset" data-tempo-scale="0.75">75%</button>
+                      <button type="button" class="tempo-preset is-active" data-tempo-scale="1">100%</button>
+                      <button type="button" class="tempo-preset" data-tempo-scale="1.25">125%</button>
+                    </div>
+                    <label class="tempo-control" for="bass-timbre">
+                      <span>Bajo</span>
+                      <select id="bass-timbre">
+                        <option value="electric_bass_finger">Dedo</option>
+                        <option value="electric_bass_pick">Púa</option>
+                        <option value="slap_bass_1">Slap</option>
+                      </select>
+                    </label>
+                    <label class="tempo-control" for="loop-bar" title="Compás a repetir (vacío = canción completa)">
+                      <span>Loop</span>
+                      <input id="loop-bar" type="number" min="1" step="1" placeholder="—" style="width:48px" />
+                      <span>×</span>
+                      <input id="loop-repeats" type="number" min="1" max="32" step="1" value="4" style="width:42px" />
+                    </label>
                     <button id="play-bass-midi" class="mini-button secondary" type="button">MIDI bajo</button>
                     <button id="play-song-midi" class="mini-button secondary" type="button">MIDI cancion completa</button>
+                    <label class="tempo-control" for="metronome-subdivision" title="Subdivisión del metrónomo">
+                      <span>Sub</span>
+                      <select id="metronome-subdivision">
+                        <option value="1">♩</option>
+                        <option value="2">♫</option>
+                        <option value="4">16</option>
+                        <option value="3">⌐3</option>
+                      </select>
+                    </label>
                     <button id="metronome-button" class="mini-button secondary" type="button">Metronomo</button>
                     <button id="download-song-midi" class="mini-button secondary" type="button">Descargar MIDI</button>
                   </div>
@@ -246,6 +280,7 @@
                 Teoria musical
               </h3>
               <p id="theory-title" class="theory-title"></p>
+              <div id="theory-intro" class="lesson-summary lesson-guion theory-intro" hidden></div>
               <p id="theory-goal" style="font-style: italic; color: var(--muted); margin-bottom: 15px;"></p>
             </article>
 
@@ -274,6 +309,14 @@
             </article>
 
             <article class="info-block">
+              <h3 id="theory-reading-label">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18"/><path d="M8 7h10"/><path d="M8 12h10"/><path d="M8 17h10"/><circle cx="15" cy="12" r="2"/></svg>
+                Lectura musical
+              </h3>
+              <ul id="theory-reading-exercises"></ul>
+            </article>
+
+            <article class="info-block">
               <h3 id="theory-assignment-label">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
                 Tarea teorica
@@ -290,13 +333,11 @@
               </div>
               <div class="recorder-controls">
                 <button id="record-toggle" class="primary-button" type="button">Grabar</button>
+                <button id="upload-audio-button" type="button">Subir audio</button>
                 <button id="analyze-button" type="button" disabled>Analizar IA</button>
                 <button id="clear-recording" type="button" disabled>Borrar toma</button>
               </div>
-              <label class="file-picker" for="audio-file-input">
-                <span>Subir audio</span>
-                <input id="audio-file-input" type="file" accept="audio/*" />
-              </label>
+              <input id="audio-file-input" class="hidden-file-input" type="file" accept="audio/*" />
               <div class="mic-meter" id="mic-meter">
                 <div class="mic-meter-track">
                   <div class="mic-meter-fill" id="mic-meter-fill"></div>
@@ -321,6 +362,7 @@
                 <span id="ai-readiness">Sin entrega</span>
               </div>
               <div class="score-grid" id="score-grid"></div>
+              <div id="lesson-trend" class="lesson-trend" hidden></div>
               <div class="feedback-box" id="feedback-box">
                 Graba una entrega para recibir una devolucion.
               </div>
@@ -343,15 +385,24 @@
                 <div class="recorder-controls">
                   <button id="alphatab-play" class="primary-button" type="button" disabled>Play / Pause</button>
                   <button id="alphatab-stop" type="button" disabled>Stop</button>
+                  <label class="speed-control" for="alphatab-speed">
+                    <span>Velocidad</span>
+                    <select id="alphatab-speed" disabled>
+                      <option value="0.25">25%</option>
+                      <option value="0.5">50%</option>
+                      <option value="0.75">75%</option>
+                      <option value="1" selected>100%</option>
+                      <option value="1.25">125%</option>
+                      <option value="1.5">150%</option>
+                      <option value="2">200%</option>
+                    </select>
+                  </label>
+                  <button id="alphatab-fullscreen" class="primary-button" type="button">⛶ Pantalla completa</button>
                 </div>
               </div>
-              <div class="gp-library-panel">
-                <div class="tool-header">
-                  <h3>Biblioteca GP</h3>
-                  <span id="gp-library-status">Buscando archivos locales</span>
-                </div>
-                <div id="gp-library-list" class="gp-library-list"></div>
-              </div>
+              <p class="helper-text alphatab-workflow">
+                Cada lección tiene canciones sugeridas que corresponden al contenido de la clase. Cargá el archivo .gp de la canción, escuchá solo la pista de bajo hasta aprenderla y después reproducí la canción completa silenciando únicamente la pista de bajo para tocarla vos.
+              </p>
               <div class="alphatab-track-picker">
                 <div class="tool-header">
                   <h3>Pistas</h3>
@@ -418,6 +469,6 @@
     </main>
 
     <script defer src="https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/alphaTab.min.js"></script>
-    <script type="module" src="app.js?v=ui-20260430-2"></script>
+    <script type="module" src="app.js?v=fit-system-20260518-64"></script>
   </body>
 </html>

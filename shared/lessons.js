@@ -162,6 +162,34 @@ A|--2-4-------4-2-|--2-4-----4-2---|--2-4-------4-2-|--4---4-2-------|
 E|0---------------|0-------------0-|0---------------|0---------0-----|`
 ];
 
+// Cifrado armónico sugerido por compás para cada lección (4 acordes = 4 compases).
+// Inferido del contenido y de la nota raíz que toca el ejercicio. Sirve para que
+// el alumno vea qué función armónica está acompañando (raíz, quinta, etc.).
+const lessonChords = [
+  ["E", "E", "E", "E"],                  // 1: cuerdas al aire en E
+  ["E", "E", "E", "E"],                  // 2: pulso en E
+  ["Em", "Em", "Em", "Em"],              // 3: cromático en posición baja
+  ["E", "E", "E", "E"],                  // 4: ostinato en E
+  ["G", "G", "G", "G"],                  // 5: escala G mayor
+  ["G", "Em", "G", "Em"],                // 6: arpegios mayores y menores
+  ["G", "C", "D", "G"],                  // 7: forma I-IV-V-I en G
+  ["Em", "F#m", "Em", "Em"],             // 8: muting en posiciones bajas
+  ["Am", "Am", "Am", "Am"],              // 9: pentatónica A menor
+  ["E", "F#m", "E", "E"],                // 10: groove con cambio sutil
+  ["G", "D", "G", "D"],                  // 11: línea de oído sobre G/D
+  ["E", "E", "E", "E"],                  // 12: proyecto final inicial
+  ["E", "F#", "E", "E"],                 // 13: octavas con desplazamiento
+  ["D", "E", "D", "D"],                  // 14: ghost notes
+  ["Am", "Am", "Am", "Am"],              // 15: escala menor natural
+  ["G", "C", "D", "G"],                  // 16: triadas I-IV-V-I
+  ["E", "E", "E", "E"],                  // 17: semicorcheas
+  ["E", "F#", "E", "E"],                 // 18: slap inicial
+  ["G7", "C7", "G7", "D7"],              // 19: walking bass blues 12c (recorte)
+  ["E", "E", "E", "E"],                  // 20: lectura rítmica
+  ["A", "Bm", "A", "A"],                 // 21: construcción de líneas
+  ["E", "A", "B", "E"]                   // 22: performance final
+];
+
 const lessonFingerings = [
   "Mano izquierda libre. Toca cuerdas al aire con indice y medio de la mano derecha.",
   "Mano izquierda libre. Mano derecha alternada: i-m-i-m.",
@@ -373,28 +401,28 @@ const lessonSongTimings = [
 ];
 
 const lessonSongsBase = [
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Seven Nation Army — White Stripes", "Smoke on the Water — Deep Purple", "For Whom the Bell Tolls — Metallica"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Another One Bites the Dust — Queen", "Blitzkrieg Bop — Ramones", "Should I Stay or Should I Go — The Clash"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Smoke on the Water — Deep Purple", "Iron Man — Black Sabbath", "In the Air Tonight — Phil Collins"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Come As You Are — Nirvana", "Lithium — Nirvana", "Money for Nothing — Dire Straits"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Stand By Me — Ben E. King", "No Woman No Cry — Bob Marley", "With or Without You — U2"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Wish You Were Here — Pink Floyd", "Losing My Religion — R.E.M.", "Zombie — The Cranberries"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Blitzkrieg Bop — Ramones", "Wild Thing — The Troggs", "Louie Louie — The Kingsmen"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Sunshine of Your Love — Cream", "Money — Pink Floyd", "Paranoid — Black Sabbath"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Boom Boom — John Lee Hooker", "The Thrill Is Gone — B.B. King", "Red House — Jimi Hendrix"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Billie Jean — Michael Jackson", "Superstition — Stevie Wonder", "Good Times — Chic"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Iron Man — Black Sabbath", "Satisfaction — Rolling Stones", "La Grange — ZZ Top"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Should I Stay or Should I Go — The Clash", "Breed — Nirvana", "Highway to Hell — AC/DC"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Higher Ground — Red Hot Chili Peppers", "Sir Duke — Stevie Wonder", "Portrait of Tracy — Jaco Pastorius"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Give It Away — Red Hot Chili Peppers", "Chameleon — Herbie Hancock", "Peg — Steely Dan"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Money — Pink Floyd", "Roundabout — Yes", "Orion — Metallica"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["La Bamba — Ritchie Valens", "Brown Eyed Girl — Van Morrison", "Twist and Shout — The Beatles"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Under Pressure — Queen / David Bowie", "Schism — Tool", "YYZ — Rush"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Thank You — Sly & The Family Stone", "Aeroplane — Red Hot Chili Peppers", "Dani California — Red Hot Chili Peppers"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Autumn Leaves — estándar jazz", "All of Me — estándar jazz", "Fly Me to the Moon — estándar jazz"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["25 or 6 to 4 — Chicago", "Tom Sawyer — Rush", "Everlong — Foo Fighters"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Superstition — Stevie Wonder", "What Is Hip — Tower of Power", "Cissy Strut — The Meters"], tab: "" },
-  { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: ["Hysteria — Muse", "Teen Town — Weather Report", "Classical Thump — Victor Wooten"], tab: "" }
+  { title: "Clase 1", style: "Fundamentos: notas largas, cuerdas al aire", songs: ["Seven Nation Army – The White Stripes", "Come as You Are – Nirvana", "El baile de los que sobran – Los Prisioneros"], tab: "" },
+  { title: "Clase 2", style: "Pulso y negras (estabilidad con metrónomo)", songs: ["Another One Bites the Dust – Queen", "Billie Jean – Michael Jackson", "Lamento boliviano – Los Enanitos Verdes"], tab: "" },
+  { title: "Clase 3", style: "Primeras notas en el mástil (notas en E y A, digitación)", songs: ["Sunshine of Your Love – Cream", "La Bamba – Ritchie Valens", "De música ligera – Soda Stereo"], tab: "" },
+  { title: "Clase 4", style: "Corcheas y groove básico", songs: ["Smells Like Teen Spirit – Nirvana", "Should I Stay or Should I Go – The Clash", "Matador – Los Fabulosos Cadillacs"], tab: "" },
+  { title: "Clase 5", style: "Escala mayor (G mayor, línea de 2 compases)", songs: ["Sweet Child O' Mine – Guns N' Roses (intro simple)", "With or Without You – U2", "Rayando el sol – Maná"], tab: "" },
+  { title: "Clase 6", style: "Arpegios mayores y menores", songs: ["Every Breath You Take – The Police", "Creep – Radiohead", "El amor después del amor – Fito Páez"], tab: "" },
+  { title: "Clase 7", style: "Primera canción completa (estructura verso/estribillo)", songs: ["Yellow – Coldplay", "Zombie – The Cranberries", "Flaca – Andrés Calamaro"], tab: "" },
+  { title: "Clase 8", style: "Muting y limpieza (control del silencio)", songs: ["Walking on the Moon – The Police", "Money – Pink Floyd", "Eres – Café Tacvba"], tab: "" },
+  { title: "Clase 9", style: "Pentatónica y blues (improvisación A menor)", songs: ["Roadhouse Blues – The Doors", "Before You Accuse Me – Eric Clapton", "No me toques las palmas que me conozco – Los Delinqüentes"], tab: "" },
+  { title: "Clase 10", style: "Groove con batería (relación con bombo y caja)", songs: ["Come Together – The Beatles", "Killing in the Name – Rage Against the Machine", "Bolero falaz – Aterciopelados"], tab: "" },
+  { title: "Clase 11", style: "Sacar líneas de oído", songs: ["Stand by Me – Ben E. King", "Californication – Red Hot Chili Peppers", "Vasos vacíos – Los Fabulosos Cadillacs (versión simple)"], tab: "" },
+  { title: "Clase 12", style: "Proyecto final inicial (integración, elección libre del alumno)", songs: ["Chop Suey! – System of a Down (parte lenta)", "Boulevard of Broken Dreams – Green Day", "En el muelle de San Blas – Maná"], tab: "" },
+  { title: "Clase 13", style: "Octavas y desplazamientos", songs: ["Feel Good Inc. – Gorillaz", "Are You Gonna Go My Way – Lenny Kravitz", "Frágil – Allison"], tab: "" },
+  { title: "Clase 14", style: "Ghost notes y articulación", songs: ["Super Freak – Rick James", "Thank You (Falettinme Be Mice Elf Agin) – Sly & The Family Stone", "Mal bicho – Los Fabulosos Cadillacs"], tab: "" },
+  { title: "Clase 15", style: "Escala menor natural", songs: ["Stairway to Heaven – Led Zeppelin (parte inicial en Am)", "Mad World – Tears for Fears (versión Gary Jules)", "Afuera – Caifanes"], tab: "" },
+  { title: "Clase 16", style: "Triadas sobre progresiones (I-IV-V)", songs: ["Wild Thing – The Troggs", "All the Small Things – Blink-182", "La ingrata – Café Tacvba"], tab: "" },
+  { title: "Clase 17", style: "Semicorcheas y subdivisiones", songs: ["Parallel Universe – Red Hot Chili Peppers (riff principal)", "Hysteria – Muse (simplificada)", "Baile de los pobres – Molotov (verso)"], tab: "" },
+  { title: "Clase 18", style: "Slap inicial", songs: ["Higher Ground – Red Hot Chili Peppers (simplificado)", "Forget Me Nots – Patrice Rushen", "La parte de adelante – Los Fabulosos Cadillacs"], tab: "" },
+  { title: "Clase 19", style: "Walking bass básico", songs: ["So What – Miles Davis", "All Blues – Miles Davis", "Cantaloupe Island – Herbie Hancock (versión simplificada en F)"], tab: "" },
+  { title: "Clase 20", style: "Lectura rítmica y figuras mixtas", songs: ["Smooth Criminal – Michael Jackson", "Psycho Killer – Talking Heads", "Lobo-hombre en París – La Unión"], tab: "" },
+  { title: "Clase 21", style: "Construcción de líneas propias", songs: ["Riders on the Storm – The Doors", "Eleanor Rigby – The Beatles (bajo simple)", "En la ciudad de la furia – Soda Stereo"], tab: "" },
+  { title: "Clase 22", style: "Performance final avanzada (3-5 minutos, integración)", songs: ["Hotel California – Eagles", "Bohemian Rhapsody – Queen (sección de bajo simplificada)", "Persiana americana – Soda Stereo"], tab: "" }
 ];
 
 const lessonSongs = lessonSongsBase.map((song) => ({
@@ -404,29 +432,54 @@ const lessonSongs = lessonSongsBase.map((song) => ({
 
 const lessonTempos = [60, 65, 60, 70, 65, 65, 80, 60, 80, 80, 70, 80, 70, 75, 70, 72, 60, 70, 85, 65, 80, 85];
 
+const lessonIntros = [
+  "Bienvenida o bienvenido a tu primer encuentro con el bajo. Antes de pensar en patrones, escalas o canciones, vamos a buscar una sola cosa: una nota limpia, afinada y sin tension en las manos. Esta primera clase no se trata de cuanto tocas, sino de como suena lo poco que toques.",
+  "Hola, bienvenida o bienvenido a la clase 2. Hoy el bajo se convierte en un metronomo con cuerpo: vas a tocar una sola nota durante varios compases y la clave no estara en que tocas, sino en si caes exactamente sobre el pulso. Esta es la primera vez que la regularidad importa mas que la variedad.",
+  "Bienvenida o bienvenido. Hasta ahora todo sonaba al aire; en esta clase tu mano izquierda entra en escena. Vamos a recorrer los primeros trastes con digitacion 1-2-3-4 y descubrir que cada traste es un semitono. La meta es leer una tablatura simple sin que la mano se descontrole.",
+  "Hola, bienvenida o bienvenido. En esta clase duplicamos la densidad: cada pulso ahora tiene dos notas. Las corcheas son el primer paso hacia un groove real, pero exigen alternancia limpia de dedos y un conteo 1 y 2 y 3 y 4 y muy preciso. Si las corcheas suenan parejas, el groove aparece solo.",
+  "Bienvenida o bienvenido a la clase 5. Hoy aparece tu primer mapa melodico: la escala mayor. No la trates como un ejercicio de subir y bajar; pensala como un menu de notas con la tonica como casa. La idea es armar una linea de 2 compases que empiece o termine ahi.",
+  "Hola, bienvenida o bienvenido. En esta clase descubris como el bajo define los acordes desde abajo. Con raiz y quinta sostenes cualquier armonia; agregando la tercera decidis si el acorde suena mayor o menor. Una sola nota distinta cambia todo el color.",
+  "Bienvenida o bienvenido a la clase 7. Por primera vez vas a salir del compas aislado para tocar una cancion con principio, medio y final. La tecnica importa, pero hoy lo que se mide es algo distinto: entrar en cada seccion en el lugar correcto y sostener la forma sin perderte.",
+  "Hola, bienvenida o bienvenido. Hasta ahora pensabas en cuando empezar una nota; en esta clase aprendes a decidir cuando termina. El silencio es informacion musical: cuerdas que zumban o notas que se alargan demasiado destruyen un groove que seria perfecto. Hoy el sonido se limpia.",
+  "Bienvenida o bienvenido a la clase 9. Es la primera vez que vas a improvisar: cinco notas, dos compases, una pregunta y una respuesta. La pentatonica menor es la escala mas generosa del bajo y del blues. No tenes que tocar mucho — tenes que decir algo.",
+  "Hola, bienvenida o bienvenido. Hoy el bajo deja de estar solo: aparece la bateria. Tu trabajo no es competir con ella sino encajar — sobre todo con el bombo. Un buen groove se reconoce porque suena igual en la vuelta 1 y en la vuelta 8, sin perder energia.",
+  "Bienvenida o bienvenido a la clase 11. Es momento de soltar la tablatura: hoy aprendes a sacar una linea simple usando el oido. La regla es clara — primero cantala, despues tocala. Si no podes cantarla, todavia no la entendiste.",
+  "Hola, bienvenida o bienvenido. Llegaste a la primera meta del curso. En esta clase no se introduce nada nuevo: se integra. Vas a tocar una cancion completa aplicando todo lo que ya aprendiste — sonido, pulso, limpieza y forma — en una sola toma.",
+  "Bienvenida o bienvenido a la clase 13. El mastil se abre: hasta ahora vivias en las primeras posiciones, hoy vas a usar la misma nota en dos alturas distintas. Las octavas son el recurso mas simple para sumar energia sin cambiar la armonia. Salta limpio.",
+  "Hola, bienvenida o bienvenido. En esta clase aparece una nota que casi no se oye: la ghost note. Es un ataque mudo que rellena el ritmo sin agregar armonia. Combinando notas reales, fantasmas y silencios, una sola raiz se vuelve un groove.",
+  "Bienvenida o bienvenido a la clase 15. Ya conocias el sonido mayor; hoy conoces su pariente mas oscuro. La escala menor natural baja tres notas — tercera, sexta y septima — y eso cambia por completo el color de la linea. Tu trabajo es escucharlo, no solo tocarlo.",
+  "Hola, bienvenida o bienvenido. Hoy el bajo deja de tocar 'sobre' una cancion y empieza a explicarla. Con raiz, tercera y quinta podes definir cada acorde de un I-IV-V; eligiendo notas objetivo a tiempo, haces que el cambio armonico se escuche aunque nadie mas toque.",
+  "Bienvenida o bienvenido a la clase 17. Subimos otro nivel de densidad: cuatro notas por pulso. Las semicorcheas no son una carrera — son una cuestion de subdivision interna. Si acentuas solo donde corresponde y dejas respirar la mano derecha, aparece groove rapido sin tension.",
+  "Hola, bienvenida o bienvenido. Hoy entra una tecnica nueva que cambia el sonido del bajo por completo: el slap. El pulgar percute la cuerda, el indice tira para arriba, y el resto es control del ruido. No vas a tocar muchas notas — vas a aprender a apagarlas.",
+  "Bienvenida o bienvenido a la clase 19. El bajo se vuelve melodico. En vez de marcar la raiz, vas a caminar entre acordes con cuatro negras por compas, usando notas del acorde, notas de paso y aproximaciones cromaticas. La forma blues de 12 compases es el mapa.",
+  "Hola, bienvenida o bienvenido. Hoy la atencion se va a la lectura. Vas a ejecutar combinaciones de negras, corcheas, silencios y ligaduras leidas en tiempo real. No se trata de memorizar — se trata de subdividir antes de tocar.",
+  "Bienvenida o bienvenido a la clase 21. Por primera vez nadie te dice que tocar: tenes que inventarlo. Un motivo corto, una repeticion clara y una variacion controlada son suficientes para que una linea suene tuya. Lo dificil es saber cuando parar.",
+  "Hola, bienvenida o bienvenido a la clase final. Hoy no se aprende nada nuevo; se demuestra todo. Vas a elegir una cancion o estudio y tocarla completa, de principio a fin, con sonido estable, forma reconocible y groove sostenido. Es el cierre."
+];
+
 const baseLessons = [
-  { title: "Clase 1: Rol, afinacion y primer sonido", goal: "Entender la funcion del bajo, afinar y producir una nota clara sin tension.", content: ["Rol ritmo-melodia del bajo", "Partes del instrumento", "Afinacion E, A, D y G", "Postura y correa", "Pulsacion alternada indice-medio"], exercise: "Afinar, nombrar cada cuerda y tocarla al aire durante 4 tiempos con metronomo a 60 BPM.", delivery: "Grabar 30 segundos de cuerdas al aire en negras con volumen parejo.", focus: "volumen parejo, afinacion y ruidos entre cuerdas" },
-  { title: "Clase 2: Pulso, negras y silencios", goal: "Sostener el pulso y cortar el sonido de forma intencional.", content: ["Pulso interno", "Negras y silencios de negra", "Entrada en el 1", "Cierre de frase", "Primer muting basico"], exercise: "Tocar la cuerda E en negras durante 8 compases, alternando compases con sonido y silencio.", delivery: "Grabar 8 compases a 65 BPM contando antes de entrar.", focus: "estabilidad con el click, silencios y cortes limpios" },
-  { title: "Clase 3: Semitonos, mastil y lectura de tab", goal: "Ubicar notas basicas, leer tablatura simple y usar digitacion 1-2-3-4.", content: ["Semitonos y trastes", "Notas en cuerdas E y A", "Lectura de tab", "Digitacion 1 a 4", "Ejercicio cromatico"], exercise: "Tocar trastes 1, 2, 3 y 4 en cuerdas E y A leyendo la tab.", delivery: "Grabar el ejercicio cromatico a 60 BPM con una nota por pulso.", focus: "notas correctas, lectura de tab y separacion entre notas" },
-  { title: "Clase 4: Corcheas y ostinato basico", goal: "Tocar dos notas por pulso sin perder estabilidad ni alternancia.", content: ["Corcheas", "Conteo 1 y 2 y 3 y 4 y", "Ostinato", "Alternancia de dedos", "Acentos suaves"], exercise: "Tocar E en corcheas durante 4 compases alternando indice y medio.", delivery: "Grabar 30 segundos de corcheas a 70 BPM sin acelerar.", focus: "regularidad entre notas y subdivision interna" },
-  { title: "Clase 5: Escala mayor y patron de dos compases", goal: "Usar la escala mayor para crear una linea simple con raiz clara.", content: ["Escala mayor", "Tonos y semitonos", "G mayor", "Raiz y grados", "Linea de 2 compases"], exercise: "Tocar G mayor ascendente y descendente, luego crear una linea con raiz al inicio.", delivery: "Grabar escala y linea propia a 65 BPM.", focus: "fluidez, raiz reconocible y notas de la escala" },
-  { title: "Clase 6: Raiz, quinta y triadas", goal: "Construir lineas que definan acordes mayores y menores.", content: ["Raiz y quinta", "Triada mayor", "Triada menor", "Diferencia sonora", "Aplicacion sobre dos acordes"], exercise: "Tocar G mayor y E menor en negras, alternando raiz-quinta y arpegio completo.", delivery: "Grabar los dos arpegios y dos lineas breves sobre G y Em.", focus: "claridad armonica entre mayor y menor" },
-  { title: "Clase 7: Primera cancion con forma", goal: "Aplicar tecnica y ritmo en una cancion o seccion real.", content: ["Intro", "Verso", "Estribillo", "Forma", "Practica con backing track"], exercise: "Aprender una cancion completa simple o una seccion larga y marcar cada cambio de seccion.", delivery: "Grabar 60 segundos tocando con cancion original o backing track.", focus: "continuidad, forma y entrada correcta" },
-  { title: "Clase 8: Muting, duracion y limpieza", goal: "Controlar cuanto dura cada nota y evitar cuerdas abiertas no deseadas.", content: ["Muting con mano izquierda", "Muting con mano derecha", "Notas cortas", "Control del silencio", "Ruido de cuerdas vecinas"], exercise: "Tocar una nota y apagarla exactamente en el tiempo 2 en distintas cuerdas.", delivery: "Grabar 8 compases con notas y silencios controlados.", focus: "ruidos entre notas, duracion y apagado" },
-  { title: "Clase 9: Blues, pentatonicas y pregunta-respuesta", goal: "Crear frases simples con vocabulario de blues y rock.", content: ["Pentatonica menor", "Pentatonica mayor", "Escala blues", "A menor", "Pregunta y respuesta"], exercise: "Tocar pentatonica menor en A e improvisar frases de 2 compases con una respuesta.", delivery: "Grabar 2 minutos sobre backing track en A menor o blues lento.", focus: "fraseo, escala y resolucion de frases" },
-  { title: "Clase 10: Groove con bateria y bombo", goal: "Encajar el bajo con bombo, caja y repeticion estable.", content: ["Funcion del bajo en la banda", "Relacion con el bombo", "Caja y espacio", "Ostinato de 2 compases", "Variaciones pequenas"], exercise: "Crear un groove de 2 compases y tocarlo con drum loop sin cambiarlo cada vuelta.", delivery: "Grabar 60 segundos con bateria manteniendo el mismo patron.", focus: "estabilidad, patron y relacion con bateria" },
-  { title: "Clase 11: Oido, canto y transcripcion corta", goal: "Depender menos de tablaturas y reconocer frases simples.", content: ["Escuchar", "Cantar", "Buscar primera nota", "Sacar frase por frase", "Comparar con la referencia"], exercise: "Sacar 4 compases de una linea simple cantando antes de tocar.", delivery: "Grabar la referencia cantada y la version tocada por el alumno.", focus: "comparacion de notas, ritmo y memoria auditiva" },
-  { title: "Clase 12: Proyecto integrador inicial", goal: "Integrar sonido, tiempo, limpieza y forma en una interpretacion completa.", content: ["Eleccion de cancion", "Practica por secciones", "Mapa de forma", "Grabacion final", "Revision general"], exercise: "Tocar una cancion completa simple o una version reducida de 2 a 3 minutos.", delivery: "Grabar video o audio completo con backing track o referencia.", focus: "sonido, tiempo, limpieza, forma y groove" },
-  { title: "Clase 13: Octavas, desplazamientos y registro", goal: "Moverte por el mastil usando la misma nota en distintas posiciones.", content: ["Octavas", "Raiz en E y A", "Registro grave y agudo", "Saltos limpios", "Cambio de posicion"], exercise: "Tocar raices y octavas en negras y corcheas sin ruidos.", delivery: "Grabar 45 segundos con un patron de octavas a 70 BPM.", focus: "saltos limpios, registro y ubicacion en el mastil" },
-  { title: "Clase 14: Ghost notes y articulacion", goal: "Dar mas groove usando ataques mudos y acentos.", content: ["Ghost notes", "Acentos", "Dinamica", "Notas cortas"], exercise: "Alternar raiz con ghost notes en un patron de 2 compases.", delivery: "Grabar 45 segundos con articulacion controlada a 75 BPM.", focus: "dinamica y control del ataque" },
-  { title: "Clase 15: Escala menor natural", goal: "Aplicar la sonoridad menor en lineas funcionales.", content: ["Escala menor natural", "Formula", "A menor", "Aplicacion armonica"], exercise: "Tocar la escala de A menor y crear una linea de 4 compases.", delivery: "Grabar escala y linea propia a 70 BPM.", focus: "color menor y fluidez" },
-  { title: "Clase 16: Triadas diatonicas sobre progresiones", goal: "Seguir cambios armonicos con claridad y elegir notas con intencion.", content: ["Triadas diatonicas", "I-IV-V", "Raiz-tercera-quinta", "Cambios de acorde", "Notas objetivo"], exercise: "Construir una linea sobre una progresion simple usando triadas y una nota de paso.", delivery: "Grabar 8 compases sobre una progresion I-IV-V.", focus: "claridad armonica, notas objetivo y cambios de acorde" },
-  { title: "Clase 17: Semicorcheas y subdivisiones", goal: "Mejorar precision ritmica en subdivisiones mas densas.", content: ["Semicorcheas", "Conteo", "Acentos internos", "Control del tempo"], exercise: "Tocar una nota en semicorcheas con acento en distintos pulsos.", delivery: "Grabar 30 segundos de semicorcheas a 60 BPM.", focus: "precision y subdivision interna" },
-  { title: "Clase 18: Slap inicial", goal: "Introducir slap y pop con control basico.", content: ["Thumb slap", "Pop", "Muting", "Patron simple"], exercise: "Alternar slap en raiz y pop en octava con metronomo.", delivery: "Grabar 30 segundos de patron simple de slap a 70 BPM.", focus: "control de ruido y consistencia" },
-  { title: "Clase 19: Walking bass y blues de 12 compases", goal: "Construir lineas que conecten acordes paso a paso.", content: ["Forma blues de 12 compases", "Walking bass", "Notas de paso", "Arpegios", "Direccion melodica"], exercise: "Armar una linea caminante sobre blues simple usando raiz, tercera, quinta y notas de paso.", delivery: "Grabar 12 compases de walking bass lento.", focus: "conexion entre acordes, forma blues y continuidad" },
-  { title: "Clase 20: Lectura ritmica y figuras mixtas", goal: "Leer y ejecutar combinaciones de figuras con seguridad.", content: ["Negras", "Corcheas", "Silencios", "Ligaduras", "Lectura en tab y grilla ritmica"], exercise: "Ejecutar un patron ritmico mixto leido desde una grilla y cantarlo antes de tocar.", delivery: "Grabar 8 compases de lectura ritmica a 65 BPM.", focus: "lectura precisa, subdivisiones y silencios" },
-  { title: "Clase 21: Construccion de lineas propias", goal: "Diseñar lineas de bajo que acompañen una cancion completa con buen gusto.", content: ["Motivos", "Repeticion y variacion", "Espacio", "Relacion con bateria", "Tension y resolucion"], exercise: "Crear una linea original para verso y estribillo con motivo repetible y una variacion.", delivery: "Grabar una estructura de 16 compases con dos secciones.", focus: "criterio musical, forma, espacio y soporte a la cancion" },
-  { title: "Clase 22: Performance final avanzada", goal: "Cerrar el curso con una interpretacion completa, musical y grabable.", content: ["Preparacion final", "Sonido y timbre", "Expresion", "Estabilidad", "Revision integral"], exercise: "Elegir una cancion o estudio completo y tocarlo de principio a fin con mapa de forma.", delivery: "Grabar video o audio final de 3 a 5 minutos.", focus: "interpretacion completa, groove, sonido y forma" }
+  { title: "Clase 1: Primer contacto", goal: "Entender la funcion del bajo, afinar y producir una nota clara sin tension.", content: ["Rol ritmo-melodia del bajo", "Partes del instrumento", "Afinacion E, A, D y G", "Postura y correa", "Pulsacion alternada indice-medio"], exercise: "Afinar, nombrar cada cuerda y tocarla al aire durante 4 tiempos con metronomo a 60 BPM.", delivery: "Grabar 30 segundos de cuerdas al aire en negras con volumen parejo.", focus: "volumen parejo, afinacion y ruidos entre cuerdas" },
+  { title: "Clase 2: Pulso y negras", goal: "Sostener el pulso y cortar el sonido de forma intencional.", content: ["Pulso interno", "Negras y silencios de negra", "Entrada en el 1", "Cierre de frase", "Primer muting basico"], exercise: "Tocar la cuerda E en negras durante 8 compases, alternando compases con sonido y silencio.", delivery: "Grabar 8 compases a 65 BPM contando antes de entrar.", focus: "estabilidad con el click, silencios y cortes limpios" },
+  { title: "Clase 3: Primeras notas en el mástil", goal: "Ubicar notas basicas, leer tablatura simple y usar digitacion 1-2-3-4.", content: ["Semitonos y trastes", "Notas en cuerdas E y A", "Lectura de tab", "Digitacion 1 a 4", "Ejercicio cromatico"], exercise: "Tocar trastes 1, 2, 3 y 4 en cuerdas E y A leyendo la tab.", delivery: "Grabar el ejercicio cromatico a 60 BPM con una nota por pulso.", focus: "notas correctas, lectura de tab and separacion entre notas" },
+  { title: "Clase 4: Corcheas y groove básico", goal: "Tocar dos notas por pulso sin perder estabilidad ni alternancia.", content: ["Corcheas", "Conteo 1 y 2 y 3 y 4 y", "Ostinato", "Alternancia de dedos", "Acentos suaves"], exercise: "Tocar E en corcheas durante 4 compases alternando indice y medio.", delivery: "Grabar 30 segundos de corcheas a 70 BPM sin acelerar.", focus: "regularidad entre notas y subdivision interna" },
+  { title: "Clase 5: Escala mayor", goal: "Usar la escala mayor para crear una linea simple con raiz clara.", content: ["Escala mayor", "Tonos y semitonos", "G mayor", "Raiz y grados", "Linea de 2 compases"], exercise: "Tocar G mayor ascendente y descendente, luego crear una linea con raiz al inicio.", delivery: "Grabar escala y linea propia a 65 BPM.", focus: "fluidez, raiz reconocible y notas de la escala" },
+  { title: "Clase 6: Arpegios mayores y menores", goal: "Construir lineas que definan acordes mayores y menores.", content: ["Raiz y quinta", "Triada mayor", "Triada menor", "Diferencia sonora", "Aplicacion sobre dos acordes"], exercise: "Tocar G mayor y E menor en negras, alternando raiz-quinta y arpegio completo.", delivery: "Grabar los dos arpegios y dos lineas breves sobre G y Em.", focus: "claridad armonica entre mayor y menor" },
+  { title: "Clase 7: Primera canción completa", goal: "Aplicar tecnica y ritmo en una cancion o seccion real.", content: ["Intro", "Verso", "Estribillo", "Forma", "Practica con backing track"], exercise: "Aprender una cancion completa simple o una seccion larga y marcar cada cambio de seccion.", delivery: "Grabar 60 segundos tocando con cancion original o backing track.", focus: "continuidad, forma y entrada correcta" },
+  { title: "Clase 8: Muting y limpieza", goal: "Controlar cuanto dura cada nota y evitar cuerdas abiertas no deseadas.", content: ["Muting con mano izquierda", "Muting con mano derecha", "Notas cortas", "Control del silencio", "Ruido de cuerdas vecinas"], exercise: "Tocar una nota y apagarla exactamente en el tiempo 2 en distintas cuerdas.", delivery: "Grabar 8 compases con notas y silencios controlados.", focus: "ruidos entre notas, duracion y apagado" },
+  { title: "Clase 9: Pentatónica y blues", goal: "Crear frases simples con vocabulario de blues y rock.", content: ["Pentatonica menor", "Pentatonica mayor", "Escala blues", "A menor", "Pregunta y respuesta"], exercise: "Tocar pentatonica menor en A e improvisar frases de 2 compases con una respuesta.", delivery: "Grabar 2 minutos sobre backing track en A menor o blues lento.", focus: "fraseo, escala y resolucion de frases" },
+  { title: "Clase 10: Groove con batería", goal: "Encajar el bajo con bombo, caja y repeticion estable.", content: ["Funcion del bajo en la banda", "Relacion con el bombo", "Caja y espacio", "Ostinato de 2 compases", "Variaciones pequenas"], exercise: "Crear un groove de 2 compases y tocarlo con drum loop sin cambiarlo cada vuelta.", delivery: "Grabar 60 segundos con bateria manteniendo el mismo patron.", focus: "estabilidad, patron y relacion con bateria" },
+  { title: "Clase 11: Sacar líneas de oído", goal: "Depender menos de tablaturas y reconocer frases simples.", content: ["Escuchar", "Cantar", "Buscar primera nota", "Sacar frase por frase", "Comparar con la referencia"], exercise: "Sacar 4 compases de una linea simple cantando antes de tocar.", delivery: "Grabar la referencia cantada y la version tocada por el alumno.", focus: "comparacion de notas, ritmo y memoria auditiva" },
+  { title: "Clase 12: Proyecto final inicial", goal: "Integrar sonido, tiempo, limpieza y forma en una interpretacion completa.", content: ["Eleccion de cancion", "Practica por secciones", "Mapa de forma", "Grabacion final", "Revision general"], exercise: "Tocar una cancion completa simple o una version reducida de 2 a 3 minutos.", delivery: "Grabar video o audio completo con backing track o referencia.", focus: "sonido, tiempo, limpieza, forma y groove" },
+  { title: "Clase 13: Octavas y desplazamientos", goal: "Moverte por el mastil usando la misma nota en distintas posiciones.", content: ["Octavas", "Raiz en E y A", "Registro grave y agudo", "Saltos limpios", "Cambio de posicion"], exercise: "Tocar raices y octavas en negras y corcheas sin ruidos.", delivery: "Grabar 45 segundos con un patron de octavas a 70 BPM.", focus: "saltos limpios, registro y ubicacion en el mastil" },
+  { title: "Clase 14: Ghost notes y articulación", goal: "Dar mas groove usando ataques mudos y acentos.", content: ["Ghost notes", "Acentos", "Dinamica", "Notas cortas"], exercise: "Alternar raiz con ghost notes en un patron de 2 compases.", delivery: "Grabar 45 segundos con articulacion controlada a 75 BPM.", focus: "dinamica y control del ataque" },
+  { title: "Clase 15: Escala menor natural", goal: "Aplicar la sonoridad menor en lineas funcionales.", content: ["Escala menor natural", "Formula", "A menor", "Aplicacion armonica"], exercise: "Tocar la escala de A menor y crear una linea de 4 compases.", delivery: "Grabar escala y linea propia a 70 BPM.", focus: "color menor and fluidez" },
+  { title: "Clase 16: Triadas sobre progresiones", goal: "Seguir cambios armonicos con claridad y elegir notas con intencion.", content: ["Triadas diatonicas", "I-IV-V", "Raiz-tercera-quinta", "Cambios de acorde", "Notas objetivo"], exercise: "Construir una linea sobre una progresion simple usando triadas y una nota de paso.", delivery: "Grabar 8 compases sobre una progresion I-IV-V.", focus: "claridad armonica, notas objetivo and cambios de acorde" },
+  { title: "Clase 17: Semicorcheas y subdivisiones", goal: "Mejorar precision ritmica en subdivisiones mas densas.", content: ["Semicorcheas", "Conteo", "Acentos internos", "Control del tempo"], exercise: "Tocar una nota en semicorcheas con acento en distintos pulsos.", delivery: "Grabar 30 segundos de semicorcheas a 60 BPM.", focus: "precision and subdivision interna" },
+  { title: "Clase 18: Slap inicial", goal: "Introducir slap y pop con control basico.", content: ["Thumb slap", "Pop", "Muting", "Patron simple"], exercise: "Alternar slap en raiz y pop en octava con metronomo.", delivery: "Grabar 30 segundos de patron simple de slap a 70 BPM.", focus: "control de ruido and consistencia" },
+  { title: "Clase 19: Walking bass básico", goal: "Construir lineas que conecten acordes paso a paso.", content: ["Forma blues de 12 compases", "Walking bass", "Notas de paso", "Arpegios", "Direccion melodica"], exercise: "Armar una linea caminante sobre blues simple usando raiz, tercera, quinta y notas de paso.", delivery: "Grabar 12 compases de walking bass lento.", focus: "conexion entre acordes, forma blues and continuidad" },
+  { title: "Clase 20: Lectura rítmica y figuras mixtas", goal: "Leer y ejecutar combinaciones de figuras con seguridad.", content: ["Negras", "Corcheas", "Silencios", "Ligaduras", "Lectura en tab y grilla ritmica"], exercise: "Ejecutar un patron ritmico mixto leido desde una grilla y cantarlo antes de tocar.", delivery: "Grabar 8 compases de lectura ritmica a 65 BPM.", focus: "lectura precisa, subdivisiones and silencios" },
+  { title: "Clase 21: Construcción de líneas propias", goal: "Diseñar lineas de bajo que acompañen una cancion completa con buen gusto.", content: ["Motivos", "Repeticion y variacion", "Espacio", "Relacion con bateria", "Tension y resolucion"], exercise: "Crear una linea original para verso y estribillo con motivo repetible y una variacion.", delivery: "Grabar una estructura de 16 compases con dos secciones.", focus: "criterio musical, forma, espacio and soporte a la cancion" },
+  { title: "Clase 22: Performance final avanzada", goal: "Cerrar el curso con una interpretacion completa, musical y grabable.", content: ["Preparacion final", "Sonido y timbre", "Expresion", "Estabilidad", "Revision integral"], exercise: "Elegir una cancion o estudio completo y tocarlo de principio a fin con mapa de forma.", delivery: "Grabar video o audio final de 3 a 5 minutos.", focus: "interpretacion completa, groove, sonido and forma" }
 ].map((lesson, index) => ({
   ...lesson,
   development: lessonDevelopments[index] || {
@@ -438,55 +491,68 @@ const baseLessons = [
   timing: lessonSongTimings[index] || createSongTiming(),
   tempo: lessonTempos[index] || 80,
   tab: lessonTabs[index] || "G|----------------|\nD|----------------|\nA|----------------|\nE|----------------|",
+  chords: lessonChords[index] || [],
   song: lessonSongs[index] || { title: "Canciones de practica", style: "Repertorio extra: elegí una y cargá tu archivo GP/MusicXML en AlphaTab. La corrección se hace sobre la entrega técnica.", songs: [], tab: "" },
   fingering: lessonFingerings[index] || "Usa la digitacion mas economica y limpia para esta leccion.",
-  rhythmGuide: lessonRhythms[index] || "Sostene el pulso estable con el metronomo."
+  rhythmGuide: lessonRhythms[index] || "Sostene el pulso estable con el metronomo.",
+  intro: lessonIntros[index] || ""
 }));
 
-export const alphaTabRepertoireData = [
+const alphaTabRepertoireBlocks = [
   {
     title: "Bloque 1: Fundamentos",
     items: [
-      { className: "Clase 1 — Cuerdas al aire, notas largas", songs: ["Seven Nation Army — White Stripes", "Smoke on the Water — Deep Purple", "For Whom the Bell Tolls — Metallica"] },
-      { className: "Clase 2 — Pulso y negras", songs: ["Another One Bites the Dust — Queen", "Blitzkrieg Bop — Ramones", "Should I Stay or Should I Go — The Clash"] },
-      { className: "Clase 3 — Primeras notas en el mástil", songs: ["Smoke on the Water — Deep Purple", "Iron Man — Black Sabbath", "In the Air Tonight — Phil Collins"] },
-      { className: "Clase 4 — Corcheas y groove básico", songs: ["Come As You Are — Nirvana", "Lithium — Nirvana", "Money for Nothing — Dire Straits"] },
-      { className: "Clase 5 — Escala mayor", songs: ["Stand By Me — Ben E. King", "No Woman No Cry — Bob Marley", "With or Without You — U2"] },
-      { className: "Clase 6 — Arpegios mayores y menores", songs: ["Wish You Were Here — Pink Floyd", "Losing My Religion — R.E.M.", "Zombie — The Cranberries"] }
+      "Clase 1 – Primer contacto (notas largas, cuerdas al aire)",
+      "Clase 2 – Pulso y negras (estabilidad con metrónomo)",
+      "Clase 3 – Primeras notas en el mástil (notas en E y A, digitación)",
+      "Clase 4 – Corcheas y groove básico",
+      "Clase 5 – Escala mayor (G mayor, línea de 2 compases)",
+      "Clase 6 – Arpegios mayores y menores"
     ]
   },
   {
     title: "Bloque 2: Aplicación musical",
     items: [
-      { className: "Clase 7 — Primera canción completa", songs: ["Blitzkrieg Bop — Ramones", "Wild Thing — The Troggs", "Louie Louie — The Kingsmen"] },
-      { className: "Clase 8 — Muting y limpieza", songs: ["Sunshine of Your Love — Cream", "Money — Pink Floyd", "Paranoid — Black Sabbath"] },
-      { className: "Clase 9 — Pentatónica y blues", songs: ["Boom Boom — John Lee Hooker", "The Thrill Is Gone — B.B. King", "Red House — Jimi Hendrix"] },
-      { className: "Clase 10 — Groove con batería", songs: ["Billie Jean — Michael Jackson", "Superstition — Stevie Wonder", "Good Times — Chic"] },
-      { className: "Clase 11 — Sacar líneas de oído", songs: ["Iron Man — Black Sabbath", "Satisfaction — Rolling Stones", "La Grange — ZZ Top"] },
-      { className: "Clase 12 — Proyecto final inicial", songs: ["Should I Stay or Should I Go — The Clash", "Breed — Nirvana", "Highway to Hell — AC/DC"] }
+      "Clase 7 – Primera canción completa (estructura verso/estribillo)",
+      "Clase 8 – Muting y limpieza (control del silencio)",
+      "Clase 9 – Pentatónica y blues (improvisación A menor)",
+      "Clase 10 – Groove con batería (relación con bombo y caja)",
+      "Clase 11 – Sacar líneas de oído",
+      "Clase 12 – Proyecto final inicial (integración, elección libre del alumno)"
     ]
   },
   {
     title: "Bloque 3: Expansión técnica",
     items: [
-      { className: "Clase 13 — Octavas y desplazamientos", songs: ["Higher Ground — Red Hot Chili Peppers", "Sir Duke — Stevie Wonder", "Portrait of Tracy — Jaco Pastorius"] },
-      { className: "Clase 14 — Ghost notes y articulación", songs: ["Give It Away — Red Hot Chili Peppers", "Chameleon — Herbie Hancock", "Peg — Steely Dan"] },
-      { className: "Clase 15 — Escala menor natural", songs: ["Money — Pink Floyd", "Roundabout — Yes", "Orion — Metallica"] },
-      { className: "Clase 16 — Tríadas sobre progresiones", songs: ["La Bamba — Ritchie Valens", "Brown Eyed Girl — Van Morrison", "Twist and Shout — The Beatles"] },
-      { className: "Clase 17 — Semicorcheas y subdivisiones", songs: ["Under Pressure — Queen / David Bowie", "Schism — Tool", "YYZ — Rush"] },
-      { className: "Clase 18 — Slap inicial", songs: ["Thank You — Sly & The Family Stone", "Aeroplane — Red Hot Chili Peppers", "Dani California — Red Hot Chili Peppers"] }
+      "Clase 13 – Octavas y desplazamientos",
+      "Clase 14 – Ghost notes y articulación",
+      "Clase 15 – Escala menor natural",
+      "Clase 16 – Triadas sobre progresiones (I-IV-V)",
+      "Clase 17 – Semicorcheas y subdivisiones",
+      "Clase 18 – Slap inicial"
     ]
   },
   {
     title: "Bloque 4: Desarrollo musical",
     items: [
-      { className: "Clase 19 — Walking bass básico", songs: ["Autumn Leaves — estándar jazz", "All of Me — estándar jazz", "Fly Me to the Moon — estándar jazz"] },
-      { className: "Clase 20 — Lectura rítmica y figuras mixtas", songs: ["25 or 6 to 4 — Chicago", "Tom Sawyer — Rush", "Everlong — Foo Fighters"] },
-      { className: "Clase 21 — Construcción de líneas propias", songs: ["Superstition — Stevie Wonder", "What Is Hip — Tower of Power", "Cissy Strut — The Meters"] },
-      { className: "Clase 22 — Performance final avanzada", songs: ["Hysteria — Muse", "Teen Town — Weather Report", "Classical Thump — Victor Wooten"] }
+      "Clase 19 – Walking bass básico",
+      "Clase 20 – Lectura rítmica y figuras mixtas",
+      "Clase 21 – Construcción de líneas propias",
+      "Clase 22 – Performance final avanzada (3-5 minutos, integración)"
     ]
   }
 ];
+
+export const alphaTabRepertoireData = alphaTabRepertoireBlocks.map((block) => ({
+  ...block,
+  items: block.items.map((className) => {
+    const lessonIndex = Number(className.match(/^Clase\s+(\d+)/)?.[1] || 0) - 1;
+    return {
+      className,
+      songs: lessonSongsBase[lessonIndex]?.songs || []
+    };
+  })
+}));
 
 
 export const lessons = baseLessons.map((lesson) => ({

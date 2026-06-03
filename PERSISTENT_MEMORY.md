@@ -104,12 +104,7 @@ Integracion actual:
 - `Mutear/Activar` usa `changeTrackMute`;
 - el visor tiene scroll interno y cursor animado.
 
-Si AlphaTab no lista pistas, revisar:
-
-- que el archivo GP tenga pistas reales;
-- que el evento `scoreLoaded` entregue `score.tracks`;
-- endpoint `/api/gp-files`;
-- consola del navegador.
+La biblioteca GP permite cargar archivos propios para practicar sobre pistas reales, aunque el análisis IA se centra en el ejercicio técnico de la lección.
 
 ## Analisis de Audio
 
@@ -209,6 +204,9 @@ npm run check
 - la biblioteca GP puede venir de Supabase Storage;
 - si no aparecen temas, probar `http://localhost:5173/api/gp-files`;
 - si no hay servidor, revisar `lsof -i :5173`.
+- la teoria musical paralela tiene 22 clases con objetivo, conceptos, aplicacion al bajo, entrenamiento auditivo y mini tarea; el campo visible de aplicacion es `apply` en `frontend/theory-data.js` y se mantiene sincronizado con `linux-app/frontend/theory-data.js`.
+- la pestaña interna `Teoría Musical` alterna `instrument-content`/`theory-content` mediante `lessonMode` y `data-lesson-mode`; no usa el mismo `data-view` de las pestañas globales Alumno/Profesor.
+- cada clase de teoria incluye `readingExercises`: dos ejercicios progresivos de lectura musical en clave de fa, ritmo, cifrado o analisis segun la clase.
 
 ## Regla de Mantenimiento
 

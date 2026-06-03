@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check app.js && node --check server.js && node --check frontend/constants.js && node --check frontend/i18n.js && node --check frontend/utils.js && node --check frontend/lesson-data.js && node --check frontend/theory-data.js && node --check shared/lessons.js",
+    "check": "for f in app.js server.js shared/lessons.js frontend/*.js frontend/modules/*.js lib/*.js; do node --check \"$f\" || exit 1; done",
     "eval": "node scripts/audio-eval-table.mjs",
     "generate:lesson-audio": "node scripts/generate-lesson-audio.mjs",
     "test": "node --test",

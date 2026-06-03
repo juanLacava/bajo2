@@ -205,5 +205,6 @@ La app también incorpora AlphaTab para abrir archivos Guitar Pro y MusicXML pro
 ## Proximos pasos
 
 - Comparar contra ejercicios esperados por compas.
-- Agregar metronomo integrado.
 - Mejorar pitch detection con analisis por onsets.
+- Agrupacion rítmica en el pentagrama (clave de fa).
+- Modularización del frontend para facilitar mantenimiento.

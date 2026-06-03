@@ -6,7 +6,32 @@
   "type": "module",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --linux AppImage -c.asar=false"
+    "build": "electron-builder --linux AppImage -c.asar=false",
+    "build:win": "electron-builder --win portable -c.asar=false"
+  },
+  "build": {
+    "appId": "com.bajocoachia.app",
+    "productName": "Bajo Coach IA",
+    "asar": false,
+    "afterPack": "scripts/afterPack.cjs",
+    "linux": {
+      "executableName": "bajo-coach-ia",
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "Bajo-Coach-IA-Windows-${version}.${ext}"
+    },
+    "appImage": {
+      "executableArgs": [
+        "--no-sandbox"
+      ]
+    }
   },
   "dependencies": {
     "@coderline/alphatab": "^1.3.0",

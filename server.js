@@ -68,6 +68,16 @@ const PUBLIC_FILES = new Set([
   "/frontend/lesson-data.js",
   "/frontend/theory-data.js",
   "/frontend/utils.js",
+  "/frontend/alphatex.js",
+  "/frontend/app-dom.js",
+  "/frontend/app-state.js",
+  "/frontend/modules/alphatab-manager.js",
+  "/frontend/modules/analysis-manager.js",
+  "/frontend/modules/auth-manager.js",
+  "/frontend/modules/ui-manager.js",
+  "/frontend/modules/tuner-manager.js",
+  "/frontend/modules/podcast-manager.js",
+  "/frontend/modules/tab-manager.js",
   "/shared/lessons.js"
 ]);
 const PODCAST_FILE_EXTENSIONS = new Set([".mp3", ".wav", ".m4a", ".ogg", ".webm"]);
