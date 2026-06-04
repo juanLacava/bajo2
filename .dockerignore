@@ -1,0 +1,42 @@
+.git
+.gitignore
+.env
+.env.local
+.venv
+node_modules
+__pycache__
+**/__pycache__
+*.pyc
+
+# Electron build — 1.3 GB, no se usa en server
+linux-app/
+
+# Build outputs y artefactos de evaluación
+artifacts/
+*.AppImage
+*.zip
+
+# Runtime/local data (montar como volúmenes)
+uploads/
+data/app-state.json
+podcasts/*.wav
+podcasts/*.mp3
+podcasts/*.m4a
+podcasts/*.ogg
+podcasts/*.webm
+
+# Tests y scripts de desarrollo
+test/
+scripts/audio-eval-table.mjs
+scripts/generate-lesson-audio.mjs
+scripts/generate_xtts_podcast.py
+scripts/synthetic-*
+
+# Editor / agent state
+.claude/
+.codex/
+.agents/
+
+# Docs sueltos — sólo README en la imagen
+*.md
+!README.md

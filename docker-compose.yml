@@ -1,0 +1,26 @@
+services:
+  bajo-coach:
+    build: .
+    image: bajo-coach-ia:latest
+    container_name: bajo-coach
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    env_file:
+      - .env
+    environment:
+      # Sobrescribe GP_LIBRARY_DIR para usar la ruta montada dentro del contenedor.
+      # Comentar esta línea si no se monta el bind de abajo.
+      GP_LIBRARY_DIR: /app/gp-library
+    volumes:
+      - uploads:/app/uploads
+      - data:/app/data
+      - podcasts:/app/podcasts
+      # Biblioteca local de archivos Guitar Pro (opcional).
+      # Editar la ruta del host o comentar el bind si se usa Supabase Storage.
+      - ${GP_LIBRARY_HOST:-./gp-library}:/app/gp-library:ro
+
+volumes:
+  uploads:
+  data:
+  podcasts:

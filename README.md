@@ -49,6 +49,46 @@ Con eso:
 - el profesor demo puede crear alumnos locales nuevos;
 - el estado se guarda en `data/app-state.json`.
 
+## Docker
+
+La app se empaqueta en una imagen con `ffmpeg` y `aubio` preinstalados.
+
+Build:
+
+```bash
+docker build -t bajo-coach-ia:latest .
+```
+
+Run en modo demo (sin Supabase, persistencia en volumen):
+
+```bash
+docker run -d --name bajo-coach \
+  -e DEMO_MODE=true \
+  -p 5173:5173 \
+  -v bajo-uploads:/app/uploads \
+  -v bajo-data:/app/data \
+  -v bajo-podcasts:/app/podcasts \
+  bajo-coach-ia:latest
+```
+
+Run con Supabase: completar `.env` siguiendo `.env.example` y usar `--env-file .env` en lugar de `-e DEMO_MODE=true`.
+
+### docker compose
+
+`docker-compose.yml` ya define volúmenes nombrados, lectura de `.env` y bind opcional para la biblioteca local de Guitar Pro:
+
+```bash
+docker compose up -d
+```
+
+Para usar la biblioteca local de archivos GP:
+
+```bash
+GP_LIBRARY_HOST=/ruta/host/a/mis/gp docker compose up -d
+```
+
+Healthcheck: `GET /api/config` cada 30 s. `docker ps` muestra `(healthy)` cuando el server respondió 200.
+
 ## Analisis de audio
 
 El flujo real es:
